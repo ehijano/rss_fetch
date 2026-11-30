@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.DB updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.DB</link>
+    <description>cs.DB updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.DB" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 07:42:50 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Toward Relational-Vector Databases with Schema-Structured Embeddings</title>
+      <link>https://arxiv.org/abs/2611.35438</link>
+      <description>arXiv:2611.35438v1 Announce Type: new 
+Abstract: Vector databases use embeddings for similarity search while relying on traditional attributes for relational query processing. This separation limits their applicability to domains where the semantic attributes required for database operations are not explicitly available. In this paper, we introduce Relational-Vector Databases (rVecDBs), a database model in which the relational structure is encoded within the embeddings. The enabling representation is the Schema-Structured Embedding (SSE), where different coordinate blocks are geometrically aligned with different semantic facets, and nested prefixes within a block represent different levels of semantic abstraction. Unlike materialized categorical attributes, SSEs represent semantic facets as continuous geometric spaces, allowing semantic comparisons beyond a predefined set of labels. We formulate a range query model over SSEs and use it to define relational database operations, including semantic filtering, similarity ranking, and joins. We further formulate grouping and aggregation over the learned semantic spaces. We present two complementary approaches for learning SSEs and address schema compatibility across relations through sequential alignment of shared semantic join keys. Our experiments on four real-world datasets demonstrate the effectiveness of SSEs in capturing facet-specific and hierarchical semantics while preserving general similarity search quality.
+  This paper takes the first step toward the development of rVecDBs, opening up a range of research directions in indexing, query optimization, and physical database design. The authors hope this work lays the foundation for a new generation of vector databases where relational query processing and similarity search operate directly over learned representations.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.35438v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Abolfazl Asudeh, Mohsen Dehghankar, Mahdi Erfanian</dc:creator>
+    </item>
+    <item>
+      <title>RedMem-Store: Characterizing and Optimizing Storage Engine for LLM User Memory at Production Scale</title>
+      <link>https://arxiv.org/abs/2611.35522</link>
+      <description>arXiv:2611.35522v1 Announce Type: new 
+Abstract: Memory systems enable LLM applications to personalize question answering, recommendation, and semantic search using information retained from previous interactions. At RedNote, a global social networking platform serving 400 million users, the workload is heavily skewed: the vast majority of users hold only a few memories and often remain idle. Existing memory frameworks store memories in general-purpose vector databases, posing a fundamental scalability dilemma: isolating each user incurs prohibitively high storage overhead, whereas pooling all users into a shared index significantly increases query I/Os to the global corpus rather than the target user's data. We present RedMem-Store, a storage engine for production-scale user memory that resolves this dilemma through a virtual collection abstraction, providing logical per-user isolation over physically shared storage. This design eliminates per-user fixed storage overhead while keeping memory usage proportional to active users and confining each request's I/O to individual user data. Specifically, RedMem-Store incorporates three novel designs: 1) an access-aware virtual collection layout to locate active users in memory and read only required disk blocks, 2) user-batched in-place updates to coalesce small writes and amortize update I/Os, and 3) in-collection hybrid retrieval to filter vectors and search keywords over shared ordinals, deferring the read of texts in users' memory to mitigate unnecessary I/Os. Across production-scale workloads, RedMem-Store preserves P99 query latency at about 1ms regardless of the number of users. Compared with Qdrant and Milvus, RedMem-Store reduces P50 query latency by up to 25.8X and 14.8X, respectively. RedMem-Store has been deployed and served 400 million users stably for several months, significantly reducing the hardware cost of RedNote's production memory service by over 90%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.35522v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Bing Tian, Xiao Chen, Haikun Liu, Rui Ma, Yiping Sun, Jinwei Zhang, Xiangrui Yang, Zhuohui Duan, Lipeng Liang, Fengjun Zhang, Yue Chen, Xiaocheng Zhong, Zhiyong Wang, Xiaofei Liao</dc:creator>
+    </item>
+    <item>
+      <title>ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees</title>
+      <link>https://arxiv.org/abs/2611.35595</link>
+      <description>arXiv:2611.35595v1 Announce Type: new 
+Abstract: Emerging semantic database systems use Large Language Models (LLMs) to evaluate natural language predicates during query processing. However, invoking an expensive frontier model for every tuple is prohibitively costly and induces high latency. Model cascades mitigate these limitations by using a cheap proxy to score all tuples, escalating only uncertain predictions to an expensive LLM oracle. To be deployed reliably, cascades are tuned on a sample of oracle-labeled tuples to satisfy precision and recall targets with high probability. Our comprehensive audit reveals that several existing tuning methods frequently violate these guarantees: state-of-the-art techniques are certified unsound on up to 90.5% of benchmarks and can miss accuracy targets by more than 70 percentage points.
+  To improve efficiency and ensure soundness guarantees for semantic databases, we design ACTIS, an adaptive cascade tuning framework. ACTIS acquires oracle labels incrementally using anytime-valid tests with finite-sample safeguards, avoiding the over- or under-sampling pitfalls of a fixed pilot sample. A decoupled fixed-sequence search explores fine-grained threshold grids without conservative multiple-testing corrections, while a variance-minimizing importance sampling distribution reduces labels spent on uninformative negatives for selective queries. A value-of-information stopping rule halts tuning when additional oracle labeling costs exceed expected savings across the remaining workload. Across 42 benchmarks with cloud and local proxies, ACTIS matches or outperforms the only sound baseline on 39 of 42 settings, reducing oracle calls by up to 5.1$\times$.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.35595v1</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <category>cs.LG</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko</dc:creator>
+    </item>
+    <item>
+      <title>Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering</title>
+      <link>https://arxiv.org/abs/2611.36385</link>
+      <description>arXiv:2611.36385v1 Announce Type: new 
+Abstract: Natural-language predicates allow users to filter documents using complex semantic criteria rather than rigid rules in structured queries, making them increasingly vital for modern data analytics. However, evaluating these predicates with a large language model on every document is prohibitively expensive. A proxy cascade reduces this cost by resolving confident documents with a cheap proxy and routing only uncertain ones to the LLM oracle. Yet, existing proxies score documents by predicate-agnostic content, waste labels under extreme selectivity, and select conservative thresholds that result in unnecessary oracle calls. We present Falcon, a semantic filter that minimizes oracle calls while certifying a target quality with high probability. Falcon transforms generic embeddings into predicate-aware semantic vectors using LLM-derived priors and a small oracle-labeled sample. This sample is drawn via an information-guided sampling that remains effective even when positives are rare. Falcon then scores each document with a lightweight multi-view proxy and selects the most aggressive cascade thresholds, whose quality is certified through an additive F1 budget. Experiments on six datasets show that Falcon reduces end-to-end latency and token cost by up to 7.3 times over existing methods while meeting the target F1.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36385v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao</dc:creator>
+    </item>
+    <item>
+      <title>Beyond the Bulk-Load Honeymoon: Longitudinal Benchmarking of Learned Indexes Under Sustained Storage Workloads</title>
+      <link>https://arxiv.org/abs/2611.36532</link>
+      <description>arXiv:2611.36532v1 Announce Type: new 
+Abstract: Learned indexes are often reported to be much faster than B-trees, but the benchmarks behind those numbers collapse a whole workload into one average throughput value. That average mixes the fast early operations, run just after the model was fitted, with the slower ones that come later. We call the fast early period the bulk-load honeymoon, and a single-shot benchmark cannot separate it from the throughput an index keeps up over time. We propose a longitudinal benchmarking protocol. It runs an index across many batches without ever resetting it, and records throughput, tail latency and memory for every batch. We run nine indexes on four real-world datasets and one synthetic dataset, with three seeds per configuration. On the four real-world datasets LIPP and DILI lose 36 to 45% of their first-batch throughput by the last batch, and ALEX loses 25 to 32%. Sampled P99 read latency grows by up to $2.2\times$, and memory per stored key grows by up to 78%. This changes which index looks best. On libio the standard GRE benchmark ranks LIPP 13% ahead of ARTunsync, but by the end of our run LIPP is 11% behind it. Of the nine cases where a learned index starts ahead of ARTunsync, five end behind it. The decline continues out to 800M keys and 24 batches, and it also appears with 8 to 32 threads, with updates and deletes, at read-heavy and write-heavy mixes, and at three batch sizes. Comparing runs that end with the same table but bulk-load different amounts shows that for LIPP and DILI the loss comes from inserting keys, not from holding more of them. ALEX barely notices how the keys arrived. Rebuilding every two batches makes LIPP's last batch on libio 66% faster, at a cost of 25 to 106 seconds per rebuild at 200M keys.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36532v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Emmilly Immaculate Namuganga, Laurent Bindschaedler</dc:creator>
+    </item>
+    <item>
+      <title>Reliable Agentic Data Systems: Challenges, Principles, and a Research Agenda</title>
+      <link>https://arxiv.org/abs/2611.36738</link>
+      <description>arXiv:2611.36738v1 Announce Type: new 
+Abstract: Large language model (LLM) agents increasingly query, transform, remember, and act on data. Their failures are often silent: an operation executes, its output looks plausible, and the resulting claim or action is still unsupported. We argue that reliability in an agentic data system is therefore an end-to-end systems property, not merely a property of the model. Many facts needed to judge an agent's output-which state was read, whether a result is complete, what evidence supports it, and whether its inputs have changed-originate inside the data system and should not be reconstructed by the model after the fact.
+  We develop a reliability framework around obligations carried by agent answers and actions, identify root causes that explain why those obligations fail, and derive system guardrails that place checks where the relevant information exists. The resulting design principle is simple: record the conditions under which a result is valid, enforce what can be checked deterministically, preserve lineage and time for state that outlives a request, and expose uncertainty that cannot be discharged mechanically.
+  This perspective leads to a research agenda around intent, composable evidence, checkable claims, freshness of derived artifacts, transactional agent actions, and independent assurance. The goal is not an infallible agent, but a data system in which unsupported claims are difficult to release silently and the remaining uncertainty is visible to whoever must act on it.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36738v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Xiaofei Zhang</dc:creator>
+    </item>
+    <item>
+      <title>SURF: Substring Filtered Approximate Nearest Neighbor Search</title>
+      <link>https://arxiv.org/abs/2611.36963</link>
+      <description>arXiv:2611.36963v1 Announce Type: new 
+Abstract: Given a collection of objects ${O}$ with high-dimensional vectors and associated strings, such as product images and their textual descriptions, filtered approximate nearest neighbor (ANN) search retrieves vectors similar to a query vector $q$ while satisfying a user-specified predicate. We study substring filtered ANN search, where eligible objects are those whose string attributes contain a query string as a substring. Existing methods are sensitive to query selectivity: they either enumerate large qualifying sets or traverse many non-qualifying objects, incurring redundant distance computations. Although VectorMaton introduces a dedicated index for this problem, its fine-grained automaton states and heuristic index reuse strategy without global optimality guarantees lead to substantial indexing overhead. We propose SURF, an index featuring a provably minimal suffix automaton that confines graph traversal to objects satisfying the substring predicate. To further reduce its index cost, we develop ComSURF, which introduces path and ancestor compression and optimally combines them through a dynamic programming algorithm. We also extend our approach to support SQL LIKE predicate queries with two wildcards. We conduct extensive performance studies and confirm the accuracy and efficiency of our approach in comparison with the state-of-the-art approaches.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36963v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Jiadong Xie, Hao Jiang, Yingfan Liu, Jeffrey Xu Yu, Hui Li, Jiangtao Cui</dc:creator>
+    </item>
+    <item>
+      <title>Technology-Enabled Fuel Supply Chain Resilience: An Integrated Information System for Real-Time Monitoring and Decision Support</title>
+      <link>https://arxiv.org/abs/2611.25542</link>
+      <description>arXiv:2611.25542v2 Announce Type: cross 
+Abstract: This study evaluates and extends the transactional information system described in an earlier fuel logistics study, focusing on data reliability, monitoring, and decision support. An author-led re-evaluation examined available Delphi and SQL code and compared a reconstructed source-derived baseline (R0) with a revised SQL Server system (R1) across twelve evaluation scenarios. Synthetic transactions and public US energy data were used for technical assessment, while organizational processes and supply delays were simulated. R1 improved data integration and reporting accuracy in controlled SQL Server tests and introduced stock-movement records, automated alerts, and recovery controls. On comparable data feeds, integration defect rates decreased from 2.90 to 3.46 percent in R0 to 0.14 to 0.49 percent in R1. For national weekly demand forecasting, selected methods did not significantly outperform the previous-year mean. Process and disruption simulations suggested improvements in manual workload and replenishment delays, although these outcomes depended on modelling assumptions and were not observed in operational settings. The study presents a revised transactional architecture for fuel logistics and distinguishes experimentally measured information-system performance from simulated organizational outcomes. Its findings highlight the potential of traceable inventory records, early exception detection, and recoverable information systems to support supply chain resilience.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.25542v2</guid>
+      <category>cs.SE</category>
+      <category>cs.DB</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Mohamed Loutis, Esma A\"imeur</dc:creator>
+    </item>
+    <item>
+      <title>Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning</title>
+      <link>https://arxiv.org/abs/2611.36664</link>
+      <description>arXiv:2611.36664v1 Announce Type: cross 
+Abstract: While Large Language Models (LLMs) integrated with Knowledge Graphs (KGs) show promise in multi-hop reasoning, existing step-wise frameworks suffer from shortsighted pruning decisions and unstable individual candidate scoring. To address these limitations, we propose Tournament on Path (ToP), which abstracts graphs into entity-agnostic relation paths, enabling global reasoning, and introduces a tournament pair-wise ranking strategy for more robust candidate selection. Evaluated on four benchmarks, ToP consistently outperforms strong baseline and improves scaling behavior across different foundation models. Source code: https://github.com/yihanwu1024/top.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36664v1</guid>
+      <category>cs.AI</category>
+      <category>cs.DB</category>
+      <category>cs.IR</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yihan Wu, Shihao Xiang, Yinan Yu, Shuai Wang</dc:creator>
+    </item>
+    <item>
+      <title>From Code Changes to Slowdowns: An Empirical Study of Performance Regressions in Open-Source Database Kernels</title>
+      <link>https://arxiv.org/abs/2611.36905</link>
+      <description>arXiv:2611.36905v1 Announce Type: cross 
+Abstract: Database kernels change continuously, and a change that leaves every query result correct can still make a workload far slower. Because results stay correct, result-checking tests cannot reveal such regressions, and although several detectors target database performance problems, little is known about the regressions that code changes introduce. We present, to our knowledge, the first cross-system study of code-change-induced performance regressions in database kernels. Scanning over 2.1 million commits and related reports of nine open-source systems, from embedded SQLite to distributed TiDB, we identify 668 publicly confirmed regression families in kernel code and analyze where they occur, how changes cause them, and how completely they can be traced to code. We find that regressions span the kernel: query optimization is the largest module (27.4%), but execution and storage together account for more (36.8%), and the leading module differs by architecture. Extra work on a hot path, plan changes, and concurrency or coordination changes cause 61.8% of families. Over 95% of families map to changed code, but only 43.7% identify the introducing change, a subset that over-represents plan changes. Replaying 22 regressions on historical builds, we evaluate nine configurations of four detectors, including APOLLO and AMOEBA, and three developer benchmarks. Most timing alerts are slowdowns that the regression's fix does not remove; the detectors reach only seven regressions and the benchmarks none, mainly because their workloads never contain the trigger. These results call for change-directed testing that varies the workload dimensions a change puts at risk.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36905v1</guid>
+      <category>cs.SE</category>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Xueli Sun, Shuangxiang Kan</dc:creator>
+    </item>
+    <item>
+      <title>CAD-from-Code: A Programmatic Data Engine for CAD Synthesis and Deterministic Evaluation</title>
+      <link>https://arxiv.org/abs/2611.37262</link>
+      <description>arXiv:2611.37262v1 Announce Type: cross 
+Abstract: High-quality data for 3D computer-aided design (CAD) are difficult to scale because geometry, engineering drawings, annotations, and assembly semantics are often created separately. We introduce CAD-from-Code, a programmatic data engine that compiles shared executable recipes and random seeds into validated boundary-representation (B-Rep) parts, dimensioned drawings, structured annotations, and multi-part assemblies. This shared generative specification defines ground truth, controls geometric complexity and diversity, and enables deterministic replay and provenance tracing. Stage-wise validation checks verify geometric validity, task consistency, and assembly constraints. The framework rapidly generates feature-rich cases with higher average geometric complexity than the expert reference sample, without per-case expert design or LLM-generated reference answers. We construct benchmark covering 3D CAD reconstruction, annotation recovery, and assembly, with a deterministic offline evaluator requiring no LLM judges. Six LLM-based agents achieve overall scores of 0.293-0.727, revealing differences in model capabilities. On reconstruction tasks, synthetic and expert-designed cases yield similar overall mean scores and model performance trends. These results support low-cost, reproducible generation of CAD evaluation tasks with verifiable ground truth.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.37262v1</guid>
+      <category>cs.AI</category>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Junchao Li, Jinghang Wang, Yuchen Zhang, Yun Wu, Wai Yuet Chiu, Jinxin Wang, Mingkai Miao</dc:creator>
+    </item>
+    <item>
+      <title>Nearly-Optimal Dynamic Subtree Mode</title>
+      <link>https://arxiv.org/abs/2611.37616</link>
+      <description>arXiv:2611.37616v1 Announce Type: cross 
+Abstract: Computing the mode (i.e., the most frequent element) in a range of an array, or in a path of a colored tree, has been studied extensively in both the static and dynamic setting. However, the problem of computing the mode in a subtree of a leaf-colored tree, referred to as the Subtree Mode (SM), has only been studied in the static setting, despite its applications in domains ranging from file systems, to e-commerce, and bioinformatics. Here, we study the SM problem as the tree undergoes changes. We define Dynamic Subtree Mode (DSM), which asks for a data structure supporting leaf recolorings in a fixed tree, and Fully Dynamic Subtree Mode (FDSM), which additionally supports leaf insertions and deletions and subtree moves.
+  For DSM on a tree of $n$ nodes, we propose a linear-space data structure with $O(n)$ preprocessing and, for any $\alpha \in [0,1]$, query and update times $\tilde{O}(n^\alpha)$ and $\tilde{O}(n^{1-\alpha})$, respectively. This trade-off is polynomially optimal under the Online Matrix-Vector Multiplication conjecture. For trees of height $h$, query and update times improve to $\tilde{O}(1)$ and $\tilde{O}(h)$, respectively. For FDSM, a logarithmic-overhead reduction from Dynamic Range Mode gives a conditional lower bound. For a color set $\Delta$, we obtain a linear-space data structure supporting queries and subtree moves in $\tilde{O}(|\Delta|)$ time and recolorings and leaf insertions and deletions in $\tilde{O}(1)$ time. Thus, while DSM exploits the tree structure to achieve query-update trade-offs that are conditionally impossible for Dynamic Range Mode, FDSM inherits its conditional hardness but admits efficient solutions when $|\Delta|$ is small. Experiments on datasets from different domains, as well as case studies using workloads from e-commerce and file systems, show speedups of orders of magnitude over natural baselines.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.37616v1</guid>
+      <category>cs.DS</category>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jialong Zhou, Ben Bals, Sankardeep Chakraborty, Grigorios Loukides, Solon P. Pissis, Kunihiko Sadakane</dc:creator>
+    </item>
+    <item>
+      <title>SciEGQA: A Dataset for Scientific Evidence-Grounded Question Answering and Reasoning</title>
+      <link>https://arxiv.org/abs/2511.15090</link>
+      <description>arXiv:2511.15090v4 Announce Type: replace 
+Abstract: Scientific documents contain complex multimodal structures, which makes evidence localization and scientific reasoning in Document Visual Question Answering particularly challenging. However, most existing benchmarks evaluate models only at the page level without explicitly annotating the evidence regions that support the answer, which limits both interpretability and the reliability of evaluation. To address this limitation, we introduce SciEGQA, a scientific document question answering and reasoning dataset with semantic evidence grounding, where supporting evidence is represented as semantically coherent document regions annotated with bounding boxes. SciEGQA consists of two components: a **human-annotated fine-grained benchmark** containing 1,623 high-quality question--answer pairs, and a **large-scale automatically constructed training set** with over 30K QA pairs generated through an automated data construction pipeline. Extensive experiments on a wide range of Vision-Language Models (VLMs) show that existing models still struggle with evidence localization and evidence-based question answering in scientific documents. Training on the proposed dataset significantly improves the scientific reasoning capabilities of VLMs. The project page is available at https://yuwenhan07.github.io/SciEGQA-project/.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2511.15090v4</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <category>cs.CV</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Wenhan Yu, Zhaoxi Zhang, Wang Chen, Guanqiang Qi, Weikang Li, Lei Sha, Deguo Xia, Jizhou Huang</dc:creator>
+    </item>
+    <item>
+      <title>Bridging Business Intent and Data: A Benchmark for Automatic Relational Data Product Generation</title>
+      <link>https://arxiv.org/abs/2512.15798</link>
+      <description>arXiv:2512.15798v3 Announce Type: replace 
+Abstract: A data product is designed to address a specific business need by transforming raw data into a curated, usable asset that delivers actionable insights. Despite practical advances in related areas like text-to-SQL and ELT pipelines, there is no comprehensive benchmark for evaluating the end-to-end process of automatically generating such data products from high-level business requests. To fill this gap, we introduce DP-Bench, a first-of-its-kind benchmark for automatic data product creation, built by combining elements from existing ELT and text-to-SQL datasets. We also propose baseline methods using LLMs to generate data products, providing a foundation for future research in bridging natural language business intent and structured data representation. We make the DP-Bench dataset and code available at: https://huggingface.co/datasets/ibm-research/dp-bench.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2512.15798v3</guid>
+      <category>cs.DB</category>
+      <category>cs.CL</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Faisal Chowdhury, Sola Shirai, Sarthak Dash, Nandana Mihindukulasooriya, Horst Samulowitz</dc:creator>
+    </item>
+    <item>
+      <title>ProvCards: Artifact-Oriented Provenance for Heterogeneous Scientific Workflows</title>
+      <link>https://arxiv.org/abs/2611.24894</link>
+      <description>arXiv:2611.24894v2 Announce Type: replace 
+Abstract: Reproducibility in scientific workflows is hindered by heterogeneous components and execution environments, as well as fragmented provenance capture. Although existing approaches offer established semantics and workflow-specific solutions, provenance remains difficult to capture, exchange, and compose across workflow boundaries. We present ProvCards, an artifact-oriented approach that treats provenance as a first-class artifact grounded in the W3C PROV Data Model. Individual workflow components can generate cards that are stored, exchanged, reused, and composed independently of any workflow system or centralized execution context. ProvDecks group related cards into portable scopes while preserving their identities. ProvGraphs provide derived views for provenance reconstruction, querying, visualization, and analysis. Together, these representations support coherent, task-specific provenance views across heterogeneous components, facilitating traceability, reuse, and reproducibility. We implement ProvCards using a graph-based infrastructure and evaluate them in a scientific data-processing workflow. The results demonstrate independent provenance capture at the component level, composition across component boundaries, and reconstruction for querying and analysis. ProvCards provide a portable, composable, and incrementally extensible foundation for provenance management in heterogeneous scientific workflows.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.24894v2</guid>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Tanja Auge, Marinus Holitschke, Meike Klettke</dc:creator>
+    </item>
+    <item>
+      <title>A Design Space for Data Agents: Insights from KDD Cup 2026</title>
+      <link>https://arxiv.org/abs/2611.28970</link>
+      <description>arXiv:2611.28970v2 Announce Type: replace 
+Abstract: Data agents interpret analytical requests, gather evidence from heterogeneous sources, and compute results within finite resource budgets. We analyze the final code submissions of the ten highest-ranked teams in the KDD Cup 2026 Data Agents for Complex Data Analysis competition. We organize the observed design choices into three interacting layers, covering workflow orchestration, analytical functions, and working state. The comparison reveals recurring patterns for allocating computation in response to task progress, structuring evidence for computation and assessment, and preserving reusable artifacts with their provenance. Candidates that rely on the same evidence can inherit the same error, so interpreting their agreement requires tracing those dependencies. The design space motivates controlled evaluations of how resource allocation, evidence sharing, and targeted recovery affect task completion and correctness.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.28970v2</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Boyan Li, Zhuowen Liang, Yupeng Xie, Xiaotian Lin, Xinyu Liu, Yizhang Zhu, Yuyu Luo</dc:creator>
+    </item>
+    <item>
+      <title>VikingRAG: Accurate and Token-efficient Retrieval-augmented Generation over Structured Documents</title>
+      <link>https://arxiv.org/abs/2609.11390</link>
+      <description>arXiv:2609.11390v2 Announce Type: replace-cross 
+Abstract: State-of-the-art retrieval-augmented generation (RAG) methods exploit document structures to acquire sufficient evidence, but often incur substantial token costs. To reduce structural-context tokens without compromising high RAG accuracy, we present {\sf VikingRAG}, a directory-aware semantic data management system that tightly integrates semantic and structural access to support structural-context-efficient, evidence-gap-driven multi-round retrieval. To further reduce token overhead of multi-round interaction, we materialize agentic multi-round retrieval traces as experience edges, and reuse these edges for similar queries, avoiding repeated multi-round exploration. To additionally reduce token costs when agentic multi-round retrieval is unnecessary, we introduce an adaptive escalation strategy that answers from one-round experience-augmented retrieval when the evidence is sufficient, and invokes agentic multi-round retrieval only otherwise. Experiments on real datasets show that the base system {\sf VikingRAG} matches high accuracy of state-of-the-art methods while consuming only 11.6\%--51.9\% of their tokens. With retrieval-trace reuse and adaptive escalation, token costs drop to 5.1\%--32.5\% while maintaining competitive accuracy and practical document-storage performance, showing the utility of this work for emerging AI knowledge bases.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.11390v2</guid>
+      <category>cs.IR</category>
+      <category>cs.AI</category>
+      <category>cs.CL</category>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Peiyuan Gao, Gaoyuan Zhang, Haojie Qin, Yahui Sun, Qianyi Zhang, Yunhao Zhang, Zeyu Wang, Wei Lu</dc:creator>
+    </item>
+    <item>
+      <title>Containment of Conjunctive Queries with Negative Information over Semirings</title>
+      <link>https://arxiv.org/abs/2610.27957</link>
+      <description>arXiv:2610.27957v3 Announce Type: replace-cross 
+Abstract: We study the containment problem for (unions of) conjunctive queries ((U)CQs) with negative information on semiring-annotated databases. Our approach to negative information follows the treatment of negation proposed by Gr\"adel and Tannen (2017, 2019, 2021 and 2024) for first-order logic and fixed point logic which applies productively to large classes of semirings, including bounded distributive lattices, as well as the important provenance semirings studied for positive CQ containment by Green (2009). Negation features in (U)CQs along two dimensions: negated equalities (disequations), and negated relational atoms. We study complexity for each of them separately, as well as jointly. For disequations, we extend a methodology that proves the same complexity bounds as the ones already known for the standard Boolean semiring (in the second level of the polynomial hierarchy) for most semirings of interest. Two prominent exceptions are $\mathbb{N}[X]$ and Trio(X) where the complexity bound for containment is in the second level of the counting hierarchy. For CQs with negated relational atoms we show that the complexity, surprisingly, is the same as that of the containment of CQs without negation when one considers model-defining and provenance-tracking interpretations (namely, nondeterministic polynomial time). Interestingly, among bounded distributive lattices, the Boolean two-element case is the only one where the complexity of the problem continues to be hard for the second level of the polynomial hierarchy for model-defining interpretations. Furthermore, we show that the complexity increases again for distributive lattices if we focus on other classes of interpretations. Finally, we consider queries that have both negated equalities and negated relational atoms and show that the complexity of containment continues to be that of the case with just negated equalities.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2610.27957v3</guid>
+      <category>cs.LO</category>
+      <category>cs.DB</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Guillermo Badia, Carles Noguera, Gaia Petreni, Alice Portone, Val Tannen</dc:creator>
+    </item>
+  </channel>
+</rss>
