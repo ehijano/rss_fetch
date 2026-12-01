@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.MS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.MS</link>
+    <description>cs.MS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.MS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 09:22:25 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Fast matrix multiplication: mixing fast, accurate schemes over a vendor GEMM, chosen by a calibrated planner</title>
+      <link>https://arxiv.org/abs/2611.38484</link>
+      <description>arXiv:2611.38484v1 Announce Type: new 
+Abstract: Fast matrix multiplication is in practice a few levels of a Strassen-like scheme over a vendor's General Matrix Multiplication (GEMM) routine. We treat each scheme as an operator that takes a problem one level down, and let every level of a plan use a different one. On Apple's M4 Pro, over Accelerate's GEMM, a calibrated planner chooses among accurate forms of the $\langle 2\times2\times2:7\rangle$, $\langle 4\times4\times4:48\rangle$ and $\langle 3\times3\times6:40\rangle$ schemes. A level runs as three fused passes over memory, so its cost is the blocks it moves, not its arithmetic. At $n=13824$ the plans run $1.71\times$ (f32) and $1.88\times$ (f64) faster than Accelerate's GEMM with 0.38 and 0.50 of its error on well-scaled inputs. At 6912 and 13824 they are 5-16% faster than the best plans built from the $\langle 4\times4\times4:48\rangle$ scheme alone, with 0.57-0.75 of their error. The planner's error model predicts a plan's error from where its levels sit (a level's own rounding is multiplied by the levels above it), and the planner uses it to choose between plans of equal speed. A conventional implementation of Strassen-Winograd (one block operation at a time), the algorithm of IBM ESSL's _GEMMS, over the same GEMM is 1.21-1.54 times slower than the plans and has 1.9-9.7 times their error; fused $2\times2$ levels, which the library also has, are level with the $4\times4$ scheme at half the depth. On badly scaled inputs the plans need exact power-of-two prescaling, at up to 4% of the time, and inputs whose magnitudes cross between blocks defeat them. In f32, sharing a level's products with the GPU brings the speedup over Accelerate to $3.1\times$.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.38484v1</guid>
+      <category>cs.MS</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Greg Sidebottom</dc:creator>
+    </item>
+    <item>
+      <title>Precision Atlas for Scientific Kernels and Its Application to Adaptive Mesh Refinement</title>
+      <link>https://arxiv.org/abs/2611.40410</link>
+      <description>arXiv:2611.40410v1 Announce Type: new 
+Abstract: In scientific calculations, precision of the stored quantities affects accuracy and, in adaptive methods, the spatial resolution selected by the numerical method. The objective here is to determine the precision required by individual operations and to apply these requirements to AMR. For this purpose, selected Lean-verified arithmetic results, analytical precision bounds and 6,480 evaluations of 60 scientific kernels are organized in a Precision Atlas. Controlled time integration problems are first used to distinguish the requirements for time advancement, state accumulation and output. The analysis is then extended to AMR, where a rounded sensor determines which cells are refined. The probabilities of tagging a cell and selecting a refinement block under stochastic rounding are derived. It is shown that rounding can tag a uniform field, producing a phantom gradient, when the floating-point spacing exceeds the refinement threshold. For a fixed gradient threshold, excluding these tags requires one additional significand bit for each halving of the mesh spacing. Shock--vortex (SV) and Rayleigh--Taylor (RT) calculations confirm that the extra refinement appears where this condition is violated. In finer SV case, stochastic BF16 tagging requires 2.69 times the cell updates of FP64 tagging. The Atlas bounds are used to construct a tagging criterion that excludes these extra tags. This criterion retains 20.03%, 61.67% and 99.99% of the reference tags under stochastic BF16, FP16 and FP32 sensor rounding. When the conserved state is also stored in FP16, the bound must include pressure reconstruction from conserved variables, and 94.73% of the decisions remain unresolved under stochastic rounding. The Atlas indicates when the stored quantities cannot establish the requested refinement decision and is a step toward a-priori precision selection for scientific calculations.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.40410v1</guid>
+      <category>cs.MS</category>
+      <category>cs.AR</category>
+      <category>math.AP</category>
+      <category>physics.comp-ph</category>
+      <category>physics.flu-dyn</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Vansh Sharma, Venkat Raman</dc:creator>
+    </item>
+    <item>
+      <title>Metewand: Reproducible Computational Benchmarks Across Languages</title>
+      <link>https://arxiv.org/abs/2611.40969</link>
+      <description>arXiv:2611.40969v1 Announce Type: new 
+Abstract: Metewand is a framework and command-line tool for benchmarking computational methods across programming languages. To set up a benchmark, the researcher specifies which methods to run on which data and supplies an independent evaluator that checks the answers. Metewand then runs each method in a separate process and records how long it took, how well its answer met the evaluation criteria, and whether the run failed. It also records which data, code, and settings produced each measurement. This makes it possible to compare both speed and accuracy in problems such as numerical optimization and statistical estimation. The command-line tool runs on Linux, macOS, and Windows. The project also includes small Python and R packages that make it easier to write benchmarks in those languages. Metewand is open source under either the MIT License or the Apache License, Version 2.0. Its documentation is available at metewand.org.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.40969v1</guid>
+      <category>cs.MS</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Johan Larsson</dc:creator>
+    </item>
+    <item>
+      <title>Discovering Practical Algorithms for Least Squares using Language Models</title>
+      <link>https://arxiv.org/abs/2611.40024</link>
+      <description>arXiv:2611.40024v1 Announce Type: cross 
+Abstract: Least squares is a central problem in scientific computing with applications across many domains such as the natural and social sciences. The design and implementation of state-of-the-art algorithms for solving least squares are often based on worst-case theoretical analysis and tailored to provide numerically stable solutions. These principles are often too conservative in real-world settings, incurring severe runtime slowdowns. Manually designing per-use-case algorithm implementations, on the other hand, requires domain knowledge and tedious trial-and-error. In this work, we leverage recent progress in large language model-guided automated discovery to automate the design of practical algorithms for numerical linear algebra applications. More specifically, our methodology frames the search for practical least squares algorithms as a meta-discovery problem: given a family of downstream solver tasks, we combine language model-guided algorithm evolution with robust meta-evaluation accounting for runtime and solver accuracy. We demonstrate the effectiveness and flexibility of our framework by discovering faster practical algorithms across an extensive list of synthetic and real-world least squares tasks. The discovered algorithms are $2\times$ faster than optimized baselines on large kernel regression tasks from the SUSY dataset for high-energy particle physics classification with up to one million rows. Additionally, we analyze the algorithms discovered by our framework and decompose the runtime improvements across algorithmic changes, hyperparameter optimization, and code engineering.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.40024v1</guid>
+      <category>math.NA</category>
+      <category>cs.LG</category>
+      <category>cs.MS</category>
+      <category>cs.NA</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Marco Pirazzini, Robert Tjarko Lange</dc:creator>
+    </item>
+    <item>
+      <title>jVMC 2.0: A modular and scalable library for neural quantum states</title>
+      <link>https://arxiv.org/abs/2611.41541</link>
+      <description>arXiv:2611.41541v1 Announce Type: cross 
+Abstract: We present jVMC 2.0, the second generation of the JAX-based jVMC library for variational Monte Carlo with neural quantum states. This new version was rebuilt from the ground up for large-scale simulations: samples, network evaluations and Jacobian products are sharded across multiple GPUs and nodes, and memory-efficient distributed linear algebra allows models with large numbers of parameters. A modular design around networks, samplers, operators, objective functions, solvers, time integrators and optimizers makes the library easy to extend, and it now supports continuous-space systems, fermions, symmetry projections, autoregressive and transformer architectures, and mixed-precision arithmetic. After benchmarking its scaling across devices, we showcase exemplary applications: ground states of the frustrated $J_1$--$J_2$ model with mixed precision and of electrons in a two-dimensional quantum dot, and quench dynamics in the two-dimensional transverse-field Ising model on lattices of up to $10\times10$ sites.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.41541v1</guid>
+      <category>quant-ph</category>
+      <category>cond-mat.str-el</category>
+      <category>cs.LG</category>
+      <category>cs.MS</category>
+      <category>physics.comp-ph</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Massimo Solinas, Sven Benjamin Ko\v{z}i\'c, Wladislaw Krinitsin, Jonas B. Rigo, Noe Salmeron, Markus Schmitt</dc:creator>
+    </item>
+    <item>
+      <title>IsaGraphLib: Formally Verified Efficient Graph Algorithms in Isabelle/HOL</title>
+      <link>https://arxiv.org/abs/2611.20039</link>
+      <description>arXiv:2611.20039v2 Announce Type: replace-cross 
+Abstract: We present a library of formally verified graph algorithms in Isabelle/HOL. The library covers the main problems of combinatorial optimisation on graphs: reachability, shortest paths, minimum spanning trees, matching, maximum flow, and minimum-cost flow. The algorithms in the library use most of the standard algorithm design techniques: graph search, greedy algorithms on matroids, dynamic programming, augmenting paths, blossom contraction, blocking flows, push-relabel, scaling, the primal-dual method, randomisation, and certificate checking. The library has adaptors between different types of graphs (directed, undirected, multigraphs), which allow results to be reused. Each algorithm is verified independently of its data structures, and the main algorithms are refined to efficient imperative implementations, from which we generate code in Standard ML, Scala, and Go. We developed parts of the library with large language models (LLMs), improved the quality of their proofs with a method based on statistics of our own proofs, and labelled which parts were developed by humans, by LLMs, or collaboratively. We perform a detailed experimental analysis of representative algorithms in our library, comparing it with state-of-the-art mainstream libraries, showing that our implementations are practical.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.20039v2</guid>
+      <category>cs.DS</category>
+      <category>cs.MS</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Mohammad Abdulaziz, Thomas Ammer, Peter Lammich, Adem Rimpapa</dc:creator>
+    </item>
+    <item>
+      <title>Corleone.jl: A modular shooting framework for dynamic optimization and scientific machine learning in Julia</title>
+      <link>https://arxiv.org/abs/2611.37068</link>
+      <description>arXiv:2611.37068v2 Announce Type: replace-cross 
+Abstract: Corleone.jl is a Julia package for dynamic optimization problems with mechanistic, data-driven, or hybrid models. It represents the piecewise simulation of a dynamical system as a Lux.jl layer, so that single and multiple shooting, trainable model components, and differential equation solvers of the scientific machine learning (SciML) ecosystem are combined within one differentiable framework. On a technical level, Corleone.jl acts as a transcription layer that provides objectives, constraints, derivatives, and sparsity patterns to (mixed-integer) nonlinear programming solvers. We illustrate several use cases-optimal control, including mixed-integer nonlinear optimal control, the training of universal differential equations, and optimal experimental design-and outline available extensions to inverse problems and dynamic games.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.37068v2</guid>
+      <category>math.OC</category>
+      <category>cs.MS</category>
+      <category>cs.SY</category>
+      <category>eess.SY</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Carl Julius Martensen, Christoph Plate, Christian Kirches, Andreas Potschka, Christopher Vincent Rackauckas, Sebastian Sager</dc:creator>
+    </item>
+  </channel>
+</rss>
