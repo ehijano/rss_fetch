@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.PF updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.PF</link>
+    <description>cs.PF updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.PF" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2026 05:00:14 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>SKS: Speculative Kernel Search with Budget-Aware Backup Valuation</title>
+      <link>https://arxiv.org/abs/2612.07459</link>
+      <description>arXiv:2612.07459v1 Announce Type: new 
+Abstract: LLM-driven GPU kernel optimization must explore interacting transformations under a finite budget. Individual edits provide intermediate feedback, but strictly improving search may miss joint benefits. Composite edits explore these interactions directly, yet failed proposals may discard useful partial implementations. We propose Speculative Kernel Search (SKS), which combines fine-grained optimization with composite exploration and executable backup preservation. From a single generation response, SKS constructs a primary implementation (Main) and at most one independently testable Backup from generator-designated core edits. Its budget-aware scoring combines immediate utility with the Backup's incremental continuation value, taking into account the chance that Main misses its target and the remaining budget. We derive a Backup's incremental value in the final slot and identify when the proposal score captures it. On 59 KernelBench tasks with at most 20 slots each, SKS achieves a $2.196\times$ geometric mean speedup over PyTorch eager and reaches at least $1.05\times$ on 37 tasks. SKS outperforms six baselines on both metrics. Of 133 tested backups, 11 improve the incumbent, and four tasks first reach the target through a backup. In decision replay, continuation-aware scoring changes proposal rankings.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.07459v1</guid>
+      <category>cs.PF</category>
+      <category>cs.LG</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yifan Wu, Yufeng Zhang, Kenli Li</dc:creator>
+    </item>
+    <item>
+      <title>Differentiation-Fourier Duality:Frequency-Resident Training for Fourier Neural Operators</title>
+      <link>https://arxiv.org/abs/2612.06640</link>
+      <description>arXiv:2612.06640v1 Announce Type: cross 
+Abstract: Fourier neural operators (FNOs) are a standard tool for learning surrogates of partial differential equations, yet training them is limited by GPU memory and memory bandwidth rather than arithmetic. Every spectral layer moves several full-resolution tensors through high-bandwidth memory (HBM), and automatic differentiation keeps full-resolution activations of every layer until the backward pass. We observe that the gradient of a truncated spectral layer is itself a truncated spectral computation: the adjoint of the truncated real DFT is the truncated inverse DFT and vice versa, up to a diagonal Hermitian weight on the retained modes. The backward pass can therefore stay in the truncated spectrum and leave it only inside tiles held in on-chip memory. We build DFD on this observation: fused GPU kernels in which the truncated transforms are FP16 matrix products on Tensor Cores, the forward and backward passes share the same tiled transforms, only truncated spectra and layer inputs are stored, and spatial pre-activations are recomputed tile by tile on chip. On the nine 2D datasets of The Well, on A100 and H200 GPUs, DFD is 2.4-3.5x faster than the neuraloperator library. Frequency residency and the fused adjoint backward make the Fourier layers 1.54-1.58x faster than the same transforms under automatic differentiation and cut the memory they keep for the backward pass from 7.1 to 4.2 activation sizes. On four stacked Fourier layers at $1024^2$, a DFD training step is 16x faster with 22x less memory than FP32 PyTorch; fusion accounts for 2.5x of the time and 6x of the memory. With head-only checkpointing, DFD trains the full model 2.3-3.3x faster than neuraloperator in FP32 with 3.5-3.8x less memory, and fits 3.4-3.8x larger batches. On 2D Navier-Stokes, DFD matches the final test error of FP32 training to within 0.2% on three seeds and reaches it 3.7x sooner in wall-clock time.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.06640v1</guid>
+      <category>cs.LG</category>
+      <category>cs.DC</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Xinyang Wen</dc:creator>
+    </item>
+    <item>
+      <title>Faster Mask-Aware Label Assignment for YOLO Instance Segmentation without Changing a Single Bit</title>
+      <link>https://arxiv.org/abs/2612.06804</link>
+      <description>arXiv:2612.06804v1 Announce Type: cross 
+Abstract: Mask-aware label assignment in Ultralytics YOLO decodes and compares predicted masks, creating large temporaries. We describe a crop-window method with bit-identical output to the original on the same hardware and software stack. It preserves the operands, shape and chunking of the logit matrix product. It uses exact counts after thresholding and cropping, restricted to box windows or computed by a dense route when needed. The supported domain requires boolean ground-truth masks and grids of at most 2^24 pixels. Grid coordinates must be exactly representable in the box data type, and autocasting must be disabled outside CUDA. Other inputs use the original method. Synthetic timings use an RTX 5080 at 640 px and batch 8 with automatic mixed precision. Large calls take 5.6 ms versus 7.8 ms for the current Ultralytics implementation and 12.8 ms for the original. Small calls take 2.0 versus 6.1 and 9.9 ms, respectively. The peak allocation increase for large calls falls from 780 to 553 MiB relative to the current implementation. The equality claim does not extend across machines. GB10 tests find no mismatches in 615 suite runs and 1680 adversarial calls. An earlier chunking scheme failed 33 of 90 cancellation-prone CUDA tests. Replayed Common Objects in Context (COCO) calls from yolo26n-seg at this setting take 1.88 ms versus 3.42 ms for the current implementation and 5.33 ms for the original. Three-epoch fine-tuning matches metrics and checkpoint tensors. A separate upstream implementation on SpaceNet 7 reduces replay time from 7.59 to 3.12 ms, with identical outputs, losses and checkpoints. Every route uses five host synchronizations per call. At 224 px, batch 8 with automatic mixed precision, small calls take 1.175 times as long as the current implementation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.06804v1</guid>
+      <category>cs.CV</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Hao-Ting Lee</dc:creator>
+    </item>
+    <item>
+      <title>Do Execution Profiles Help LLMs Optimize Code? A Controlled Study with Open-Weight Models</title>
+      <link>https://arxiv.org/abs/2612.06881</link>
+      <description>arXiv:2612.06881v1 Announce Type: cross 
+Abstract: Large language models (LLMs) can optimize code by identifying inefficient operations and generating faster alternatives. Scalene, a Python performance profiler, identifies costly operations by showing where execution time is spent. We develop a benchmark and evaluation framework to examine when profiling improves optimization, including when models can revise earlier attempts using execution feedback. Six open-weight models optimize 20 Python functions with bottlenecks that are apparent or hidden in the source, and with either one principal optimization target (single-issue) or several interconnected stages (multi-issue). Across 7,200 calls, we compare independent rewrites with successive revisions, with and without profiles, using correctness tests and controlled performance measurements. Providing the original profile did not measurably improve independent rewrites. During iterative optimization, updated profiles improved speed by 1.20x for hidden bottlenecks (95% CI 1.08-1.33). Feedback increased correctness by 11 percentage points. Across all conditions, multi-issue workloads had lower correctness and smaller speedups.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.06881v1</guid>
+      <category>cs.SE</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Nafis Tahmid, Mohammad Sadat Hossain, Rifat Shahriyar</dc:creator>
+    </item>
+    <item>
+      <title>TRACE: Tool-Relevance-Aware Cache Eviction with Conformal Guarantees for Agentic Inference</title>
+      <link>https://arxiv.org/abs/2611.34954</link>
+      <description>arXiv:2611.34954v2 Announce Type: replace-cross 
+Abstract: Agentic large language models equipped with many tools spend most of their KV cache on tool schemas, and this schema-dominated portion sets the practical compression ceiling. Existing compression methods are commonly tuned against cheap proxies such as perplexity, and how much of the schema cache a turn actually needs to preserve task success remains unknown. On the Berkeley Function Calling benchmark, a turn exposes about 28 tools while its reference calls invoke an average of 1.7. The schema cache of the uninvoked tools occupies 77% to 86% of the prefix, and removing it at prefill leaves task success essentially unchanged, whereas same-count random removal is catastrophic. We turn this finding into TRACE: a lightweight predictor ranks the tools of the current turn, a keep rule prefills the turn's cache with only their schemas, and a conformal layer calibrates the keep size against a risk budget. To our knowledge, this calibration gives the first distribution-free guarantee on the net task-success degradation caused by cache compression. The best-effort point retains 17% of the base prefix and 25% of the long-context prefix at a 3 to 5 point cost, and at risk budget $\alpha = 0.10$, an expected net loss of at most 10 points of turn success per task, the certificate selects a compressed member of the deployed keep-size family in all four model-context settings, a 3.9-6.2$\times$ eviction-only reduction. Per-turn tool relevance, not removed volume, is what makes aggressive schema compression safe, and calibration is what makes it certifiable.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.34954v2</guid>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Qi Luo, Kunlin Li, Ziwen Wang, Dongsheng Wang, Yun Chen</dc:creator>
+    </item>
+  </channel>
+</rss>
