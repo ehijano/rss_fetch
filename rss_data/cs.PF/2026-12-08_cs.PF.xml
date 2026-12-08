@@ -7,12 +7,238 @@
     <atom:link href="http://rss.arxiv.org/rss/cs.PF" rel="self" type="application/rss+xml"/>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 05:00:01 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:23:34 +0000</lastBuildDate>
     <managingEditor>rss-help@arxiv.org</managingEditor>
     <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
     <skipDays>
       <day>Sunday</day>
       <day>Saturday</day>
     </skipDays>
+    <item>
+      <title>When Do Library Optimizations Speed Up Applications? A Historical Study with Retrobench</title>
+      <link>https://arxiv.org/abs/2612.11692</link>
+      <description>arXiv:2612.11692v1 Announce Type: new 
+Abstract: Microbenchmarks of individual operations often provide the only timings available to a library maintainer before release. A change elsewhere in the library can slow an application without affecting those measurements or drawing attention in the release notes. Even when a project benchmarks an entire application, an upgrade can speed up one caller and slow another. Each additional workload takes time to run on every commit and must be maintained as the library evolves.
+  Retrobench supports continuous and historical benchmarking. It archives tested builds so that maintainers can run new workloads on earlier revisions. We studied 4,567 recorded revisions of 26 middleware libraries under more than 800 workload conditions. A change to Badger's write-ahead log, described in terms of disk usage, reduced the time to apply 16 Bitcoin blocks by 74.8%. Two read-only workloads on the same index changed by less than 0.5%. In a separate workload of reads and updates, the time saving fell from 66.2% under the historical defaults to 4.3% when both revisions used asynchronous writes.
+  We compared the time saved on an individual operation with the time saved on the complete application workload. In Parquet, integer decoding took 13.8% less time, yet the time to read a column changed by less than 0.01%. In redb, faster savepoint restoration sped up a complete rollback by a factor of 1.53 to 15.83. Replaying both revisions lets maintainers evaluate an upgrade under the workload and guarantees of the application that will use it.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.11692v1</guid>
+      <category>cs.PF</category>
+      <category>cs.SE</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Amin Rezaei, Pouya Parsa</dc:creator>
+    </item>
+    <item>
+      <title>When Does the Hardware CRC Unit Pay Off? Cycle-Accurate Comparison with Lookup-Table and Sliced Software CRC on the STM32L432KC</title>
+      <link>https://arxiv.org/abs/2612.08727</link>
+      <description>arXiv:2612.08727v1 Announce Type: cross 
+Abstract: Many STM32 microcontrollers contain a configurable CRC unit, but published comparisons with software implementations are scarce, often use a bit-by-bit software reference, and cover only CRC-32. We measure CRC-32, CRC-16/MODBUS and CRC-8 on an STM32L432KC (Arm Cortex-M4F running at 80 MHz) with the DWT cycle counter, for block sizes from 4 to 4096 bytes. Each algorithm is implemented in software (bitwise, lookup table, slicing-by-4) and in hardware (CPU access, unrolled CPU access, DMA). With a preconfigured peripheral, the hardware is faster than the fastest software variant from the smallest measured block of 4 bytes on (1.2-1.6x). It exceeds a factor of 2 from 16 bytes for CRC-32 and CRC-16 and from 32 bytes for CRC-8. At 4096 bytes the speedup over slicing-by-4 is 4.6x (CRC-32), 4.8x (CRC-16) and 3.0x (CRC-8); over a plain lookup table it is 7.9x, 8.7x and 4.5x. The smaller gain for the non-reflected CRC-8 results from the missing input bit reversal and from byte-wise DMA transfers. A linear run-time model $T(n)=a+bn$ reproduces all measurements at multiples of four bytes exactly and yields crossover points between variants. All measurements assume a best case (warm cache, data in SRAM, no interrupts, peripheral already configured); the cost of reconfiguring the peripheral and of the CPU load during DMA is not measured.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.08727v1</guid>
+      <category>cs.AR</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Eric Fischer, Gerold Bausch</dc:creator>
+    </item>
+    <item>
+      <title>RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs</title>
+      <link>https://arxiv.org/abs/2612.08817</link>
+      <description>arXiv:2612.08817v1 Announce Type: cross 
+Abstract: Ternary (1.58-bit) LLMs fit capable models on edge devices. During inference, steps that process many tokens at once, such as prompt prefill, set much of their response time and usually run on the CPU. Lookup-table (LUT) kernels are the state of the art for this workload, yet on an Apple M1 a 4-bit multiply kernel that reads more than twice the weight bytes can beat the best batched LUT kernel on every weight shape. We show that LUT kernels optimize the wrong cost: a table read is a load from cache, and what limits the kernel is where its results are summed. Published kernels keep narrow partial sums in memory, which spill out of L1 at real layer sizes and need a separate widening pass. A cost model built on measured instruction rates explains this and shows which instruction mix favors a lookup over a multiply on each chip. Building on this analysis, we design RegLUT, which reads stored weights directly as indices into L1-sized tables, keeps a block of partial sums in vector registers, and builds each table once across threads. Inside llama.cpp, with outputs bit-exact against a scalar reference, RegLUT speeds up prefill by up to 1.69x over Vec-LUT and up to 2.97x over llama.cpp's ternary kernel across four models and four edge CPUs, including a phone, while using up to 28% less energy than Vec-LUT. Code and data are available at https://github.com/oadtq/reglut</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.08817v1</guid>
+      <category>cs.DC</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Bao Q. Tran, Cuong D. Do</dc:creator>
+    </item>
+    <item>
+      <title>Cache Prefetching for ML-Relevant DSP Kernels: A Trace-Driven Characterization</title>
+      <link>https://arxiv.org/abs/2612.09203</link>
+      <description>arXiv:2612.09203v1 Announce Type: cross 
+Abstract: Similar prefetching performance need not require similar prefetch activity in CPU-executed computational kernels relevant to machine learning (ML). In a fixed, trace-driven matrix-multiplication pilot, L1D IPCP and Berti achieve 0.99799 and 0.99678 instructions per cycle (IPC), respectively -- a difference of approximately 0.12% -- while Berti generates 60.11% fewer L1D prefetch requests. Their useful-to-filled prefetch ratios are 75.39% and 99.78%, respectively; both improve IPC by approximately 47% over no prefetching. On convolution, Berti achieves a 10.89% IPC gain versus IPCP's 10.80%, with 98.88% fewer L1D prefetch requests. We contextualize this observation with 13 frozen digital-signal-processing (DSP) instruction traces containing exactly 1,274,683,876 dynamic records and 52 position-stratified characterization windows. Full-trace adjacent source-address same-line fractions range from 29.34% to 70.72%. A separate, prospectively specified pilot completes 12 matched runs for FFT, convolution, and matrix multiplication under four configurations. The results motivate joint examination of locality, cache-miss behavior, and prefetch activity. They are single-attempt results from one Athena-derived CPU-style simulator, not demonstrations of energy savings or end-to-end ML inference acceleration.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.09203v1</guid>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Tushar Dhananjay Kale, Prathamesh Kanchan Redkar, Soma N. Ghosh, Shilpa P. Metkar</dc:creator>
+    </item>
+    <item>
+      <title>Beyond GPU memory at in-core speed: streaming PDE solvers from near-node flash</title>
+      <link>https://arxiv.org/abs/2612.10012</link>
+      <description>arXiv:2612.10012v1 Announce Type: cross 
+Abstract: Large time-advanced PDE simulations on GPU devices are often limited by the device memory. On El Capitan-class systems, each CPU-GPU device (APU) has a unified HBM pool. Critically, each 16-node chassis shares a near-node flash device, called a Rabbit, with about 4 times more memory of the nodes it serves. We present a streaming approach that keeps the solver state on the near-node flash and demonstrate it on the compressible Euler and acoustic wave equations. Temporal blocking with skewed tiles advances each block several time steps for each flash read. The temporal blocking factor needed to hide the I/O follows from a balance of compute rate and flash bandwidth. Compressed storage uses 8 bits per value, allocated on the GPU by rate and distortion. Results show that a compressible fluid flow solver on a 4-way MI300A node holds 21.8 times its in-core capacity while executing at 96% of in-core speed in fp32, and 100 times at 94% when the state is compressed. From 1 to 256 nodes, the compressible flow solver with compressed storage executes at 82-89% of in-core speed. A second solver, simulating the acoustic wave equation, demonstrates flexibility of the approach and executes at about 90% of in-core speed. A cost model, built from instrumented devices, is predictive; the time of a tile sweep for both equations matches to within 11%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.10012v1</guid>
+      <category>cs.DC</category>
+      <category>cs.PF</category>
+      <category>physics.comp-ph</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Spencer H. Bryngelson</dc:creator>
+    </item>
+    <item>
+      <title>GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step</title>
+      <link>https://arxiv.org/abs/2612.10247</link>
+      <description>arXiv:2612.10247v1 Announce Type: cross 
+Abstract: Hybrid CPU-GPU inference serves a Mixture-of-Experts (MoE) model that does not fit in GPU memory by computing some experts on the host CPU, with one CPU hand-off per MoE layer. Ostinato recently moved this hand-off from host callbacks into GPU kernels on NVIDIA GPUs, through a device-side mailbox in mapped host memory. We bring the mechanism to Intel GPUs, in SGLang with kt-kernel's AMX experts on an Arc Pro B60 and a Xeon 6980P.
+  The B60 does not declare atomic access to host memory shared with the CPU. A kernel that waits on such memory anyway lost 76-84% of the CPU's updates with atomic loads, and with plain loads saw host writes only in runs where another process used, or may have used, the device. With the completion word in device memory mapped into the host, 2,132,000 round trips, fully checked on the device, were correct, and a round trip adds 10 $\mu$s to a recorded graph.
+  For Qwen3-30B-A3B (61 GB) on one 24 GB B60, the decode step then records into one device graph, the hand-off's host path of about 8 ms per token is gone, and the CPU expert step it used to hide becomes the critical path. We find two causes on the dual-socket Xeon. Each GPU phase slows the next CPU step by 30-40%, also under the performance governor, because the uncore clock falls from 2.2 to 1.4 GHz while the CPU waits; holding it up removes the slowdown. And the kernel's batch-1 task split leaves most threads idle. Light DRAM traffic from spare cores during GPU phases and a finer, bit-identical task split shorten the CPU step from 277 to 166 $\mu$s per layer. With them and SGLang's XPU attention, a token takes 16.2-17.0 ms, against 24.1-25.6 ms for the unchanged host-orchestrated bridge in six same-day comparisons (1.42-1.58x) and 18.3 ms for the bridge with the same changes, which help it too. The CPU-side changes leave every GSM8K answer unchanged; the XPU attention costs 0.8 points (95.2 to 94.4%).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.10247v1</guid>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Siju Samuel (Intel Corporation)</dc:creator>
+    </item>
+    <item>
+      <title>Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies</title>
+      <link>https://arxiv.org/abs/2612.10255</link>
+      <description>arXiv:2612.10255v1 Announce Type: cross 
+Abstract: Large pretrained visuomotor policies are advancing rapidly, but inference latency limits their deployment in the real world. Asynchronous inference overlaps policy computation with robot execution, yet it can underperform synchronous execution, and faster inference can lower success further. We trace this gap to a start-point mismatch: the arriving chunk assumes its skipped prefix was executed, while the robot followed the previous chunk. Our prefix correction adjusts the first executed increment using the displacement difference between that prefix and the commands issued during inference. After correction, asynchronous success follows the synchronous success curve at d+E, where d is inference delay and E is execution length, both in control steps. FIT applies this correction without retraining and selects the longest execution length with near-optimal success predicted by this curve. Because shorter delays permit longer execution at the same predicted success, the curve and measured latency also determine how many robots can share a GPU. Across six policies on LIBERO-10 and RoboCasa, FIT reduces the per-delay-step slope of the success gap to the synchronous curve by 85%. On RoboCasa, FIT raises a world action model's success by 6.3 percentage points over the official default with 21% fewer inference calls. On a shared GPU, FIT serves twice as many robots as the official default.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.10255v1</guid>
+      <category>cs.RO</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Han Liu, Zesen Zhao, Boyuan Zheng, Hui Shen, Joyce Chai, Z. Morley Mao</dc:creator>
+    </item>
+    <item>
+      <title>SHARD: Sub-Transformer Harnessing for Adaptive Resource-Aware Deployment</title>
+      <link>https://arxiv.org/abs/2612.11081</link>
+      <description>arXiv:2612.11081v1 Announce Type: cross 
+Abstract: Edge AI systems must deliver on-device inference under strict latency, energy, and memory constraints while adapting to dynamically varying resource budgets at runtime. Vision Transformers (ViTs) achieve state-of-the-art accuracy, but their fixed compute and memory demands hinder edge deployment. We propose SHARD, a sub-transformer harnessing framework that converts a pretrained ViT into a hierarchy of nested sub-transformers for resource-aware adaptive inference. SHARD introduces Head-Aware Sharding, which preserves all attention heads while proportionally scaling their embedding subspaces, maximizing parameter sharing without accuracy degradation. A complementary Delta Runtime Manager enables low-overhead transitions between configurations via incremental parameter loading. On NVIDIA Jetson Orin, SHARD achieves up to 2x faster inference and 65% lower energy per inference than existing approaches, while achieving a more favorable accuracy-FLOPs Pareto frontier.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.11081v1</guid>
+      <category>cs.LG</category>
+      <category>cs.AI</category>
+      <category>cs.CV</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.1145/3840404.3848329</arxiv:DOI>
+      <dc:creator>Sudaksh Kalra, Rob Bieman, Dolly Sapra</dc:creator>
+    </item>
+    <item>
+      <title>SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload</title>
+      <link>https://arxiv.org/abs/2612.11196</link>
+      <description>arXiv:2612.11196v1 Announce Type: cross 
+Abstract: Supercomputing centers and GPU clusters now operate LLM inference services for thousands of users, and agentic applications send them long, multi-turn sessions. Prefix caching makes these sessions cheap but forces a node's GPU memory to hold both the running requests and the cache that accelerates them. This coupling makes a serving node metastable: a short overload can collapse vLLM, leaving cache hits and goodput at zero long after the load subsides. Capping the active sessions prevents the collapse, but existing session-level controllers park the sessions they cannot admit. We show in a queueing model that parking turns a transient overload into a lasting backlog, whereas rejecting excess sessions at their first request confines its after-effect to the sessions already admitted. We present SALT (Session Admission via Life Tables), a session-level admission control scheme for unmodified vLLM that decides once per session, at its first request, and never rejects a turn of an admitted session. SALT sizes its session window without tuning: it budgets each session at its lifetime-average KV-cache footprint, learned online in a life table, plus a Gaussian margin. In 23 overload runs, SALT never collapses, whereas vLLM's default scheduler collapses in 22. SALT improves goodput after an overload by 6.7x over vLLM's default scheduler and by 33% over Mooncake-style request rejection. Compared with the parking of CONCUR and Basin, it starts 2.5-3.4x as many sessions within the first-token latency objective.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.11196v1</guid>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jie Dai, Meng Hao, Weizhe Zhang, Jiaxi Li, Hongwei Yang, Hui He, Desheng Wang</dc:creator>
+    </item>
+    <item>
+      <title>MGraph: A Multi-Level Graph-Based System for Observing, Diagnosing, and Simulating Large-Scale LLM Training</title>
+      <link>https://arxiv.org/abs/2612.11421</link>
+      <description>arXiv:2612.11421v1 Announce Type: cross 
+Abstract: In large-scale LLM training, distributed synchronization and concurrent streams obscure what truly limits end-to-end performance: delays propagate across devices, while local speedups often fail to shorten step time. Disconnected workload, framework, and hardware measurements further hide whether slowdowns stem from load skew, execution stalls, or hardware faults. Existing tools sit at two extremes: kernel tracers are too heavy for continuous production use and lack end-to-end dependency context, whereas coarse stage-level models miss fine-grained overlap. We present MGraph, a system unifying lightweight runtime observability with multi-level dependency-graph modeling. Exploiting the static schedule of synchronous training, MGraph compiles job configurations and framework semantics into an all-rank dependency graph (PipelineIR and OperationIR). At runtime, it collects workload metrics, operation traces, kernel and call-stack traces (KernelIR), and hardware telemetry, aligning them onto the graph via semantic identities, submission order, and a shared clock. A single critical-path timing model separates execution time, host launch delays, and wait delays for bottleneck observation, root-cause diagnosis, and what-if simulation. Deployed in production training and daily development, MGraph has guided optimizations raising per-GPU effective TFLOPs by over 15% cumulatively, while pre-deployment simulation correctly predicts whether each change helps in all five evaluated comparisons. In two live production slowdowns, diagnosis isolates each fault to one machine, distinguishing GPU clock throttling from host-side interrupt stalls. With symmetric-rank pattern reuse, MGraph compiles 100K-GPU graphs in 41.8 s using 7.4 MB. In production runs, sampling every 20 steps adds under 0.1% overhead, and on-demand binding keeps single-step diagnosis to tens of seconds.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.11421v1</guid>
+      <category>cs.AI</category>
+      <category>cs.DC</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yulong Ao, Qingliang Zhang, Weitao Li, Ke Yang, Yufeng Yang, Shaopu Song, Da Chen, Xingyi Han, Shun Yao, Xingchuan Gu, Yuze Wenren, Zhenhua Fan, Xiangjun Song, Zihang Ma, Gengxin Li, Songlin Li, Mingliang Tao, Huiyang Li, Lai Yuan, Xunhao Lai, Haohai Sun, Pengyu Zhao</dc:creator>
+    </item>
+    <item>
+      <title>PriorMotion: Generative Class-Agnostic Motion Prediction with Raster-Vector Motion Field Priors</title>
+      <link>https://arxiv.org/abs/2412.04020</link>
+      <description>arXiv:2412.04020v4 Announce Type: replace-cross 
+Abstract: Reliable spatial and motion perception is essential for safe autonomous navigation. Recently, class-agnostic motion prediction on bird's-eye view (BEV) cell grids derived from LiDAR point clouds has gained significant attention. However, existing frameworks typically perform cell classification and motion prediction on a per-pixel basis, neglecting important motion field priors such as rigidity constraints, temporal consistency, and future interactions between agents. These limitations lead to degraded performance, particularly in sparse and distant regions. To address these challenges, we introduce PriorMotion, an innovative generative framework designed for class-agnostic motion prediction that integrates essential motion priors by modeling them as distributions within a structured latent space. Specifically, our method captures structured motion priors using raster-vector representations and employs a variational autoencoder with distinct dynamic and static components to learn future motion distributions in the latent space. Experiments on the nuScenes dataset demonstrate that PriorMotion outperforms state-of-the-art methods across both traditional metrics and our newly proposed evaluation criteria. Notably, we achieve improvements of approximately 15.24% in accuracy for fast-moving objects, an 3.59% increase in generalization, a reduction of 0.0163 in motion stability, and a 31.52% reduction in prediction errors in distant regions. Further validation on FMCW LiDAR sensors confirms the robustness of our approach. Code is available at https://github.com/curryqka/PriorMotion.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2412.04020v4</guid>
+      <category>cs.CV</category>
+      <category>cs.PF</category>
+      <category>cs.RO</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:journal_reference>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2025, pp. 27284-27294</arxiv:journal_reference>
+      <dc:creator>Kangan Qian, Jinyu Miao, Xinyu Jiao, Ziang Luo, Zheng Fu, Yining Shi, Yunlong Wang, Kun Jiang, Diange Yang</dc:creator>
+    </item>
+    <item>
+      <title>PORTAL - Part I: A Controllable Landscape Generation Framework for Continuous Optimization</title>
+      <link>https://arxiv.org/abs/2512.00288</link>
+      <description>arXiv:2512.00288v2 Announce Type: replace-cross 
+Abstract: Explaining optimizer behavior requires test problems whose construction can be varied deliberately. Fixed benchmark suites restrict this variation, while existing generators can entangle construction choices that a study needs to examine separately. Performance differences can then reflect several simultaneous changes, obscuring their interpretation. These limitations also affect the problems used to train and evaluate automated algorithm selectors and designers. This paper develops the landscape-construction foundations of the Platform for Optimization Research, Testing, Analysis, and Learning (PORTAL), a framework combining problem construction, collection curation, and instance realization for continuous optimization. Complete, reusable recipes record how each problem is constructed, separating those decisions from collection membership and the protocols used to vary evaluation instances. An additive component formulation allows curvature to vary while retaining separability in its unrotated, untransformed form. Reference-scale calibration reduces unintended dominance when differently parameterized components are combined, without prescribing their global basin coverage. Composable transformations add ruggedness and multimodality while preserving component centers and local leading-order basin structure. The proposed three-layer architecture combines these components into multi-basin landscapes and weighted compositions over disjoint variable blocks, retaining known optimum information. The software supports problem construction, interactive visualization, and optimizer evaluation. The resulting controls support studies that vary selected construction choices across different landscape configurations and provide explicitly specified problems for research-specific task collections. PORTAL Studio and the Python source code are available at [https://github.com/EvoMindLab/PORTAL].</description>
+      <guid isPermaLink="false">oai:arXiv.org:2512.00288v2</guid>
+      <category>cs.NE</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Danial Yazdani, Mai Peng, Delaram Yazdani, Mohammad Nabi Omidvar, Shima F. Yazdi, Yuan Sun, Trung Thanh Nguyen, Changhe Li, Carlos A. Coello Coello, Xiaodong Li</dc:creator>
+    </item>
+    <item>
+      <title>From Throughput to Deployment Decisions: Roofline-Based Diagnosis for On-Device LLM Inference</title>
+      <link>https://arxiv.org/abs/2602.11506</link>
+      <description>arXiv:2602.11506v5 Announce Type: replace-cross 
+Abstract: On-device large language model inference is increasingly used in industrial NLP systems, but deployment decisions remain difficult to make from latency or throughput alone. These metrics show how fast a model runs, yet they hide the physical reason for that performance. Therefore, we present RooflineDiag, a Roofline-based framework that diagnoses on-device LLM inference by relating measured performance to the memory and compute limits of the target hardware. The framework estimates operational intensity for each deployment and uses it to identify whether the model is constrained by bandwidth, compute or poor hardware fit. It also summarizes memory pressure and optimization headroom through model-hardware diagnostic measures. Experiments across representative on-device settings show that workload shape often determines the bottleneck regime. They further explain why quantization is most useful for memory-bound generation, why deeper models can encounter an early memory wall and why KV-efficient attention improves hardware utilization. Our RooflineDiag turns raw deployment measurements into practical guidance for on-device model selection and optimization.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2602.11506v5</guid>
+      <category>cs.LG</category>
+      <category>cs.AI</category>
+      <category>cs.AR</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zhen Bi, Xueshu Chen, Luoyang Sun, Yuhang Yao, Yan Wang, Qing Shen, Jungang Lou, Cheng Deng</dc:creator>
+    </item>
+    <item>
+      <title>ADELIA: Automatic Differentiation for Efficient Laplace Inference Approximations</title>
+      <link>https://arxiv.org/abs/2605.06392</link>
+      <description>arXiv:2605.06392v2 Announce Type: replace-cross 
+Abstract: Spatio-temporal Bayesian inference drives environmental and health sciences using latent Gaussian models. Integrated nested Laplace approximations (INLA) enable inference for these models at HPC scale but rely on derivative-based optimization over $d$ hyperparameters. State-of-the-art INLA implementations approximate derivatives via central finite differences (FD), requiring $2d{+}1$ evaluations. These evaluations are embarrassingly parallel, but total work and energy grow with $d$, limiting time-to-solution under fixed budgets. Reverse-mode automatic differentiation (AD) computes exact gradients in one forward-backward evaluation independently of $d$, but its efficient application to INLA's structured-sparse kernels is an open challenge. We present ADELIA, the first AD-enabled INLA implementation with a structure-exploiting multi-GPU backward pass leveraging model sparsity. We evaluate ADELIA on ten benchmark models, including real-world air-pollution monitoring. On production-scale models with up to 1.9M latent variables, ADELIA achieves $8.1$--$13.5\times$ per-gradient speedups over FD on equal hardware and substantially improves convergence quality where FD stalls. Even when scaled to 16--64 GPUs to match ADELIA's wall-clock time, FD consumes $7.2$--$13.1\times$ more energy.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2605.06392v2</guid>
+      <category>cs.DC</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Afif Boudaoud, Lisa Gaedke-Merzh\"auser, Alexandros Nikolaos Ziogas, Vincent Maillou, Alexandru Calotoiu, Marcin Copik, H{\aa}vard Rue, Mathieu Luisier, Torsten Hoefler</dc:creator>
+    </item>
+    <item>
+      <title>When the Same Prompt Gives Different Answers (and the Same Answer Isn't Always Right): A Taxonomy of Failure Mechanisms, Testing, and Mitigation Strategies for LLM-Assisted Evidence Synthesis Read-and-Evaluate Tasks</title>
+      <link>https://arxiv.org/abs/2610.39070</link>
+      <description>arXiv:2610.39070v3 Announce Type: replace-cross 
+Abstract: LLM read-and-evaluate tasks include study screening, data extraction, risk-of-bias assessment, and critical appraisal in the evidence synthesis field. These task differ in the amount of LLM interpretation they require. Some tasks involve retrieving relatively simple information, such as an author name, sample size, or publication year. Others require the LLM to read source material, interpret it against predefined criteria, and make a judgement. Researchers should assess whether LLM judgements are accurate, supported by appropriate source evidence, and reproducible under specified conditions. A correct judgement does not necessarily indicate that the underlying evaluation process is reliable. We developed a taxonomy for identifying mechanisms that may compromise these properties and for informing the selection and reporting of appropriate evaluation methods. The taxonomy outlines potential ways that LLM judgments from read-and-evaluate tasks can fail, called TRAILS (Taxonomy of Reliability And Instability in LLM-assisted evidence Synthesis). The TRAILS taxonomy addresses two complementary questions. First, what mechanisms can cause the same read-and-evaluate task to produce different judgements across repeated LLM runs? Second, what mechanisms can systematically affect the judgement or required output in a way that is not apparent from the judgement itself? This study presents 38 mechanisms and identifies the deployment settings in which each can operate, approaches for testing them, and mitigation strategies. We also show why repeatability or accuracy does not rule out a hidden judgement failure and why human evaluation should assess whether a judgement is grounded in the supplied evidence, independent of inappropriate external influence, and produced through a process that can be examined and verified.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2610.39070v3</guid>
+      <category>cs.AI</category>
+      <category>cs.PF</category>
+      <category>stat.ME</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Carole Lunny, Ian Goodman, Stefano Berrone, Connor TA Brenna, Emma K Reid, Ivan Perez-Neri, Shailesh Kolekar, Nityanand Jain, Ashwin Kamath, Lucas HCC Santos, Yulia Otmakhova, Heba Hussein, Diana M Cespedes, Gioia Dahdal, Salmaan Kanji</dc:creator>
+    </item>
+    <item>
+      <title>Shoonya: Zero-Socket In-Process Small Language Models for Graph Databases with Schema-Epoch KV Caching, Live Catalog Logit Masking, and Verifier-Advantage Distillation</title>
+      <link>https://arxiv.org/abs/2611.28502</link>
+      <description>arXiv:2611.28502v2 Announce Type: replace-cross 
+Abstract: Coupling a property-graph database to an external language-model server imposes a three-part socket tax: serialization overhead dwarfing microsecond graph reads, repeated prefill of verbose schemas, and blind decoding divorced from the live catalog and multi-version concurrency control (MVCC) engine. We present Shoonya, from-scratch commercially clean (0.0% non-commercial or share-alike data) tri-modal (Python, Rust, OpenCypher) small language models (16.8M to 1.07B parameters) co-designed with shoonya-infer, a zero-dependency pure-Rust runtime embedded inside the samyama-graph-enterprise address space. Direct GraphStore references unlock three database-native primitives: (1) an epoch-invalidated SchemaPrefixCache over a copy-on-write PagedKvArena accelerating warm CPU time-to-first-token by 4.91x--13.68x with O(1) DDL invalidation; (2) a 36 us columnar catalog and source-span logit mask enforcing valid ontology identifiers and verbatim spans; and (3) a sub-65 us read-only MVCC gate serving Tier-0 queries inside 389.8 MiB INT8 RSS (59.8--67.9 tok/s) with 0.0% hallucination leak. Rank-factorized tied embeddings (-74.5% vocabulary weights), atomic indentation tokens (0/421 indentation errors), 4:1 grouped-query attention with 2:1 cross-layer KV sharing (-93.75% INT8 KV memory), Warmup-Stable-Decay training, KnOTS SVD merging, Step-GRPO, and Rust Jacobi SVD governance keep 100% of layers heavy-tailed ($\alpha \in [1.88, 2.20]$). Finally, we synthesize nine lessons across v0.1--v1.0, resolving a Reverse-Token-Density Distillation Trap via teacher scaling and zero-VRAM Verifier-Advantage-Gated Knowledge Distillation (AdvKD), recovering +13.61 MBPP points (33.07%) while reaching 100% validity on enrichment, grounded extraction, and tool planning.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.28502v2</guid>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Madhulatha Mandarapu, Sandeep Kunkunuru</dc:creator>
+    </item>
   </channel>
 </rss>
