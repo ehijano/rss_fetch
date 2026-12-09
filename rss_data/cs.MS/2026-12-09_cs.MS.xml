@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.MS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.MS</link>
+    <description>cs.MS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.MS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 09 Dec 2026 05:22:33 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>NeoN: A domain specific language for computational fluid dynamics</title>
+      <link>https://arxiv.org/abs/2612.13273</link>
+      <description>arXiv:2612.13273v1 Announce Type: new 
+Abstract: NeoN is an open-source C++20-compliant library for developing high-performance computational fluid dynamics (CFD) software on heterogeneous GPU and multicore CPU systems. It provides a domain specific language (DSL) for expressing partial differential equations through finite-volume operators, while retaining fine-grained control over discretisation, matrix assembly and execution. Discretisation policies generate stencil coefficients, which are assembled into standard sparse matrix formats (e.g., CSR) and solved using external linear solver backends such as Ginkgo. NeoN utilises lazy evaluation to defer matrix assembly until execution. This architecture avoids unnecessary temporaries during matrix assembly and enables optimisations on the abstract syntax tree (AST), for example via fused GPU kernels with higher arithmetic intensity. Additionally, NeoN is designed to be integrated into other CFD frameworks through its API. To ensure performance across architectures while guaranteeing correct results, NeoN employs a robust continuous integration system that includes automated build validation, extensive GPU compatibility testing on AMD, NVIDIA, and Intel GPUs, and automated benchmarking.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.13273v1</guid>
+      <category>cs.MS</category>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Dheeraj Raghunathan, Chih-Ta Wang, Hendrik Hetmann, Andrei Maftei, Jakob Niessner, Bevan Jones, Gregor Weiss, Marcel Koch, Yu-Hsiang Tsai, Henning Scheufler, Gregor Olenik</dc:creator>
+    </item>
+    <item>
+      <title>Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations</title>
+      <link>https://arxiv.org/abs/2612.12468</link>
+      <description>arXiv:2612.12468v1 Announce Type: cross 
+Abstract: Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores reinforcement learning (RL) rollouts gets different log-probabilities than the inference engine that generated them, GPUs from different vendors and generations give different outputs, and auditors cannot tell tampering and bugs from numerical noise. Implementations add the same products in different orders, and rounding to BF16 occasionally turns a last-bit difference into a different stored value. Existing fixes, such as deterministic, batch-invariant kernels, make every component run the same kernels in the same order, which ties agreement to one implementation. We specify the result instead. Under correctly rounded inference, every stored value is the exact result of its operation, rounded once, so any two compliant implementations produce identical bits, whatever their kernels, batching, parallelism, or GPU. Exact computation is slow, but today's FP32 results almost always round correctly already. Certified rounding keeps fast tensor-core arithmetic, proves most outputs correctly rounded with a rigorous error bound from a validated hardware model, and recomputes the rest. For attention, an integer base-2 running maximum makes FlashAttention's BF16 probabilities independent of tiling. With Certunda, our implementation, the whole Llama-3.1-8B-Instruct model gives the same bits on NVIDIA H100 and AMD MI300X across batch sizes, tensor-parallel degrees, and decoding modes, and only 2-8% of linear-layer outputs are recomputed. Our RL rollouts generated on MI300X and rescored on H100 agree on every log-probability, while vLLM and Hugging Face differ on more than 90% of tokens. In small-batch decoding, certification costs 1.6-2.2x the same kernel without it, and with FP64 matrix units for larger batches, certified rounding is 6-144x faster than exact accumulation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.12468v1</guid>
+      <category>cs.LG</category>
+      <category>cs.CL</category>
+      <category>cs.DC</category>
+      <category>cs.MS</category>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yunqi Zhang, Vassil Dimitrov, Shaileshh Bojja Venkatakrishnan, Shayan Hamidi Dehshali</dc:creator>
+    </item>
+    <item>
+      <title>TomosipoDynamic: A native and unifying algorithm development framework for realistic dynamic CT reconstruction</title>
+      <link>https://arxiv.org/abs/2612.13229</link>
+      <description>arXiv:2612.13229v1 Announce Type: cross 
+Abstract: When an object changes during a CT scan, each time frame is seen from only a few angles. Reconstruction then need strong prior knowledge, and a variety of explicit or implicitly ways to express and implement it exist. The extra time dimension makes the problem computationally demanding, so efficiency matters already at the prototyping stage. Algorithms are usually developed in separate code bases, on top of tomography software tailored to static object scans. To address these challenges, we present a two-package open-source Python framework that models the dynamic data acquisition in a native and flexible way and unifies reconstruction methods in one efficient code base. "tomosipo_dynamic" provides a single time-aware operator that rebins the acquisition, streams it in bounded memory, and distributes it across GPUs, so realistic data sizes remain tractable in memory and time. "tsd_algorithms" consumes this operator and provides a modular environment for developing reconstruction algorithms. It unifies them as an alternation between a prior update and a data update, resembling plug-and-play methods with a frame generator in place of the denoiser. Each update is a pluggable slot with a declared temporal scope, from which the library derives frame batching and multi-GPU execution, while it supplies the data-fidelity gradient and attachable regularizers itself. We demonstrate the framework on representative methods from three very different reconstruction paradigms, namely motion compensation, time-dependent deep image prior (TD-DIP), and video diffusion. This includes the first application of TD-DIP to experimental cone-beam CT data, which we release along with the software framework.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.13229v1</guid>
+      <category>eess.IV</category>
+      <category>cs.MS</category>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Ezgi Demircan-Tureyen, Xinyuan Wang, Felix Lucka</dc:creator>
+    </item>
+  </channel>
+</rss>
