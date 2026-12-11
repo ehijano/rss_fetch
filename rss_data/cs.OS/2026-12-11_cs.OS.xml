@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.OS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.OS</link>
+    <description>cs.OS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.OS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 11 Dec 2026 05:12:18 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>AgentsOS: A Bare-Metal Rust OS Kernel for Multi-Agent Systems</title>
+      <link>https://arxiv.org/abs/2612.15688</link>
+      <description>arXiv:2612.15688v1 Announce Type: new 
+Abstract: AI agents are evolving from single assistants into large teams of cooperating workers sharing one machine. Hosting them requires managing hundreds to thousands of event-driven agents efficiently and running agent-generated code inside task environments composed on the fly. Conventional kernels assume the opposite: pre-built programs and environments configured ahead of execution. Agents therefore run as user-space processes, fragmenting each agent's state and generated code across processes, interpreters, and sandboxes. We present AgentsOS, an operating system kernel rebuilt around AI agents. AgentsOS centers the kernel on agents and combines three abstractions under one execution model, where an active agent runs a live program stream inside a runtime-composed environment. (1) Long-lived agents and transient activities coordinate through a kernel-wide subscription index. (2) Live program streams splice newly generated assembly-level fragments directly into native execution and let agents revise upcoming fragments on the fly. (3) Runtime-composed environments act as task-specific on-demand kernels that bind a task's memory regions and callable interfaces at runtime without a restart. Across 128-way Terminal-Bench tasks, AgentsOS cuts peak memory by 3.4-9.9x and CPU by 1.7-5.4x over Codex and Claude Code (widening to 5.0-14.5x and 3.1-8.6x without model latency), and by 22x and 15x over DeepSeek Harness (dsh), which OOMs in the matched 32 GB VM and requires 64 GB. On production-trace replay, AgentsOS scales to 10,000 agents in 643 MB with 9.5-10.6x less CPU than a Linux asyncio VM (10.4-11.9x minus libslirp, 14-22x vs. CLIs).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.15688v1</guid>
+      <category>cs.OS</category>
+      <category>cs.AI</category>
+      <category>cs.MA</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Huanyu Qu, Weihao Zhang, Yitong Zhou, Lukai Li, Songchen Ma</dc:creator>
+    </item>
+    <item>
+      <title>NOAH: Rethinking Thrashing in CXL Tiered Memory</title>
+      <link>https://arxiv.org/abs/2612.16915</link>
+      <description>arXiv:2612.16915v1 Announce Type: new 
+Abstract: CXL tiered memory keeps hot pages in local DRAM and cold pages in slower CXL memory. State-of-the-art tiering systems thrash, moving pages back and forth, both when the hot set overflows the fast tier and when bandwidth contention inverts the tiers' latencies. We trace thrashing to two root causes: policies are noise-blind, acting on sparse PEBS samples, and cost-blind, migrating pages that do not stay long enough to repay it. NOAH denoises each page's hotness with a hierarchical Gamma-Poisson model that borrows information across pages rather than over time; on GUPS, its error is 16% of the true rate, versus 74% for the best EWMA, which adapts 13x more slowly. NOAH then migrates a page only once the benefit accumulated over its persistence time, how long it has stayed hot or cold, exceeds the migration cost, scaled by the current thrashing level. Under overflow, NOAH migrates 11-27x fewer pages than state-of-the-art systems, yet reacts to phase changes as promptly as the most aggressive. Under inversion, NOAH settles at the balance point while Colloid keeps migrating, and runs up to 32% faster than Colloid. NOAH is the only system faster than no tiering on all ten real workloads.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.16915v1</guid>
+      <category>cs.OS</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Chih-Hsuan Chen, Tei-Wei Kuo, Yuan-Hao Chang</dc:creator>
+    </item>
+    <item>
+      <title>FerroLens: Detecting Flawed Safety Comments and Resulting Soundness Bugs in Rust-for-Linux</title>
+      <link>https://arxiv.org/abs/2612.15912</link>
+      <description>arXiv:2612.15912v1 Announce Type: cross 
+Abstract: The Rust language's type system and ownership model guarantee memory safety, eliminating many classes of bugs at compile time. As a result, Rust is being adopted in critical system software, including the Linux kernel, which now supports writing kernel modules and drivers in Rust, under the name Rust-for-Linux (R4L).
+  Unfortunately, the aforementioned guarantees only apply to safe Rust code. However, safe Rust restricts certain operations that are necessary in the kernel, such as managing raw pointers and interacting with C code. As a result, in the Linux kernel, unsafe Rust code is used heavily for these operations. Since the compiler cannot guarantee the soundness of such code, developers are required to write down their reasoning for why the code is sound in the form of safety comments. Unfortunately, as we will show, developers make mistakes in their reasoning, resulting in flawed safety comments, which can result in soundness bugs.
+  In this paper, we introduce a tool named FerroLens, which searches R4L's codebase for flawed safety comments as well as soundness bugs that can result from them. FerroLens has already found 391 flawed comments. Additionally, it has helped us detect 26 soundness bugs in the kernel.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.15912v1</guid>
+      <category>cs.CR</category>
+      <category>cs.OS</category>
+      <category>cs.SE</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Priya Govindasamy (University of California-Irvine), Dylan Zueck (University of California-Irvine), Yuan Tan (University of California, Riverside), Joseph Bursey (University of California-Irvine), Brian Kyle Le (University of California-Irvine), Ardalan Amiri Sani (University of California-Irvine), Chengyu Song (University of California, Riverside), Zhiyun Qian (University of California, Riverside)</dc:creator>
+    </item>
+    <item>
+      <title>GC-ECO: Breaking the Latency Wall in Large-Scale MoE Decoding</title>
+      <link>https://arxiv.org/abs/2612.16465</link>
+      <description>arXiv:2612.16465v1 Announce Type: cross 
+Abstract: Expert-parallel Mixture-of-Experts (MoE) decoding is limited by high-bandwidth memory (HBM) weight reads and pipeline stalls on the slowest GPU. Existing optimizations improve one factor at the expense of another: sharing GPU streaming multiprocessors (SMs) between communication and matrix multiplications (MegaMoE~\cite{deepgemm,dsv4}) throttles HBM bandwidth, whereas splitting tokens evenly across duplicated hot experts (EPLB~\cite{deepseekai2024deepseekv3}) triggers extra weight reads and pads fixed-size hardware tiles.\par\vspace{1.8mm}
+  We propose \eco{}, an execution scheme built on spatial SM partitioning in GC-MoE~\cite{gcmoe}---forming GC-MoE + \eco{}, abbreviated \sys{}---that uses dedicated communication SMs to remove dispatch stalls and tile imbalance with zero critical-path overhead. \eco{} replaces GC-MoE's three-step dispatch handshake with a two-step push-then-pull protocol that broadcasts compact routes before pulling activations on demand. While compute SMs run the local shared expert and single-copy (1-copy) experts, communication SMs pack tokens for duplicated (multi-copy) experts into whole tiles online and leave unused copies idle. Across 8--32 GB200 GPUs on DeepSeek-V4.1-Flash and GLM-5.3 production traces, \sys{} reduces MoE layer latency by up to $29.1\%$ over MegaMoE + EPLB, matching an offline oracle within $1\,\mu$s on most settings. In live 32-GPU SGLang serving, \sys{} cuts end-to-end time per output token (TPOT) by $10.8\text{--}11.7\%$ up to $32\mathrm{K}$ context ($516.7\mathrm{k\,tok/s}$).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.16465v1</guid>
+      <category>cs.DC</category>
+      <category>cs.OS</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Peng Chen, Yong Li, Jiarui Liu, Ling Tang, Hailiang Zhao, Xianliang Chen, Kan Liu, Tao Lan, Shuiguang Deng</dc:creator>
+    </item>
+    <item>
+      <title>PicoVMs: Agent Environments as Deterministic State Machines</title>
+      <link>https://arxiv.org/abs/2612.16603</link>
+      <description>arXiv:2612.16603v1 Announce Type: cross 
+Abstract: AI agents increasingly run untrusted commands in isolated, ephemeral Linux environments. These environments need to be lightweight, branchable, and reproducible. In existing stacks, heavy, scattered state makes branching costly, and nondeterminism makes past states hard to reproduce.
+  We introduce picoVMs, virtual machines that run these environments as deterministic state machines. PicoVMs co-design the guest kernel and virtual machine monitor (VMM) around three principles. A deviceless interface replaces virtual hardware with hypercalls, funneling all external events through one narrow boundary. Self-contained state keeps everything in guest memory, so branching needs no serialization. Deterministic execution makes state depend only on external events, so a compact journal of them rebuilds any past state.
+  We build Picobox, a picoVM for unmodified Linux container images. Host-coordinated memory management lets the host zero and reclaim memory, so environments start fast and stay small. A direct-access container filesystem shares images across environments and serves files from memory. A host fork branches an environment, sharing unmodified pages copy-on-write.
+  With an 8.5 kLoC kernel and VMM, Picobox runs the reference solutions of 98.7% of 1,067 tasks across six agent benchmarks and replays them identically. Compared with Kata Containers on Firecracker, it cold-starts in 1.58 ms, runs tasks 1.34x faster, packs 178x more idle environments, and branches up to 314x faster. Picobox is open source at https://github.com/picovm/picobox.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.16603v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.OS</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Shawn Wanxiang Zhong (University of Wisconsin-Madison), Junxuan Liao (University of Wisconsin-Madison), Xiangpeng Hao (Deterministic Machines), Andrea C. Arpaci-Dusseau (University of Wisconsin-Madison), Remzi H. Arpaci-Dusseau (University of Wisconsin-Madison)</dc:creator>
+    </item>
+    <item>
+      <title>Exploiting Dependency and Parallelism: Real-Time Scheduling and Analysis for GPU Tasks</title>
+      <link>https://arxiv.org/abs/2602.20826</link>
+      <description>arXiv:2602.20826v2 Announce Type: replace 
+Abstract: With the rapid advancement of Artificial Intelligence, the Graphics Processing Unit (GPU) has become increasingly essential across a growing number of safety-critical application domains. Applying a GPU is indispensable for parallel computing; however, the complex data dependencies and resource contention across kernels within a GPU task may unpredictably delay its execution time. To address these problems, this paper presents a scheduling and analysis method for Directed Acyclic Graph (DAG)-structured GPU tasks. Given a DAG representation, the proposed scheduling scales the kernel-level parallelism and establishes inter-kernel dependencies to provide a reduced and predictable DAG response time. The corresponding timing analysis yields a safe yet nonpessimistic makespan bound without any assumption on kernel priorities. The proposed method is implemented using the standard CUDA API, requiring no additional software or hardware support. Experimental results under synthetic and real-world benchmarks demonstrate that the proposed approach effectively reduces the worst-case makespan and measured task execution time compared to the existing methods up to 32.8% and 21.3%, respectively.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2602.20826v2</guid>
+      <category>cs.OS</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.1145/3770743.3804184</arxiv:DOI>
+      <arxiv:journal_reference>Proc. 63rd ACM/IEEE Design Automation Conference (DAC 2026)</arxiv:journal_reference>
+      <dc:creator>Yuanhai Zhang, Songyang He, Ruizhe Gou, Mingyue Cui, Boyang Li, Shuai Zhao, Kai Huang</dc:creator>
+    </item>
+    <item>
+      <title>Grouper: Scheduling Groups for Multi-Tenant Microsecond-Scale Microservices</title>
+      <link>https://arxiv.org/abs/2609.14123</link>
+      <description>arXiv:2609.14123v2 Announce Type: replace 
+Abstract: Modern microsecond-scale schedulers allocate cores and enforce budgets per process, even when multiple processes serve the same request or belong to the same tenant. This granularity weakens isolation between colocated tenants and adds overhead at service boundaries, where cores are repeatedly relinquished and reacquired. These extra core acquisitions disrupt cache locality and increase pressure on centralized allocators.
+  We present Grouper, a microsecond-scale scheduling system that allows microservices to execute requests as though they were a monolith while preserving process isolation. Grouper introduces the scheduling group, a collection of collaborating processes treated as a single resource allocation and accounting entity. By separating core allocation from core movement, Grouper enables group members to directly hand cores to one another as requests progress through the service graph. This fast path preserves the one-core-per-request invariant for sequential execution, while a general slow path accommodates execution patterns that cannot uphold it. Both paths operate under a common allocation policy that enforces group-level resource guarantees while retaining centralized control over core allocation and revocation.
+  Across two microservice applications, Grouper cuts median request latency by at least 25% relative to the fastest baseline with per-service process isolation and keeps p99 below 1 ms throughout the load and colocation sweeps. When one tenant's demand spikes ninefold, Grouper lets it borrow spare cores while limiting the increase in its neighbor's p99 to less than 70 $\mu$s.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.14123v2</guid>
+      <category>cs.OS</category>
+      <category>cs.DC</category>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Koosha Kazemi, Mohammad Siavashi, Ahmad Siavashi, Mohammad Izadi</dc:creator>
+    </item>
+  </channel>
+</rss>
