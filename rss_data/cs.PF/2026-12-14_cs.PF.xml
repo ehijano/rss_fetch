@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.PF updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.PF</link>
+    <description>cs.PF updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.PF" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 14 Dec 2026 05:03:24 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>LightSpec: Resilient Speculative Decoding for Scalable LLM Serving via Dynamic Scheduling</title>
+      <link>https://arxiv.org/abs/2612.17465</link>
+      <description>arXiv:2612.17465v1 Announce Type: new 
+Abstract: Speculative decoding reduces sequential target-model passes, but a fixed speculative workload can become counterproductive as candidate acceptance and serving load change. Existing dynamic methods adapt proposal structure, candidate allocation, or serving execution, yet remain restricted by a shared configuration, a given verification capacity, a particular candidate organization, or a specialized pipeline. We present LightSpec, a training-free framework that formulates dynamic speculative decoding as a closed-loop online scheduling problem, continuously balancing committed progress against the measured costs of drafting and verification. A runtime-aware value model estimates execution time per committed token by combining measured draft and verification costs with an exponential moving average of batch-level committed progress, avoiding unstable per-request acceptance prediction. Based on this model, a budget-then-fill scheduler separately selects the current verification budget and next draft configuration under their asymmetric costs, then uses token-level prefix-survival scores to assign the chosen verification capacity to promising prefix-valid candidates. Observed batch progress continuously updates the value estimate, using measured execution-cost tables. To realize these decisions without serializing the decode pipeline, LightSpec prepares budget-dependent execution shapes one step ahead during draft generation and performs only lightweight GPU-side candidate binding after draft outputs become available. We implement LightSpec in LightLLM with support for integrated MTP modules, autoregressive drafters, and parallel-block drafters. Across diverse models, workloads, proposal mechanisms, and serving conditions, LightSpec improves request throughput by up to 69% over fixed static baselines, 10.3% over a per-setting oracle static baseline, and 16.8% over the dynamic baseline ECHO.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.17465v1</guid>
+      <category>cs.PF</category>
+      <category>cs.CL</category>
+      <category>cs.LG</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Junyi Chen, Shihao Bai, Zaijun Wang, Xintong Zhao, Chenzhi Hu, Huiyang Xu, Zhou Ting, Hengsheng Lun, Ruihao Gong, Shengzhong Liu, Fan Wu, Guihai Chen</dc:creator>
+    </item>
+    <item>
+      <title>Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model</title>
+      <link>https://arxiv.org/abs/2612.17856</link>
+      <description>arXiv:2612.17856v1 Announce Type: new 
+Abstract: Qwen4-35B-A3B combines Gated DeltaNet linear attention, sparse attention, a 256-expert mixture of experts, a 20.5 GB n-gram embedding table and a built-in multi-token-prediction (MTP) head. We measure what this design means for serving the model on one NVIDIA H100 NVL. We compare vLLM, SGLang, TokenSpeed and llama.cpp, each with MTP on and off, on fixed-length and conversational workloads at concurrency 1-64 with three repeats per cell, ablate the vLLM configuration one setting at a time, sweep the prompt length up to 256K tokens, and record memory, GPU power and energy. With the n-gram table in host memory the GPU holds 39.7 GB of weights; whether memory or an engine's admission limit bounds concurrency depends on the engine and the prompt length. vLLM with MTP is the fastest engine for a single user (355 output tokens/s on conversational prompts) and reaches 4,050 tokens/s at 64 concurrent requests. MTP raises single-user speed by 15-88% on vLLM, SGLang and TokenSpeed but not on llama.cpp, and under load it helps on the conversational workload while lowering throughput on the fixed-length one; the recipe's default of three draft tokens was not faster than two in any cell we measured. KV-cache precision (NVFP4, FP8 or BF16) changes vLLM decode throughput by only a few percent, but NVFP4 prefill is 5-9% slower than FP8, and the NVFP4 pool holds 2.1 times as many tokens as BF16. Prefix caching raises throughput 2.5-fold on a shared-prefix workload at 64 concurrent requests, and single-request decode speed stays flat up to 256K-token prompts. At high concurrency the GPU sits at its 400 W power cap, and energy falls to 27 Wh per million output tokens. Every number is regenerated from logged runs by scripts that, with the harness and raw logs, are available at https://github.com/divakar-yadav/qwen4-h100-serving.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.17856v1</guid>
+      <category>cs.PF</category>
+      <category>cs.DC</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Divakar Kumar Yadav, Deepak Kumar, Tian Zhao</dc:creator>
+    </item>
+    <item>
+      <title>Auditing Acceptance-Curve Transfer for MTP Serving Under a Joint Latency Objective</title>
+      <link>https://arxiv.org/abs/2612.18125</link>
+      <description>arXiv:2612.18125v1 Announce Type: new 
+Abstract: We compare the choice and predicted benefit of enabling multi-token prediction (MTP) on a Qwen3.8-27B chat replay using acceptance curves measured on code and chat. Goodput counts requests meeting both latency limits per second of cohort intake. At 1.5 seconds to the first token and a mean of 30 ms per subsequent token, both curves and an always-ON rule matched the native winner in all nine paired runs across 8, 16, and 24 clients. Both curves underestimated every native gain with an ON timing adjustment calibrated at 96 clients and overestimated every gain with the OFF-based scale shared by both arms. In a retrospective 20-ms rescore at 24 clients, the adjusted chat forecast tied OFF in all three pairs despite native gains above six requests/s. At 30 ms, both curves favored ON in all 90 blocks with positive OFF goodput. The full simulated grid had zero strict disagreements: 135 blocks ran both ON curves, and 249 had zero OFF goodput, which precludes a strict disagreement. With C96-adjusted timing at 40 ms, six directly compared blocks disagreed and 94 newly positive OFF blocks lacked ON runs. With the same timing model, ending the scoring window at cohort completion gave seven disagreements at 30 ms. The results separate the winning action, the predicted gain, and sensitivity to the scoring definition.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.18125v1</guid>
+      <category>cs.PF</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>You Liu</dc:creator>
+    </item>
+    <item>
+      <title>\kappa Prof: A Lightweight, Fast Microkernel Benchmarking Library with Systematic Overhead Assessment</title>
+      <link>https://arxiv.org/abs/2612.18536</link>
+      <description>arXiv:2612.18536v1 Announce Type: new 
+Abstract: We introduce $\kappa$Prof, a lightweight benchmarking library for precise microkernel performance evaluation across architectures, particularly RISC-V. It provides instrumentation of code regions, and abstracts hardware performance counters via a minimal API, eliminating the dependence of kernel developers on vendor-specific nomenclature and IDs. Designed for minimal overhead, $\kappa$Prof embeds easily, even in restrictive environments such as software emulators, and supports cache-resident working sets for isolated core characterization without memory subsystem variability. $\kappa$Prof thus allows developers to achieve rapid prototyping and optimization in hardware-software co-design scenarios using precise performance feedback in the early chip-design and implementation phase. We validate $\kappa$Prof as an essential tool for the evolving ecosystem by showcasing systematic evaluations across established and emerging architectures, with our RISC-V case studies achieving sub-1% overhead on GEMM workloads.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.18536v1</guid>
+      <category>cs.PF</category>
+      <category>cs.DC</category>
+      <category>cs.ET</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Prateek Chawla, Stepan Nassyr, Daniel Seibel, Jayesh Badwaik, Kaveh Haghighi Mood, Andreas Herten</dc:creator>
+    </item>
+    <item>
+      <title>OpenAssembler: Customized Machine Learning Compilation and Whole-Model Execution</title>
+      <link>https://arxiv.org/abs/2612.18701</link>
+      <description>arXiv:2612.18701v1 Announce Type: new 
+Abstract: Modern GPU deep-learning compilers such as TorchInductor and Triton emit PTX intermediate code and delegate final register allocation, instruction scheduling, and machine-code generation to NVIDIA's closed-source \texttt{ptxas} assembler. \textbf{OpenAssembler} is an open-source native compiler (currently support SM80 (NVIDIA A100)) and runtime that eliminates \texttt{ptxas}, Triton, TorchInductor, and cuBLAS fallbacks from GPU code execution: every instruction executed on the GPU is generated, scheduled, and encoded as 128-bit SM80 SASS by OpenAssembler, spliced into a donor ELF cubin container, and verified by an ownership audit. In brief, OpenAssembler is designed to compile and run your customized ML repository with at least $20\%$ speed-up comparing to Triton and Inductor.
+  To construct a sound SM80 backend without vendor ISA documentation, we perform systematic black-box recovery across 13,800 observed instruction records (627 templates) and 136 bit-flip fuzzing seeds (17,408 binary mutations). Controlled A100 microbenchmarks measure scalar fixed-pipe latencies (4, 5, and 13 cycles across 42 instruction pairs), clocked \texttt{HMMA} throughput, six hardware-only concurrency and numeric hazards invisible to functional emulators, and a bit-exact 1,024/1,024-lane tensor-core nominal-exponent accumulation model. On top of this substrate, OpenAssembler applies Z3-proved 32-bit constant integer division, pressure-aware aligned register allocation and spilling, shape-general FP32 model kernels, a stage-pair FP16/BF16 tensor GEMM pipeline with 42 audited (34 nonbaseline, 8 retained) exact shape policies yielding $1.033\text{--}2.460\times$ speedups over its own reference, and per-phase/whole-step CUDA-graph replay (cutting \texttt{causal decoder small} forward host enqueue from $429\,\mu\text{s}$ to $52\,\mu\text{s}$).
+  ... see full abstract in paper</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.18701v1</guid>
+      <category>cs.PF</category>
+      <category>cs.AR</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Qingyang Lucas Fang</dc:creator>
+    </item>
+    <item>
+      <title>Monolithic Graph Optimization and Co-Design for FPGA Vision Inference</title>
+      <link>https://arxiv.org/abs/2612.17629</link>
+      <description>arXiv:2612.17629v1 Announce Type: cross 
+Abstract: Fixed-instruction-set neural accelerators execute only the operators that their compilers support, and a loss of accuracy or speed after deployment can originate in the network graph, in its numerics, or in the host runtime. An end-to-end measurement combines these sources, so the loss is easily attributed to the wrong one. This paper describes a measurement-driven methodology that isolates the three sources in a fixed order. It first replaces unsupported activations, such as SiLU, with hardware-compatible alternatives and rewrites dynamic channel splits, such as the chunk operation of the C2f block, into function-preserving static branches. It then verifies that the exported network computes the trained function before quantization error is assessed, and finally evaluates host-side bottlenecks through staged runtime measurements. The use case is YOLOv8m on an FPGA-based deep-learning processing unit; generality is tested on YOLOv5su, from the same detector family, and on SSDLite320, from a different one. For YOLOv8m, these two graph changes collapse 149 compiler partitions into one accelerator subgraph with no host fallback. An FP32 equivalence check then identified a defect in the earlier graph export, before any quantization, so an accuracy collapse resembling a quantization failure cannot be attributed to quantization alone. After correction, features computed on the accelerator and evaluated with the same FP32 detection head reach 68.19% mAP@0.5 on a fixed 500-image COCO val2017 subset, 0.72 points below the matched FP32 reference. In a separate on-board benchmark, the same compiled model sustains 37.40 frames per second in a video pipeline whose timing ends before output readback, detection decoding, and non-maximum suppression. Across the three detectors, the same sequence leads to different, model-specific interventions.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.17629v1</guid>
+      <category>cs.AR</category>
+      <category>cs.CV</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Uygar Ege Kocakir, H. Fatih Ugurdag</dc:creator>
+    </item>
+    <item>
+      <title>Boosting FP64 Linear Algebra on Apple Silicon with GPU Neural Accelerators via the Ozaki-II Scheme</title>
+      <link>https://arxiv.org/abs/2612.18788</link>
+      <description>arXiv:2612.18788v1 Announce Type: cross 
+Abstract: Apple's Pro and Max chips give their CPUs far more memory bandwidth than most consumer x86 processors: on an Apple M5 Pro, the 18 CPU cores sustain 255 GB/s from DRAM, a level usually associated with server sockets. Bandwidth-bound scientific kernels run well as a result, but dense FP64 linear algebra is limited by arithmetic: even with the matrix units of Arm's Scalable Matrix Extension (SME), the CPU's modeled FP64 ceiling is 1.68 TFLOPS, and Apple's Accelerate library sustains 0.52 TFLOPS in DGEMM at order 8192. The Neural Accelerators that Metal 4 exposes on M5-generation GPUs offer a way past this limit: like other matrix units, they gain more throughput from narrower operands than operand width alone predicts, reaching 60.4 TOPS in INT8, 7.6x the GPU's FP32 vector rate. To turn this integer throughput into FP64, the Ozaki-II scheme reduces an FP64 matrix product to s INT8 matrix products modulo pairwise coprime integers; on large matrices, the encoding and reconstruction around these products cost little in comparison, so effective FP64 throughput approaches 1/s of the INT8 rate. In this paper, we present Metal-Ozaki-FP64, an open-source library built on this path. At s = 16 and order 8192, real DGEMM reaches 3.57 TFLOPS, 95% of this bound, 6.9x Accelerate and 2.1x the CPU's FP64 ceiling. Because arithmetic modulo each modulus is exact, Ozaki-II also admits subcubic algorithms such as Strassen-Winograd and Smirnov, which raise throughput by 13-19% at orders 12k to 16k without changing any output bit. We also provide a three-stage dense linear solver that refines low-precision GPU factorizations in FP64. On well-conditioned systems of order 16k with one right-hand side, it reaches effective rates of 9.1 TFLOPS for LU and 10.9 TFLOPS for Cholesky, 20-23x Accelerate and 10.7-14.0x our SME+NEON CPU solver.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.18788v1</guid>
+      <category>cs.AR</category>
+      <category>cs.DC</category>
+      <category>cs.MS</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Huanyu Zhang</dc:creator>
+    </item>
+    <item>
+      <title>Efficient Vision-Language-Action Management and Serving for Robot Factories</title>
+      <link>https://arxiv.org/abs/2609.12075</link>
+      <description>arXiv:2609.12075v2 Announce Type: replace-cross 
+Abstract: Vision-Language-Action (VLA) models show impressive robotic manipulation capabilities via a two-stage design: a Vision-Language Model (VLM) stage followed by an Action Diffusion Transformer (ADiT) stage. Since robots must meet strict latency deadlines and Service-Level Objectives (SLOs) for safety and task effectiveness, VLA inference is inherently latency-critical. Meeting these SLOs requires high-end GPUs, yet weight, cost, and power constraints preclude integrating such GPUs on-robot. Therefore, recent works offload VLA inference to local edge servers that serve many robots across a VLA model. However, current VLA systems lack support for multi-request, multi-model execution on a multi-GPU server under SLOs, while existing serving systems for multi-stage models are optimized for throughput and stage disaggregation across separate GPUs, which are ill-suited for the millisecond-scale stages of VLA models. We design Robion, the first VLA serving and management system for multi-robot, multi-model requests on multi-GPU edge servers that meets SLOs. Robion serving engine disaggregates the VLM and ADiT stages within a GPU via two streams, dynamically restricting the SMs on VLM stream so ADiT always finds SMs to run alongside it, and co-locates multiple models by sharing these streams across them, prioritizing requests by least remaining SLO time. Robion's management engine finds how many robots of each model to assign to each GPU of the server to minimize SLO violations. For individual models, Robion serves on average 4.3x and 1.4x higher robot load within 98% SLO attainment over vLLM-Omni, the most widely used multi-stage serving system, and Monolithic, which runs VLM and ADiT as a single pipeline, respectively. In a large-scale experiment of serving 4 different models on a 4-GPU server, Robion can serve up to 80 robots within 98% SLO attainment.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.12075v2</guid>
+      <category>cs.DC</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <category>cs.RO</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Dionysios Adamopoulos, Nattapol Chanpaisit, Basel Fakhri, Christina Giannoula</dc:creator>
+    </item>
+    <item>
+      <title>GC-MoE: Overlapping Expert-Parallel Token Dispatch with FP8/FP4 Grouped GEMM via Disjoint Execution Partitions</title>
+      <link>https://arxiv.org/abs/2611.04222</link>
+      <description>arXiv:2611.04222v2 Announce Type: replace-cross 
+Abstract: An expert-parallel mixture-of-experts (MoE) layer dispatches tokens to their selected experts, evaluates two grouped matrix multiplications and returns the weighted results to the source ranks. In a staged decode path, DeepEP returns expert-grouped rows to DeepGEMM and later combines the results. Mega MoE instead streams ready blocks to the expert computation, fuses SwiGLU and route weighting into the first projection and scatters the weighted partials from the second. GC-MoE retains those handoffs while assigning dispatch and expert computation to disjoint execution partitions. Per-expert count publication orders dispatch metadata, and alternating receive-count banks protect reuse across replays. Once local dispatch and expert computation finish, the finalizer checks completion tags from the owners selected for each token. In an eight-rank evaluation, GC-MoE reduces layer latency relative to Mega MoE at all 36 measured decode points. The mean speedup for routed-only execution and execution with one fused shared expert is 1.162x and 1.195x on GLM-5.2, and 1.138x and 1.160x on DeepSeek-V4.1-Flash. The largest measured speedup is 1.282x.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.04222v2</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yong Li, Kan Liu, Tao Lan</dc:creator>
+    </item>
+    <item>
+      <title>GC-MoE K3: Scheduling the Full MoE Sublayer for the Kimi K3 Family</title>
+      <link>https://arxiv.org/abs/2611.30542</link>
+      <description>arXiv:2611.30542v2 Announce Type: replace-cross 
+Abstract: Kimi K3 and Kimi K3.1 Pro share a mixture-of-experts (MoE) sublayer with a latent routed branch and a full-width shared branch. GC-MoE K3 schedules the complete sublayer, from post-attention input to the final sum, across separate communication and compute partitions. The shared experts read the original input, so their first projection can start before routing completes and, on eligible shapes, overlap the front projection. After local dispatch and expert work finish, each token's routed reduction and normalization wait for the return signals of its selected expert owners. The output projection can prefetch weights in parallel. Each projection worker reads activations once all in-bounds rows in its half-tile are ready. Across 24 configurations with 8, 16, or 32 expert-parallel ranks, the mean speedups are 1.1324x over the SGLang-style baseline and 1.3651x over the separately measured vLLM-style baseline. These measurements time single-sublayer replay with synthetic inputs and weights and include the residual addition. Each baseline comparison passes 142 numerical cases comprising 2,936 rank checks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.30542v2</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yong Li, Haoyu Wang, Kan Liu, Tao Lan</dc:creator>
+    </item>
+  </channel>
+</rss>
