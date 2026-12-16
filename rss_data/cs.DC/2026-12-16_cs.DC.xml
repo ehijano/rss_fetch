@@ -1,0 +1,682 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.DC updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.DC</link>
+    <description>cs.DC updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.DC" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 16 Dec 2026 05:32:11 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Client-Side Measurement of Free-Tier LLM Inference: Server-Side TTFT Tails and Reasoning Overhead across Three Providers</title>
+      <link>https://arxiv.org/abs/2612.22965</link>
+      <description>arXiv:2612.22965v1 Announce Type: new 
+Abstract: From 6,604 client-side probe samples (2026-09-25 to 2026-09-29, one request per provider every 3 minutes; Groq gpt-oss-20b, Gemini flash-lite, Mistral ministral-3b) we report a three-way 429 forensics result. Groq's 36.2% refusal rate is our own 200k/day token-quota exhaustion: the probe oversubscribed its token budget 1.52x (631.3 tokens/request = ~317 requests/day vs 480/day cadence). Gemini's 23.6% refusals are free-tier request-quota exhaustion, episodic by day; the probe's ~480 requests/day cannot exhaust the 500/day limit alone, and per-day cumulative analysis mathematically requires a co-consumer, matching other experiments' logs. Mistral's single 429 is genuine provider-side backend_out_of_capacity. A fourth phenomenon is genuinely provider-side: on 09-28 Gemini returned 107 HTTP 5xx, 11 timeouts, 71 slow samples with zero 429s, a 5xx storm peaking 06:00-09:00 PDT, then a slow-tail episode peaking 11:00-14:00 PDT. This forces an explicit retraction: our earlier headline that Gemini daytime service is much worse than nighttime was a quota artifact; the smooth aggregate hourly 429 gradient is a mixture artifact of quota-dirty days, a provider-incident day and quiet days. What survives is the fat tail among successful requests: 9.8% of successful Gemini samples exceed 10 s TTFT (151 of 1,547; p99 44.8 s, 95% CI [31.7, 61.8] s; 12 h bins swing 2.3% to 28.8%), concentrated on new-schema samples (12.92% vs. 6.60% slow, non-overlapping CIs), so the added pre-probe handshake remains a confounder we cannot rule out. Groq pays a median 574 ms reasoning-token prefix, about half its visible TTFT; Mistral is failure-free at 99.9% success. Contribution is methodological: 429 response bodies plus per-day cumulative analysis plus cross-experiment logs, for separating self-inflicted quota exhaustion from genuine provider-side throttling. Free-tier only, client-clock measured.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22965v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Feilian Huang (Independent Researcher)</dc:creator>
+    </item>
+    <item>
+      <title>MIA: Runtime-Reconfigurable Access to Model Internals in LLM Inference Engines</title>
+      <link>https://arxiv.org/abs/2612.22967</link>
+      <description>arXiv:2612.22967v1 Announce Type: new 
+Abstract: As Large Language Models (LLMs) and agents see broader deployment, runtime-time monitoring and intervention become increasingly important. This requires an inference engine to accept diverse requests asking for different layers, tokens, and vectors within one batched step, while meeting the latency targets. However, existing inference engines, which are primarily optimized for high-throughput text generation, are not designed to handle such heterogeneous request efficiently. Recent systems narrow this gap, but each pays for it by trading either throughput, write access, model support, or internal types. Therefore, we present MIA, a plugin for native vLLM server that captures and steers model internals at near-native efficiency. MIA consists of two primary parts, a Scheduler and a Courier. Before each step, the Scheduler decides what each request should read or write based on the batch and turns that decision into a routing entry. The GPU then replays the CUDA graph that reads and writes following those entries with minimal overhead. The Courier moves what the graph produced off the GPU in the background, returning it together with the model's own output. Under open-loop arrivals with requests asking for different layers, MIA generates each output token 2.9--14.1$\times$ faster than existing systems that support per-request hidden state capture during serving from 1 to 16 requests per second. The implementation is published at https://github.com/IBM/vLLM-Hook.git.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22967v1</guid>
+      <category>cs.DC</category>
+      <category>cs.CL</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yunhua Fang, Ching-Yun Ko, Sarathkrishna Swaminathan, Tong Zhang, Pin-Yu Chen</dc:creator>
+    </item>
+    <item>
+      <title>Pushdown Is Not Free: A Small-Scale Measurement of Storage-Side PII Redaction in Text-Cleaning Pipelines</title>
+      <link>https://arxiv.org/abs/2612.22970</link>
+      <description>arXiv:2612.22970v1 Announce Type: new 
+Abstract: Text-cleaning pipelines for LLMs increasingly face a compliance requirement: PII must be redacted before raw documents leave storage. The cheapest placement that satisfies it pushes only the redaction step onto storage nodes. We measure that minimum price on a FineWeb-style pipeline (20k documents, synthetic PII at three densities, n=3 per cell, n=6 for the d10 pull-everything baseline): redaction-only pushdown costs 1.19x time-to-ready at a 25% storage CPU quota under sequential execution, and 0.95x with chunked streaming, while pushing the whole pipeline costs 3.45x at the same quota. A calibration of the CPU throttler shows it grants more CPU than the nominal quota (effective quota 0.29 at nominal 0.25); refit on effective quotas, the pipeline's compute intensity is 9.6 s/MB, and a first-order model shows full pushdown cannot win above about 0.90 Mbps at 52% effective quota (nominal 50%). The redactor matters more than the placement: replacing regex redaction with NER redaction (Presidio) costs 54x the pull-everything baseline. Code, data, and analysis scripts are public; every number in this paper is generated by the repository's scripts.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22970v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Feilian Huang</dc:creator>
+    </item>
+    <item>
+      <title>Retry Safety in LLM Agents: Do Models Use or Misuse Idempotency Keys and Record Lookups?</title>
+      <link>https://arxiv.org/abs/2612.22975</link>
+      <description>arXiv:2612.22975v1 Announce Type: new 
+Abstract: When a side-effecting tool call fails with an unknown outcome, a blind retry can duplicate the effect, while never retrying leaves the work undone. We ask whether LLM agents use three levers an API can offer: a lookup that shows whether the operation happened, an optional idempotency key, and the error message. SafeRetry-Bench pairs fault and control variants of 30 tasks over three backend semantics, and varies whether the lookup shows the record itself or only an aggregate such as a count. Across 6,840 runs of six agent configurations, agents with a record lookup rarely duplicated (0-7% of fault runs with a vague error and no key). With only an aggregate, every agent got worse: some resent (up to 70% unsafe), others stopped (up to 82%), and 95% of the runs that duplicated ended with a success report. The other two levers did not close this gap: error messages traded duplicates for stops, and in exploratory analysis the key helped only agents that sent it with the first write, while three of five models mostly added it only on the retry, where it cannot deduplicate. On the agent side, a two-sentence instruction to read the state before writing raised completion by 32-65 pp, but four of six agents still completed 23-28 pp less often than with a record lookup. Retry safety thus depends on two layers, what the API exposes and what the agent does; on our tasks the record lookup was the more reliable layer for most agents, because it does not depend on the agent anticipating a failure.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22975v1</guid>
+      <category>cs.DC</category>
+      <category>cs.CL</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Boao Dong</dc:creator>
+    </item>
+    <item>
+      <title>Making Every Willow Area Contiguous: Observations on Storage and Range Reconciliation</title>
+      <link>https://arxiv.org/abs/2612.22983</link>
+      <description>arXiv:2612.22983v1 Announce Type: new 
+Abstract: Willow is a data model for synchronisable hierarchical peer-to-peer data, while Earthstar is a distributed storage protocol and implementation project whose current v11 development uses Willow. Within a Willow namespace, Entries are described by three coordinates: subspace, hierarchical path, and timestamp. The specifications define both generic \texttt{3dRange}s and the more restricted notion of an \emph{Area}. Areas are not arbitrary three-dimensional boxes: the subspace is either one exact value or unrestricted, the path denotes a prefix cone, and only the timestamp is an ordinary interval.
+  Two concrete implementations are analyzed as reference points: a TypeScript implementation maintaining three lexicographic coordinate orders over the Entry set, and a Rust implementation maintaining one subspace--path--timestamp order and filtering larger bounding scans when queries do not align with it. Both store one representative per logical Entry in each maintained coordinate index. In this design family, no lexicographic permutation of subspace, path, and timestamp makes every Willow Area contiguous, and even maintaining all six permutations leaves some Area shapes non-contiguous.
+  This paper describes a different approach, called \texttt{AreaScopeIndex}. It denormalizes the derived membership relation between Entries and \emph{Area scopes}: for every Entry, membership is materialized for every ancestor path prefix, both in the Entry's exact subspace and in an unrestricted-subspace scope. Entries in each materialized scope are stored in one timestamp-first canonical order. An Area then becomes one materialized scope plus one timestamp interval, so \textbf{every Willow Area, including the path-plus-time and subspace-plus-path-plus-time cases, is exactly one contiguous range of one ordered index}. [continue]</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22983v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Elvio G. Amparore</dc:creator>
+    </item>
+    <item>
+      <title>Measure Once, Search Anywhere: Cross-GPU Energy Prediction for Sustainable Model Design</title>
+      <link>https://arxiv.org/abs/2612.22986</link>
+      <description>arXiv:2612.22986v1 Announce Type: new 
+Abstract: The energy a deployed vision model consumes is determined jointly by its architecture and by the GPU it runs on---yet designing models for a target device today requires measuring candidates on that device. We present MOSA (Measure Once, Search Anywhere), a hardware-aware model-design framework whose energy oracle is measured once, on a pool of reference GPUs, and thereafter transfers to unseen devices without any further profiling. A PCA-based anomaly router decides from hardware specifications alone whether a target GPU should be served by a gradient-boosted tree or by an ensemble of tabular transformers, keeping cross-GPU energy prediction below 10% MAPE on devices unseen during training. Accuracy is estimated without any candidate training via a log z-score ensemble of zero-cost proxies. Together, the two surrogates allow a multi-objective evolutionary search to operate under a hard Joule budget for a GPU the practitioner does not yet own, returning Pareto-optimal ConvNets in under 30 minutes on a single workstation. Trained on ImageNet-1K under a unified recipe, the discovered models consume roughly 40% less energy at matched accuracy---or gain 2.5% top-1 accuracy at matched energy---relative to strong efficient baselines.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22986v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.AR</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Zeyu Yang, Wes Armour</dc:creator>
+    </item>
+    <item>
+      <title>Episod: KV-Cache Affinity Routing for Distributed Multi-Turn LLM Serving</title>
+      <link>https://arxiv.org/abs/2612.22988</link>
+      <description>arXiv:2612.22988v1 Announce Type: new 
+Abstract: Large Language Model (LLM) inference engines avoid redundant prompt computation by caching Key-Value (KV) activations across shared sequence prefixes. While prefix caching reduces latency on a single GPU instance, its hit rate drops when multiple workers sit behind a stateless load balancer. Because round-robin and least-connection proxies assign each HTTP request independently, a multi-turn request reaches the replica holding its prior KV cache with probability $P = 1/K$ across $K$ workers. In an 8-replica cluster, 87.5% of multi-turn requests miss the local cache, forcing the assigned GPU to recompute prior prompt tokens and increasing Time-To-First-Token (TTFT).
+  We present Episod, an asynchronous reverse-proxy gateway in Rust that routes multi-turn requests to the replica holding their cached KV state. Episod hashes session identifiers (x-episod-session) or shared prompt prefixes onto a consistent hash ring of weighted virtual nodes. Under stable cluster membership, Episod maintains replica affinity ($P \approx 1 - \epsilon$) and uses health-checking circuit breakers to route around failed workers. In a 4-worker analytical model with a 4,096-token shared prefix and 512 tokens per turn, Episod raises prefix cache hit rates from 25.0% to 98.2%, reduces Turn 2 TTFT from 865 ms to 104 ms (-88.0%), and cuts prefill FLOPs by 75.9%. In live HTTP/SSE socket benchmarks against a local inference engine, Episod adds 1 ms of proxy latency while reducing Turn 2 and Turn 3 TTFT by 47.5% and 54.5%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22988v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Hemanth HM</dc:creator>
+    </item>
+    <item>
+      <title>Balanced Hypergraph Partitioning in the Hyperedge-Stream Model</title>
+      <link>https://arxiv.org/abs/2612.22993</link>
+      <description>arXiv:2612.22993v1 Announce Type: new 
+Abstract: Balanced k-way hypergraph partitioning is a key preprocessing step in many applications. High-quality multilevel partitioners require the entire hypergraph in internal memory, which is impossible for very large instances and unaffordable when a partition is needed in a tiny fraction of the time of the computation it enables. Streaming algorithms address both regimes, but current streaming hypergraph partitioners operate in the vertex-stream model, in which each vertex arrives together with the list of its incident nets. We present HedgeStream, a streaming algorithm for the hyperedge-stream model that consumes hMetis-format inputs directly, in one sequential pass over the file per streaming pass. HedgeStream replaces exact per-vertex block affinities by fixed-capacity Misra-Gries sketches, so that its persistent state grows with the number of vertices plus an additive term in the number of blocks, independent of the number of nets and pins; only a first-pass buffer that holds the pins of a constant number of hyperedges temporarily adds to this. The per-vertex state is the smaller one once nets outnumber vertices several times over (between two- and five-fold at the constants of our implementation); below that, the per-net state of the vertex-stream tools stays smaller. The model is thus more than a different stream order: it shifts the memory dependence from the nets to the vertices. On 310 benchmark hypergraphs and six values of k, a single pass of HedgeStream improves connectivity over the state-of-the-art vertex-stream algorithm FREIGHT by a factor of 1.51 and cut-net by 1.15 in geometric mean, at about three times FREIGHT's time per pin; on average it also outperforms two in-memory partitioners at a fraction of their time and memory: HYPE on both objectives, and SIGHP in connectivity, driven by the sparse-matrix family.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.22993v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Christian Schulz</dc:creator>
+    </item>
+    <item>
+      <title>Preserving batch authorization under recipient aggregation</title>
+      <link>https://arxiv.org/abs/2612.23000</link>
+      <description>arXiv:2612.23000v1 Announce Type: new 
+Abstract: Batching amortizes approval costs, but repeated recipients still induce redundant address transmission and balance updates. Aggre- gating payments naively changes the ordered object that signers approved and can erase record-level auditability. We present an execution transformation that decodes a batch-local recipient dictionary, authenticates the original flat or indexed Merkle commit- ment, and coalesces balance writes while retaining every ordered settlement event. A conditional refinement theorem establishes equality of the authorized ledger transition and event payloads. A matched Solidity implementation preserves the inherited direct executor and independently disables encoding compression and write coalescing. On a four-node FISCO-BCOS network, 480 confirmatory workloads and 48 state/order robustness workloads separate the two mechanisms. At 1024 obligations and 102 dis- tinct recipients, the combined method reduces lifecycle gas by 54.33% with a flat commitment and 44.93% with a reconstructed Merkle root; execution-input bytes fall by 41.63%. Encoding alone increases gas, and all-unique recipients expose transformation overhead. A choice rule frozen before confirmation avoids observed regressions on the tested matrix by retaining direct execution outside a conservative reuse region. Results concern synthetic workloads and a closed application ledger on one host; external-token behavior and other gas schedules require separate validation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23000v1</guid>
+      <category>cs.DC</category>
+      <category>cs.CR</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Juliana Tsui</dc:creator>
+    </item>
+    <item>
+      <title>Evaluating Storage and I/O Efficiency of Geospatial Data Formats</title>
+      <link>https://arxiv.org/abs/2612.23004</link>
+      <description>arXiv:2612.23004v1 Announce Type: new 
+Abstract: Geospatial data is the foundation of modern GIScience. On one hand, with the rapid growth and advancement of sensing technologies (e.g., remote sensing, social sensing), the volume of geospatial data has increased exponentially, reaching unprecedented spatial and temporal granularity and scale. On the other hand, with the growing advancement of AI, geospatial foundation models and large-scale geocomputation, there is an increasing demand to efficiently manage and leverage these large geospatial datasets within scalable computational systems. Consequently, the storage efficiency and input/output (I/O) efficiency of geospatial data formats are becoming increasingly important for improving both storage utilization and computational performance. This paper evaluates the storage and I/O efficiency of commonly used geospatial data formats by 1) assessing their theoretical efficiency based on data representation and access patterns; and 2) evaluate their performance using representative data samples. Our results show that, despite the well-established open-source geospatial ecosystem of current geospatial data formats, there remain inefficiencies in both storage and I/O of the current geospatial data formats. These findings highlight the need for improved data format design and suggest potential directions for developing more efficient and scalable geospatial data representations in computer system.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23004v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Fangzheng Lyu</dc:creator>
+    </item>
+    <item>
+      <title>Albus: Network-Aware Expert Localization and Dynamic Balancing with Unified Scheduling for MoE Serving</title>
+      <link>https://arxiv.org/abs/2612.23026</link>
+      <description>arXiv:2612.23026v1 Announce Type: new 
+Abstract: Mixture-of-experts (MoE) models expand the capacity of large language models by increasing the number of expert parameters while activating only a small subset for each token. This sparse activation allows model capacity to grow without a proportional increase in per-token computation. The resulting growth in model size increasingly requires serving systems to distribute experts across multiple nodes, where fast intra-node links and slower inter-node connections form a hierarchical network. Compared with single-node serving, this deployment amplifies cross-node communication costs and GPU load imbalance, limiting the inference efficiency of large MoE models. Existing load-balancing methods alleviate imbalance through redundant expert placement but do not sufficiently integrate hierarchical network topology into their load-balancing optimization. We present Albus, a system that jointly optimizes communication and load balancing for MoE inference on hierarchical networks. Albus introduces expert-locality enhancement and communication-aware load balancing to optimize routing and redundant expert placement. It combines these innovations with predictive scheduling and expert-replica prefetching adapted to hierarchical networks, forming a complete execution pipeline for MoE serving. Evaluations on GLM-4.7 and DeepSeek-R1 show that Albus maintains comparable accuracy to native inference across six benchmarks covering knowledge, reasoning, language understanding, and truthfulness. Compared with native SGLang inference, Albus achieves a 1.71x prefill speedup and 1.56x decode throughput.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23026v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Xuhao Lu, Kaidi Fu, Jianchao Tan, You Wu, Pingwei Sun, Yuchen Xie, Xunliang Cai</dc:creator>
+    </item>
+    <item>
+      <title>Mixture-of-Quants: Hosting High-Precision LLMs at Low-Precision Memory Bandwidth</title>
+      <link>https://arxiv.org/abs/2612.23031</link>
+      <description>arXiv:2612.23031v1 Announce Type: new 
+Abstract: Serving a Large Language Model (LLM) to a single user is bound by memory bandwidth: every generated token requires the entire weight set to be read from memory. Quantising weights to 4 bits halves the traffic of an 8-bit model but measurably degrades reasoning. We propose Mixture-of-Quants (MoQ), which exploits the observation that at each decode step the difference between the 4-bit model's two highest token probabilities indicates whether the 8-bit weights would produce a different output. By default, MoQ decodes each new token at 4 bits. Only when the top-2 softmax margin falls below a threshold is the token recomputed from the 8-bit weights. The 8-bit weights are stored as the 4-bit plane plus a 4-bit residual, so the store is the same size as an 8-bit model but only 4 bits per weight are read on the majority of tokens. Across three 27B-31B parameter architectures and $\approx$300,000 scored positions, the margin predicts 4-bit/8-bit disagreement with AUROC of 0.93-0.95, catching 80% of disagreements whilst escalating 12%-16% of positions. On 3,000 paired SuperGPQA questions with a 32,768-token reasoning budget, escalating 31% of tokens lifts accuracy from 57.2% (4-bit) to 58.9%, matching the 8-bit model (58.9%, exact McNemar $p = 1.000$) and beating 4-bit at the same significance as the 4-bit/8-bit gap itself ($p = 0.010$). By physically relocating weights between HBM3 (3,850 GB/s) and Grace LPDDR (84 GB/s) on GH200 superchips, we show MoQ's throughput advantage over 8-bit rises monotonically from 1.38$\times$ to 1.70$\times$ as bandwidth falls, and that placing the rarely-read residual plane in slow memory is 3.9$\times$ faster than spreading the same bytes uniformly, a trade a flat 8-bit model cannot make.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23031v1</guid>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Junade Ali, Chris Hicks</dc:creator>
+    </item>
+    <item>
+      <title>Joint Token Reduction and Resource Allocation for Collaborative Vision Transformer Inference over Wireless Edge Networks</title>
+      <link>https://arxiv.org/abs/2612.23070</link>
+      <description>arXiv:2612.23070v1 Announce Type: new 
+Abstract: Although Vision Transformers (ViTs) have achieved remarkable performance in visual understanding tasks, the associated high computational and communication costs hinder efficient deployment in edge intelligence environments. Device-edge collaborative inference offers a promising approach by distributing model execution between edge devices and servers. This paper investigates distortion-aware device-edge collaborative ViT inference with token reduction. The device retains informative tokens based on attention scores at the split point and transmits them to the server to complete inference. We first establish an upper bound on output logits distortion in terms of token reconstruction distortion at the split layer under a local stability condition. We then derive a retention-dependent distortion bound under a calibrated reconstruction-error scaling assumption, characterizing how token retention and model partitioning affect inference distortion. Based on this analysis, we formulate a distortion-bound minimization problem that jointly optimizes the token retention ratio, split point, transmit power, and computation frequencies subject to latency requirements, energy budgets, and resource limits. We further develop an efficient algorithm to address the resulting mixed-integer nonconvex problem. Finally, evaluations on CIFAR-100 and ImageNet-1K show that the analytical model captures the observed distortion trends across token retention ratios and split points. The proposed joint design achieves higher classification accuracy than the evaluated benchmark schemes under the evaluated latency and energy constraints.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23070v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Luyan Xu, Xianke Qiang, Zheng Chang, Geyong Min</dc:creator>
+    </item>
+    <item>
+      <title>HIVE-FL: Interactive System-Level Design-Space Exploration for Federated Vision on Heterogeneous Edge Cluster</title>
+      <link>https://arxiv.org/abs/2612.23255</link>
+      <description>arXiv:2612.23255v1 Announce Type: new 
+Abstract: Deploying federated learning (FL) for vision on heterogeneous edge clusters requires balancing accuracy, latency, energy, and client fairness, but benchmarks report static measurements and interactive tools omit device cost. Profiling 234 runs on an 8-board Jetson cluster (4x AGX Orin, 4x Orin Nano), we find equally accurate configurations differ by up to 5x in energy-to-target and over 10 points in worst-client accuracy. We propose HIVE-FL, an interactive design-space exploration framework that selects algorithms, models, and batch sizes under user-defined accuracy, latency, energy, and fairness constraints. On a held-out seed, its selections satisfy every constraint in all 448 feasible queries, whereas single-seed selection fails 9% and accuracy-first selection fails 9%; on Fed-ISIC2019, the accuracy-first picks also need 1.6x the energy and 2.2x the time of HIVE-FL's picks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23255v1</guid>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Lydia D. Obeng, Piratla Sai Sudha, Jyotikrishna Dass</dc:creator>
+    </item>
+    <item>
+      <title>Resource-Constrained LLM Inference in Edge Computing Systems with Provable Guarantees</title>
+      <link>https://arxiv.org/abs/2612.23325</link>
+      <description>arXiv:2612.23325v1 Announce Type: new 
+Abstract: Large language models (LLMs) have become increasingly popular nowadays with a wide range of promising applications. However, a key challenge is that the resource consumption of such models can be high even at the inference stage. This problem becomes especially exacerbated in resource-constrained mobile edge computing systems. In this paper, we propose a novel approach for optimizing LLM inference on edge servers with resource budget constraints. By observing that similar input prompts usually generate similar LLM outputs in expressive LLM applications, our method caches representative input-output pairs. If a new input is close to a cached input prompt, the system directly returns the cached output without querying the LLM, thereby reducing the resource consumption while still being able to provide accurate results. We formulate a stochastic optimization problem to minimize the embedding distance between new and cached inputs subject to a given resource budget. The problem is solved using a novel way of integrating the Lyapunov drift-plus-penalty framework with resource cost estimation and caching. Our theoretical analysis shows provable upper bounds of both constraint satisfaction and optimality of the solution given by our proposed algorithm, while providing useful insights on the trade-off between them. In addition, our experiments with real datasets and models show an accuracy improvement of up to about 7 percentage points (up to roughly 23% relative) over the strongest fixed-rate similarity-caching baseline under the same resource budget.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23325v1</guid>
+      <category>cs.DC</category>
+      <category>cs.IT</category>
+      <category>cs.NI</category>
+      <category>math.IT</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Shiqiang Wang, Jake B. Perazzone, Changchang Liu, Kevin Chan</dc:creator>
+    </item>
+    <item>
+      <title>PACE: Resolving the Metadata-Layer Tradeoff in Object-Store-Backed Systems</title>
+      <link>https://arxiv.org/abs/2612.23372</link>
+      <description>arXiv:2612.23372v1 Announce Type: new 
+Abstract: Modern data systems increasingly store data in cloud object stores and maintain a separate metadata layer that references the data objects. The metadata layer significantly influences the overall system's cost, operational simplicity, latency, and guarantees, but existing designs compromise on at least one of these. We propose PACE, a new approach to building object-store-backed systems that achieves all four. PACE runs the metadata layer as a write-ahead log atop cloud storage services for low cost and operational simplicity, but reduces latency by publishing metadata references optimistically, before their target data becomes durable. PACE systems safely handle the resulting dangling references via stable and reader-resolvable references (SREF): readers resolve dangling references to safe defaults, and newly introduced conditional-write primitives in object stores enable making this resolution stable. We also build a version of SREF that ensures stability in composed-quorum data planes. We build two PACE systems, streaming and version control, and demonstrate their latency and cost benefits.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23372v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Emaan Atique, Michael Noguera, Aishwarya Ganesan, Ramnatthan Alagappan</dc:creator>
+    </item>
+    <item>
+      <title>CoKV: Accelerating Multi-Agent Serving with KV Page Ownership</title>
+      <link>https://arxiv.org/abs/2612.23532</link>
+      <description>arXiv:2612.23532v1 Announce Type: new 
+Abstract: Coding agents are a fast-growing LLM serving workload. Each agent repeatedly invokes model calls over an accumulating context reusing much of the KVCache state. Serving instances typically scale throughput through data-parallel attention. However, each data-parallel rank manages private KVCache, making KVCache access expensive and non-uniform: prefix loading from host memory or storage to GPU memory is limited to a single PCIe link, and cross-rank loading often leads to cache misses and goes through a slower memory tier. With all ranks executing in lockstep, KVCache loading delays stall the whole instance and force the scheduler to trade cache affinity against computation load balance.
+  We present CoKV, cooperative KVCache, in which all data-parallel ranks of a serving instance jointly manage the KVCache. It decouples prefix directory lookup from page storage: every rank maintains the consistent prefix directory, while each KV page is assigned one owner that stores it across memory tiers and loads it to the GPU scale-up domain (e.g., NVLink) for fast redistribution. This pools the PCIe bandwidth of all GPUs, stores each shared prefix once, thus enabling flexible request load balancing without KVCache-affinity constraints. On eight NVIDIA B200 GPUs serving GLM-5.3 with real coding-agent traces, it achieves up to 37\% higher prefill throughput and 5x lower 95th-percentile Time-To-First-Token (TTFT) than SGLang HiCache and emulated LMCache.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23532v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zezhou Wang, Chenxingyu Zhao, Xiangyu Gao, Arvind Krishnamurthy</dc:creator>
+    </item>
+    <item>
+      <title>PULSE: Memory Contention-Aware Resource Orchestration for Video Analytics on a Shared AI-RAN GPU</title>
+      <link>https://arxiv.org/abs/2612.23636</link>
+      <description>arXiv:2612.23636v1 Announce Type: new 
+Abstract: AI-RAN enables low-latency video analytics (VA) by co-locating physical-layer (L1) processing and AI inference on a shared GPU. However, even with isolated GPU compute resources, AI inference disrupts latency-critical L1 processing through memory bandwidth contention. More importantly, AI configurations determine both the uplink workload and GPU interference experienced by L1 processing, creating a fundamental coupling overlooked by existing MEC and AI-RAN GPU sharing platforms. We present PULSE, a cross-layer resource orchestration system that jointly adapts radio resources, GPU partitioning, and per-UE AI configurations to protect L1 deadlines while maximizing application-level accuracy satisfaction under latency constraints. The key insight is to exploit the aggregate uplink transport block (TB) size per slot as a common control interface between AI resource orchestration and MAC scheduling. PULSE combines a QoS-aware joint resource planner that determines a memory contention-aware slot TB bound every second with a MAC scheduler that enforces the actual slot TB at slot granularity. On a real AI-RAN testbed with DGX Spark, O-RU and seven commercial smartphones, PULSE maintains an L1 deadline miss ratio of 0.17% under both static and dynamic network conditions, reduces deadline misses by 96-99% compared with adapted AI-RAN GPU sharing baselines, and improves accuracy requirement satisfaction by up to 32 percentage points over VA methods designed for MEC running on the same shared GPU.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23636v1</guid>
+      <category>cs.DC</category>
+      <category>cs.NI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Donghyeon Kim, Dongho Ham, Jeongho Kwak</dc:creator>
+    </item>
+    <item>
+      <title>CloudFS: An Agent-Native Interface for Cloud Infrastructure Management</title>
+      <link>https://arxiv.org/abs/2612.23711</link>
+      <description>arXiv:2612.23711v1 Announce Type: new 
+Abstract: AI agents are increasingly used to manage live cloud infrastructure, where mistakes can disrupt services or destroy data. Reliable management requires discovering existing infrastructure, keeping that view current, and managing every operation, yet current cloud interfaces leave all of it to the agent. CLIs expose thousands of service-specific operations that execute immediately, and infrastructure-as-code tools see only the resources declared in their configurations.
+  We present CloudFS, an agent-native cloud management interface that shifts infrastructure discovery, state maintenance, and operation management into the interface itself. CloudFS projects cloud resources into a unified hierarchical view: each resource is a directory holding its configuration and live state, and cross-resource dependencies are exposed through symbolic links and relationship queries. Agents and human operators explore and manage infrastructure through familiar shell commands (ls, cat, rm) and a small set of cloud-specific commands. Behind this view, CloudFS keeps the part of the infrastructure an agent is working in fresh and reports when it changes, and it stages, validates, and tracks every write operation. Evaluation across three DevOps benchmarks shows that agents using CloudFS achieve more comprehensive infrastructure discovery, higher task success rates, and greater robustness to concurrent infrastructure changes than those using existing cloud interfaces.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23711v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.SE</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Zhenning Yang, Minghao Li, Kaden Gruizenga, Yiming Qiu, Hui Guan, Ang Chen</dc:creator>
+    </item>
+    <item>
+      <title>Let the Signal Set the Pace: Workload-Agnostic Adaptive Sampling</title>
+      <link>https://arxiv.org/abs/2612.23904</link>
+      <description>arXiv:2612.23904v1 Announce Type: new 
+Abstract: Sampling can preserve the overall trend of a monitored signal while missing the very events it is meant to capture. Periodic sampling cannot react when metrics alternate between stable and bursty periods, so short excursions and large values may fall entirely between samples. This motivates adaptive sampling: however, existing approaches often assume a particular signal structure or rely on workload-specific information or prediction models. To remove this dependency, we present SigPace, an adaptive sampling algorithm that concentrates observations around changes in the signal, using only the observations it has already sampled and with no offline bootstrapping or workload-specific tuning. SigPace uses a lightweight statistical tracker updated at runtime: as new samples arrive, an urgency controller dynamically adjusts the sampling interval, shortening it after changes and lengthening it during stable periods. We evaluate this design against periodic sampling and literature-inspired adaptive baselines using cloud workload traces, Java allocation monitoring, I/O monitoring, and Kubernetes autoscaling. Over the CloudPerfTrace traces, no tested adaptive configuration both samples less and retains more peaks than SigPace's default configuration. At matched sample counts, SigPace collects up to $3\times$ as many peaks as periodic sampling.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23904v1</guid>
+      <category>cs.DC</category>
+      <category>cs.OS</category>
+      <category>cs.PF</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Matteo Franzil, Luis Augusto Dias Knob, Domenico Siracusa</dc:creator>
+    </item>
+    <item>
+      <title>Binary and Majority Consensus with Programmable Matter</title>
+      <link>https://arxiv.org/abs/2612.24063</link>
+      <description>arXiv:2612.24063v1 Announce Type: new 
+Abstract: In this paper, we study the consensus problem within programmable matter under the SILBOT model. We first consider binary consensus, where particles composing the matter must decide on one value among two possible initial choices. We then study majority consensus on two values, where particles must agree on the value that appears as the initial majority. We focus on quiescently terminating algorithms, i.e., each particle can locally detect termination and, once terminated, is not required to perform any further action. This property is particularly relevant for composability, as it allows a terminated algorithm to be safely combined with subsequent distributed tasks. Considering particles able to change their color but not to see it, we prove that quiescently terminating binary consensus cannot be solved when particles have fewer than four colors available. We then present a color-optimal quiescently terminating algorithm for binary consensus, using exactly four colors and terminating within an optimal number of epochs, with an epoch being the minimal time window within which each particle completes at least one activation cycle. Finally, using only a constant number of colors, we provide an algorithm that enables SILBOT particles to solve the majority consensus problem.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24063v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Giuseppe Antonio Di Luna, Alfredo Navarra, Francesco Piselli</dc:creator>
+    </item>
+    <item>
+      <title>Secure Multi-Modal Federated Semantic Communication Framework Against Semantic Mismatch Poisoning Attacks</title>
+      <link>https://arxiv.org/abs/2612.24139</link>
+      <description>arXiv:2612.24139v1 Announce Type: new 
+Abstract: Federated learning (FL) enables users to utilize distributed semantic communication (SemCom) to collaboratively update individual multi-modal semantic encoders and associated semantic knowledge base (SKB) without sharing raw data. However, this multi-user collaborative update process exposes SKB to corrupted local semantic updates. Malicious users can poison local multi-modal training data by deliberately manipulating cross-modal pairings, while keeping each individual modality visually or semantically plausible. These mismatched pairs can result in distorted local semantic alignment, inject incorrect cross-modal relations into the SKB, and gradually contaminate the global semantic model through repeated federated aggregation. In this paper, we propose a novel secure multi-user, multi-modal FL framework against semantic mismatch poisoning. We create a robust multi-modal adapter to project heterogeneous features into a unified similarity space for explicit cross-modal assessment. A dual-granularity confidence filtering mechanism is designed to evaluate semantic reliability at token and sample levels, suppressing poisoned pairs in local training. Confidence-weighted aggregation further mitigates unreliable updates while preserving useful user heterogeneity. Simulations on multi-modal alignment tasks demonstrate that our framework achieves more stable convergence and reduces the mismatch-induced performance degradation by approximately 78% and 47% compared with classic FL and potential feasible Byzantine-robust FL baselines, respectively.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24139v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yushi Wang, Zhengxin Yu, Guhan Zheng, Haris Pervaiz, Weizhi Meng</dc:creator>
+    </item>
+    <item>
+      <title>A Multi-Node Performance Evaluation of Shared Edge AI Inference</title>
+      <link>https://arxiv.org/abs/2612.24451</link>
+      <description>arXiv:2612.24451v1 Announce Type: new 
+Abstract: Edge-based Artificial Intelligence (AI) enables latency-sensitive applications by moving inference closer to data sources. While previous studies have demonstrated the feasibility of inference offloading for individual edge devices, the scalability of shared inference resources under concurrent workloads remains insufficiently understood. This paper experimentally evaluates a multi-node Edge AI architecture in which three roadside units (RSUs) concurrently offload object detection sharing a Zone Processor (ZP) connected through Wi-Fi 6E. A comprehensive experimental campaign comprising 648 parameter configurations investigates the impact of AI model complexity, capture frame rate, image encoding, and multi-node contention on throughput, latency, and system scalability. The results demonstrate that inference offloading consistently outperforms local execution on resource-constrained RSUs, reducing end-to-end latency by up to two seconds for computationally demanding models. Throughput analysis further reveals model-dependent computational saturation limits of approximately 18 FPS, 9 FPS, and 3 FPS aggregate throughput for YOLOv5n, YOLOv5s, and YOLOv5m, respectively. Latency component analysis shows that inference execution and the resulting queue waiting account for more than 95% of the end-to-end latency, whereas transmission contributes only a small and nearly constant fraction. These findings establish model complexity and shared inference capacity, rather than communication latency, as the dominant factors governing the performance and scalability of shared Edge AI deployments.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24451v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Raphael Walcher, Dragi Kimovski, Kurt Horvath</dc:creator>
+    </item>
+    <item>
+      <title>Mr Real Slim dweb Please Stand Up</title>
+      <link>https://arxiv.org/abs/2612.24468</link>
+      <description>arXiv:2612.24468v1 Announce Type: new 
+Abstract: Centralized cloud platforms simplify application development and deployment, but they can also introduce vendor lock-in, recurring costs, privacy concerns, and dependence on third-party infrastructure. This paper presents dweb OS, a local-first peer-to-peer platform that transforms a personal machine into a selfhosted cloud node. Its three-layer architecture combines an Alpine Linux foundation; a HyperDHT and WebRTC networking layer for peer discovery, .dweb name resolution, direct connectivity, and relay fallback; and a multiprovider AI build engine supporting both local inference through Ollama and cloud-hosted models. A browser-based portal integrates service management, Git workflows, domain publication, code generation, and deployment. In a single test environment, local cache resolution averaged 0.3 ms, while same-machine DHT, LAN WebRTC, and relay-assisted WAN resolution averaged 1.2 s, 2.8 s, and 4.5 s, respectively. The AI evaluation used five fullstack prompts executed five times per model and demonstrated that a locally hosted 7B coding model could generate runnable projects, with a trade-off in latency and success rate relative to the evaluated cloud models. Resource measurements showed a peak observed footprint of 280 MB of memory and 18% CPU utilization when all measured services were active. These results establish dweb OS as a functional prototype for sovereign development, private hosting, and decentralized application deployment, while identifying broader multi-network evaluation, stronger sandboxing, and persistent decentralized availability as priorities for future work.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24468v1</guid>
+      <category>cs.DC</category>
+      <category>cs.NI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Awais Javed</dc:creator>
+    </item>
+    <item>
+      <title>RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer</title>
+      <link>https://arxiv.org/abs/2612.24571</link>
+      <description>arXiv:2612.24571v1 Announce Type: new 
+Abstract: RH-H3 Infinite sustains end-to-end 1:1 audiovisual generation with the 33B MiniMax-H3 diffusion transformer on eight RTX 5090 GPUs across two PCIe switches without NVLink. Two runs each produced 600.167 s of stereo audio and 768 x 1,344 video at 24 fps. From the first request after warm-up to local publication, they took 596.061 and 596.697 s (real-time factors 0.9932 and 0.9942). A fixed window bounds per-step work but repeatedly exposes the model to its own predictions. We use four-step self-forcing distillation (4-NFE) and fuse rotation with NVFP4-RHT16 packing. One sparse mask schedules both PCIe transfers and CUDA kernel refills. Compaction cuts requested bytes by 66.81% per GPU pair and sparse layer during speech. Mean intervals between decoded windows fall from 4.275 to 4.216 s, below the 4.25 s playback budget. Over ten minutes, correction reduces covariance distance by 16.7% over new latents but barely changes it over the seven latent frames carried forward. A position-matched reference reduces tail distance in all four short-run pairs. Y3 delays a second anchor by one step for fixed cameras. On one GPU, Curve-AdaLN reduces modulation storage by a factor of 335 for two-pass rendering (2+2 or 3+3 steps). The causal SenseNova-Realita model reaches 25.68 fps including decoding on four GPUs. CinemaDirector and a live agent control cuts and response timing. Adaptive 9+3 image and video budgeting halves denoising time at full load.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24571v1</guid>
+      <category>cs.DC</category>
+      <category>cs.MM</category>
+      <category>cs.SD</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Haonan Li, Linxin Guo, Hongyuan Liang, Haojie Ren, Yu Tang, Simeng Tao, Jian Wen, Hao Yang, Xiaoya Yang, Dehai Yu, Huajian Yu, Yihan Zhang, Zhu Zhang</dc:creator>
+    </item>
+    <item>
+      <title>Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework</title>
+      <link>https://arxiv.org/abs/2612.24719</link>
+      <description>arXiv:2612.24719v1 Announce Type: new 
+Abstract: Distributed systems are notoriously difficult to design and implement correctly because they require careful reasoning about concurrency, partial failures, and asynchronous communication. The Confidential Consortium Framework (CCF), an open-source platform for developing trustworthy and reliable cloud applications, is no exception to these challenges.
+  This paper reports our experience applying smart casual verification, which combines formal specification and mechanized proofs with automated testing, to build confidence in the correctness of CCF's design and implementation. Our approach uses specifications in Lean, AI agents to construct machine-checked proofs of protocol properties, and trace validation connecting the specifications to the production code. Traditionally, formal methods have required substantial time and domain expertise, rendering them infeasible for many existing production distributed systems. In contrast, we have found that we can efficiently model CCF's distributed protocols such that agents are able to prove their correctness with relative ease: proof generation takes just a couple of hours and proof repair takes minutes. We have integrated our approach into CCF's continuous integration (CI) pipeline, where trace validation continuously enforces that the implementation remains aligned with specifications and that any substantive changes are accurately reflected in verified properties before they can be merged. This effort uncovered seven implementation bugs not found by our earlier verification efforts.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24719v1</guid>
+      <category>cs.DC</category>
+      <category>cs.LO</category>
+      <category>cs.SE</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Heidi Howard, Chris Jensen, Amaury Chamayou, Edward Ashton</dc:creator>
+    </item>
+    <item>
+      <title>FlashFix: Live Failure Recovery for Distributed Training via Node Hot-Swapping</title>
+      <link>https://arxiv.org/abs/2612.24905</link>
+      <description>arXiv:2612.24905v1 Announce Type: new 
+Abstract: This paper presents FlashFix, a failure recovery system for large-scale training that fails over to hot standbys instead of restarting the job. Existing systems reduce the cost of either checkpointing training state or restarting the training job. Yet each failure still leaves tens of thousands of GPUs stalled for minutes. FlashFix avoids both costs by keeping up-to-date training replicas on the standby nodes that operators already provision, and by failing over to them.
+  To keep the replicas up to date, FlashFix uses SmartNICs to mirror reduced gradients to the standbys off the GPUs' critical path, so that each standby applies the same optimizer updates as the training nodes. A failure that interrupts a step, however, can leave the standby and the surviving nodes with inconsistent training state. FlashFix exploits the reversibility of optimizers such as Adam to undo the interrupted step and return all nodes to a consistent state. It hot-swaps the standby into the running job, repairing only the peer connections affected by the failure. Training thus resumes at full capacity without restoring a checkpoint or restarting the job. Across six vision and language models, FlashFix recovers from a failure in 0.4-14.1s, 3.2-38$\times$ faster than existing systems, while adding less than 4% overhead to failure-free training.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24905v1</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Gohar Irfan Chaudhry, Ankit Bhardwaj</dc:creator>
+    </item>
+    <item>
+      <title>Impact of Measurement-Calibrated Periodic Large Language Model Training Loads on System Frequency and Inter-Area Oscillations</title>
+      <link>https://arxiv.org/abs/2612.23294</link>
+      <description>arXiv:2612.23294v1 Announce Type: cross 
+Abstract: Campuses that train large language models draw power that rises and falls with every training step, whereas grid studies assume synthetic waveforms that step about once per second. We derive the load from measured multi-node training jobs. The measured load is a nearly periodic step waveform at 0.09-0.10 Hz, a tenth of the assumed frequency, with a fundamental amplitude of 5.5-15% of mean power, in the band of primary frequency control. In single-bus models of the three North American interconnections, the campus size at which the frequency swing reaches the governor deadband is 4 to 7 times smaller than for the same waveform at 0.5-1 Hz, and 0.4-0.7 GW for a Texas-sized system; a closed-form screening rule gives this size from the cadence, amplitude, system inertia and deadband. On the WECC 179-bus system with deadbanded governors and voltage-dependent loads, the frequency swing scales with the reach, the share of the campus swing that reaches the generators (0.35-0.94), and at least 97% of the power swing between areas lies below 0.6 Hz. Inside the deadband, the lowest inter-area mode, next to the third harmonic of the cadence, falls from 0.31 Hz to 0.25 Hz and loses more than half of its damping.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23294v1</guid>
+      <category>eess.SY</category>
+      <category>cs.DC</category>
+      <category>cs.SY</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Muhammad Haseeb Arshad, Mohammed A. Abido, Qing Zhao</dc:creator>
+    </item>
+    <item>
+      <title>Where the Interconnect Time Goes in MoE Decode - from System-on-Wafer to Scale-Out Clusters</title>
+      <link>https://arxiv.org/abs/2612.24012</link>
+      <description>arXiv:2612.24012v1 Announce Type: cross 
+Abstract: Interconnect provisioning is a first-order design problem for prefill/decode-disaggregated Mixture-of-Experts (MoE) serving, yet aggregate communication costs do not identify the limiting resource or the optimization that addresses it. We introduce boundness, a per-node attribution of wall-clock time to compute, memory, network transmission, network latency, and synchronization. A trace-driven discrete-event fabric simulator computes this attribution using published microbenchmarks, with wafer router measurements as a reference and checks against production deployments. We replay DeepSeek-V3 decode from a System-on-Wafer (SoW) network-on-chip (NoC) to rack-, pod-, and cluster-scale networks, and four additional MoE models on the SoW. The attribution yields an accounting law with three levers for fabric sizing. Replicating the always-on shared expert removes a structural serialization bottleneck. Dispatch choice affects transmission time; we compare point-to-point all-to-all, all-gather, and router-level multicast. Speculative decoding amortizes the latency term over the mean accepted length. Bandwidth sensitivity depends on batch size: small batches gain little from wider links, while large batches benefit until memory limits performance, spanning 2.0 to 167 ktoken/s on one 2\,TB/s SoW fabric. MoE layers dominate fabric time, identifying where interconnect improvements can reduce decode time.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24012v1</guid>
+      <category>cs.AR</category>
+      <category>cs.DC</category>
+      <category>cs.PF</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Renzo Andri, Ahmet Caner Y\"uz\"ug\"uler, Donato Francesco Falcone, Lukas Cavigelli</dc:creator>
+    </item>
+    <item>
+      <title>Automated tuning of GPU kernel parameters via RunTime Compilation for the ALICE Online reconstruction</title>
+      <link>https://arxiv.org/abs/2612.24154</link>
+      <description>arXiv:2612.24154v1 Announce Type: cross 
+Abstract: The ALICE GPU TPC reconstruction is implemented by many GPU functions (kernels). Each kernel requires a block and a grid size to control GPU thread spawning, and may also need additional parameters like memory buffer sizes or pre-processing flags. Moreover, ALICE undertakes an aggressive GPU optimization by mapping grid and block sizes to launch bounds, optional compiler hints affecting hardware resource usage. By exploiting RunTime Compilation, this compile-time optimization is made available at runtime, unlocking a further level of performance tuning. Several kernels may run concurrently on the GPU, sharing resources and thus making these parameters interdependent. This makes manual tuning extremely time-consuming and complex. To effectively exploit this enhanced runtime optimization, an automated tool for tuning GPU kernels has been developed. The tuning is steered by Bayesian Optimization and, through the GPU profiler, it transparently extracts the kernels' performance metrics. In this way, precise evaluations are possible for an ensemble of concurrent kernels, without modifying the target application code. The tuner has been successfully employed to optimize ALICE TPC reconstruction software, achieving gains from 7\% to 17\% across different GPU models when reconstructing real Pb--Pb data, with a stable $\approx$7\% on the production EPN GPUs. Since GPU TPC reconstruction dominates processing time during data taking, this results in significant time and energy savings. In addition, ALICE can dynamically load optimal parameters for different beam types, interaction rates, and GPU models. Finally, the tuner will be exploited by ALICE to fairly compare different GPU models and vendors for future hardware purchases.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24154v1</guid>
+      <category>hep-ex</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Gabriele Cimador</dc:creator>
+    </item>
+    <item>
+      <title>Frozen FjORD: Faster Federated Learning via Staged Frozen Ordered Dropout</title>
+      <link>https://arxiv.org/abs/2612.24288</link>
+      <description>arXiv:2612.24288v1 Announce Type: cross 
+Abstract: Modern distributed systems include clients with varying computational resources, making it harder to train a shared global model when some clients lack sufficient resources. To address this problem, Ordered Dropout (OD) and its federated instantiation, FjORD, were proposed. The method restricts each client to the nested subnetworks of a shared model that fit its computational budget. However, its straightforward use can slow convergence because gradients from different subnetworks may conflict. We study Frozen Ordered Dropout (Frozen OD), which samples widths throughout training and updates only the parameters added at the selected width. We call this set of parameters a ring. Its staged form, Staged Frozen OD, trains widths in order and keeps completed rings frozen. Their federated forms, Frozen FjORD and Staged Frozen FjORD, send only ring updates to the server. Each ring can use its own learning rate. We also propose and compare stationarity-complexity bounds for OD and Staged Frozen OD under different assumptions. In experiments on synthetic, federated image and text tasks, we show improved optimization and predictive performance under a matched communication budget.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24288v1</guid>
+      <category>cs.LG</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Daniil Kazantsev, Nils Lukas, Mohsen Guizani, Samuel Horvath, Eduard Gorbunov, Maxim Panov, Nikita Kotelevskii</dc:creator>
+    </item>
+    <item>
+      <title>SIEVE: Scalable Interpretability &amp; EValuation Engine</title>
+      <link>https://arxiv.org/abs/2612.24307</link>
+      <description>arXiv:2612.24307v1 Announce Type: cross 
+Abstract: Studying, developing, and deploying large language models (LLMs) requires analyzing their behavior and internal representations. As LLMs are deployed widely, even rare model failure modes can have outsized impact, and researchers need scalable systems for LLM safety and alignment research. We present SIEVE (Scalable Interpretability \&amp; EValuation Engine): open source infrastructure that supports diverse research workflows, ranging from red-team LLM auditing to real-time model observability. SIEVE supports foundational LLM operations at scale, including harvesting, storing, and viewing conversation rollouts, extracting internal activations associated with behaviors-of-interest, training interpretability models, and experimental cataloging and observability. On existing public research infrastructure, models are audited one at a time, so audit sweeps and internal probe training can take weeks. SIEVE makes compute budget scalable by handling the orchestration of compute so researchers don't have to. SIEVE's scheduler launches jobs by scaling them across a CPU plane, and a GPU plane serves activations from leased GPU pools behind one API. Jobs that need activations are admitted only while their model has ready GPU replicas. Datasets are frozen and content-addressed, so training jobs that fit interpretability models can be traced back to their source data. Over 84 days, our deployment of SIEVE ran over three thousand red-teaming audits and two thousand data-generation runs, training more than eight thousand model probes on 11 base models. One sweep of 1,076 audits, 437 run-hours (18 days run back to back), finished within 42.5 hours of launch. SIEVE has more than 10 active deployments, supporting an agent MCP server and a user-tested front-end web portal. Third-party researchers already use our software to accelerate LLM auditing, internal understanding, and catalog experiments.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24307v1</guid>
+      <category>cs.LG</category>
+      <category>cs.AI</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jonathan F. Jao, Victoria R. Li, Yuxin Xie, Edward Sun, Nattaput Namchittai, Andrew Kyle Lampinen</dc:creator>
+    </item>
+    <item>
+      <title>PairLens: Uncloaking the Secret Representation Space of Linearly Obfuscated LLMs</title>
+      <link>https://arxiv.org/abs/2612.24450</link>
+      <description>arXiv:2612.24450v1 Announce Type: cross 
+Abstract: Outsourced LLM inference meets the computational demands of modern models but raises critical privacy concerns, as exposed hidden states can be inverted to reconstruct prompts and responses. Recent defenses protect hidden states by obfuscating them into a private representation space via joint model-embedding obfuscation. However, residual connections across cloud-executed layers enforce a structural vulnerability: intermediate representations must share a global invertible linear transformation to preserve additive consistency. Exploiting this shared structure, we introduce PairLens, an attack that recovers the secret transformation from corresponding hidden states of the original and obfuscated models. Notably, PairLens requires only a tiny-even single-digit-set of known token correspondences: driving identical computation flows through both models yields abundant corresponding hidden states to compromise the entire secret representation space. To actively expand these correspondences, we further propose EchoProbe, a novel active statistical attack that probes behavioral consistency directly across model checkpoints. Free from user-interaction collection, our attack reconstructs prompts and responses under every obfuscated snapshot even when clients frequently rotate keys. We further adapt PairLens to split-inference settings and Mixture-of-Experts (MoE) architectures. Extensive evaluations across seven dense and five large-scale MoE LLMs demonstrate high-fidelity reconstruction-achieving token recovery rates of at least 63.2% and up to 97.2% across all evaluated models and datasets-and strong noise robustness, exposing fundamental vulnerabilities in linear transformation-based obfuscation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24450v1</guid>
+      <category>cs.CR</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Shiyu Miao, Ziyi Wu, Zirui Huang, Tianshuo Zheng, Yunlong Mao, Sheng Zhong</dc:creator>
+    </item>
+    <item>
+      <title>A Blockchain-Based Confidentiality-Preserving Electronic Voting System, with Negligible-Knowledge Verification</title>
+      <link>https://arxiv.org/abs/2612.24681</link>
+      <description>arXiv:2612.24681v1 Announce Type: cross 
+Abstract: Electronic voting systems face critical security challenges, including ballot privacy, coercion resistance, and trust centralisation. Existing blockchain-based voting approaches typically sacrifice privacy for transparency or suffer from scalability limitations that prevent practical deployment. This paper presents a blockchain-based electronic voting system that combines homomorphic encryption with a negligible- knowledge verification technique to address these limitations. The system uses the Paillier cryptosystem for privacy-preserving vote tallying and smart contracts to eliminate centralised authorities. Voters authenticate using electronic ID credentials and can submit multiple votes to prevent coercion, with only the final vote counted. Universal verification of election results without revealing individual ballot contents is achieved using a negligible-knowledge verification technique. We implemented a working prototype on the Ethereum blockchain and evaluated its performance. Vote encryption requires 35 milliseconds per ballot, while homomorphic tallying scales linearly with vote count, processing 100,000 votes in under one second. The system satisfies core e-voting requirements: voter authentication, ballot privacy, individual and universal verifiability, and trustless operation. The approach represents a significant improvement over existing blockchain voting systems by maintaining both privacy and verifiability while providing practical performance for large-scale elections.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24681v1</guid>
+      <category>cs.CR</category>
+      <category>cs.CY</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Brian Yim Tam, Talgar Bayan, Richard Banach</dc:creator>
+    </item>
+    <item>
+      <title>Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill</title>
+      <link>https://arxiv.org/abs/2612.24686</link>
+      <description>arXiv:2612.24686v1 Announce Type: cross 
+Abstract: An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-stationary accelerators, and it serves LLM decode at the throughput of an HBM baseline or better. Prefill is the harder half. A prompt brings thousands of tokens, but a pass can apply a streamed weight to only as many tokens as the accelerator keeps up with at the fiber rate: 262 at 3.2 TB/s. Long prompts must be chunked over many passes or spread over many accelerators with context parallelism (CP).
+  We show that prefill on OBM wants a slower fiber. At the compute knee, prefill throughput does not depend on the fiber rate, so lighting k times fewer wavelengths per prefill accelerator raises the tokens per pass k-fold for free. We call an OBM whose prefill lines run slower than its decode line asymmetric. The larger batch hides CP's key-value exchange behind attention, gives the routed experts of mixture-of-experts models enough tokens to use much more of their compute, and frees wavelengths for independent lockstep sublines. Its price is on-chip capacity: the stationary activations grow with k, from 8 MB at full rate to 130 MB at k = 16.
+  On 80,000 accelerators serving Llama-3.1-405B, Llama-4-Maverick and DeepSeek-V4-Pro on ShareChat, asymmetric OBM with CP delivers 0.94 times, 0.71 times and 0.88 times the prefill throughput of an HBM baseline at 1.01 times, 1.08 times and 0.99 times its energy per token, prefills a 32k-token prompt in 0.06-0.34 seconds, and removes 4.00-8.44 PB of HBM. Chunking alone loses 2-9% more throughput to attention slack and takes 2.3-3.8 seconds for the same prompt. With prefix caching, chat prefill shrinks to one new token per ten output tokens; running it inside the decode line then cuts the median TTFT by up to 11 times and avoids moving cached KV, but it does not raise throughput and needs a fallback pool sized for peaks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24686v1</guid>
+      <category>cs.AR</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Hannah Atmer, Stefanos Kaxiras</dc:creator>
+    </item>
+    <item>
+      <title>A Novel Framework for Decentralized Hybrid Federated and Split Learning</title>
+      <link>https://arxiv.org/abs/2612.24797</link>
+      <description>arXiv:2612.24797v1 Announce Type: cross 
+Abstract: Split Learning (SL) is a distributed learning framework where a deep learning model is split into parts, and devices (clients) may offload the processing task of a part to a helper, i.e., a computationally-powerful device. This allows clients with limited capabilities to participate in the training. When clients' resources are highly heterogeneous, hybrid federated and split learning (HFSL) supports both modes, i.e., Federated Learning (FL) or SL, while all models and model parts are aggregated in each round. In decentralized environments, i.e., in the absence of central entities such as helpers or an aggregator, several resource allocation challenges arise in HFSL. Specifically, given the network topology and available resources of the different devices, one needs to decide on the client-helper assignment and communication relays needed for aggregation. We propose a novel framework for decentralized HFSL that addresses these challenges. In particular, we formulate these problems and solve them using polynomial-time approximation algorithms. Our numerical evaluations of these algorithms across diverse network topologies and parameters reveal a near-optimal performance (at most 9% suboptimality) and a clear improvement over baselines.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24797v1</guid>
+      <category>cs.NI</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Mohammed Elbamby, Fionn Mc Inerney, Dimitra Tsigkari</dc:creator>
+    </item>
+    <item>
+      <title>TOPSPIN: A Domain-Specific Choreographic Language for Performance Analysis of Distributed Systems</title>
+      <link>https://arxiv.org/abs/2612.24808</link>
+      <description>arXiv:2612.24808v1 Announce Type: cross 
+Abstract: Analyzing performance properties in distributed systems is challenging, because probabilistic behavior and asynchronous concurrency is common. Existing approaches for modeling and analyzing these systems target narrow classes of properties, give approximate rather than sound guarantees, or do not scale to realistic systems. We present TOPSPIN, a probabilistic, asynchronous choreographic language for modeling and analyzing networked protocols. Channel distributions, which can be derived from measurements or models, describe the latency and other properties of the channels between participants. We develop an analysis pipeline that extracts relevant behavior as a probabilistic term, from which we compute a full distribution describing the system's behavior using one of three probabilistic inference backends: exact inference, Monte Carlo sampling, and an abstract interpreter. We evaluate TOPSPIN on benchmarks from prior work, case studies from the distributed systems literature, and two hidden communication systems. Our results suggest that TOPSPIN is capable of checking important performance properties for many practical distributed systems.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24808v1</guid>
+      <category>cs.PL</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Steven Baldasty, Ernest Hyun, Quinn Grier, Will Yang, Christian Skalka, Joseph P. Near</dc:creator>
+    </item>
+    <item>
+      <title>Estimating LLM Serving Latency Near and Beyond the Training Data</title>
+      <link>https://arxiv.org/abs/2612.25078</link>
+      <description>arXiv:2612.25078v1 Announce Type: cross 
+Abstract: Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25078v1</guid>
+      <category>cs.PF</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yasmin Moslem, John D. Kelleher</dc:creator>
+    </item>
+    <item>
+      <title>CoAgent: Concurrency Control for Multi-Agent Systems</title>
+      <link>https://arxiv.org/abs/2606.15376</link>
+      <description>arXiv:2606.15376v2 Announce Type: replace 
+Abstract: LLM agents increasingly operate concurrently on shared live systems, including production clusters, collaborative documents, and digital office platforms. Each agent reasons within a private context while acting through tool calls whose effects are immediately visible to others. When these calls interleave, even locally sound decisions can produce states unreachable by any serial execution. Prompting agents to handle concurrency without a protocol barely helps, and classical concurrency control is a poor fit for two reasons. First, coarse-grained protocols turn agents' broad reads into long waits or frequent restarts. Second, live external systems lack private buffers and system-level aborts, while general-purpose tools expose no objects to track. This paper presents CoAgent, a concurrency-control runtime for LLM agents operating on live state. At the core of CoAgent is MTPO, namely Monotonic Trajectory Pre-Order, which pairs a deterministic global protocol with an LLM-driven local agent protocol. CoAgent deterministically detects potential conflicts, selects the cheaper repair direction, and invokes an agentic repair that can be more efficient than existing concurrency-control mechanisms. To compensate for missing isolation, CoAgent introduces compensations and multiversion reads, making MTPO serializable for ideal agents. We further introduce ToolSmith, an agentic method that lazily captures external systems' object structure at low cost, associates it with tools, and generates the required compensations and multiversion support. On three agent workloads, CoAgent matches the correctness of serial execution. At low concurrency, it achieves 1.2--2.3$\times$ speedups over existing strongly consistent systems while using only 7\% more tokens than serial execution. At high concurrency, its speedups increase to 1.9--4.3$\times$.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2606.15376v2</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.MA</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Hongtao Lyu, Dingyan Zhang, Mingyu Wu, Xingda Wei, Haibo Chen</dc:creator>
+    </item>
+    <item>
+      <title>SMetric: Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</title>
+      <link>https://arxiv.org/abs/2607.08565</link>
+      <description>arXiv:2607.08565v4 Announce Type: replace 
+Abstract: LLM scheduling is critical to serving, yet how well existing designs fit agentic serving--where agents, not humans, issue the requests--remains unclear. Agents shift the workload in two ways: they consume many more tokens than humans, so the cluster must provide high throughput (TPS) at low latency; and their requests reuse far more KV\$ than chat.
+  Existing schedulers still trade off load balance against KV\$ reuse: cache-aware schedulers may crowd requests onto the few instances caching the KV\$, leaving the rest idle, while balanced schedulers may lose the opportunity for reuse, which is costly at a high reuse ratio. We thus present two key insights: (1) with a global-tier KV\$ store, pursuing load balance need not compromise KV\$ reuse, though the slower global tier must be used with care; and (2) given the agent's intra-session locality, routing requests by their sessions can balance the load with high KV\$ reuse.
+  A key challenge in realizing session-centric scheduling is that the scheduler must identify a request's session statelessly, which is difficult for model providers serving arbitrary agents. SMetric addresses this with differential scheduling based on two indicators derived from the request itself, the session turn and the local KV\$ hit: it schedules first-turn requests for load balance, and sticks follow-ups to the instance with the highest local hit for high KV\$ reuse. As sessions differ widely in size, SMetric sticks a follow-up only if the instance can serve it within its SLO, and otherwise migrates the session to the least-loaded instance to prevent many long sessions from eventually imbalancing the load. Evaluated on real-world traces, SMetric improves the peak TPS by 9-15% under prefill-decode colocation with a provisioned global tier and the peak prefill TPS by 9% under disaggregation over state-of-the-art schedulers, also with lower latency.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2607.08565v4</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jiahao Wang, Kaizhan Lin, Kaixi Zhang, Jinbo Han, Xingda Wei, Sijie Shen, Chenguang Fang, Wenyuan Yu, Rong Chen</dc:creator>
+    </item>
+    <item>
+      <title>Rethinking KV Cache Eviction for Agentic LLM Serving</title>
+      <link>https://arxiv.org/abs/2611.00391</link>
+      <description>arXiv:2611.00391v2 Announce Type: replace 
+Abstract: Key-value (KV) caches impose substantial memory pressure on large language model serving systems, requiring cache eviction when capacity is insufficient. Existing mechanisms typically evict KV from the ends of cached sequences to preserve prefix sharing across requests. However, agent workloads repeatedly reuse long histories across successive turns. Recomputing the KV cache for tokens near the end of a sequence is substantially more expensive than for earlier tokens because their attention computation involves longer histories. To address this problem, we propose preserving shared prefixes and evicting the KV cache from the beginning of the remaining history while retaining the cached suffix. We build Penelope around this strategy by co-designing the eviction policy, KV recomputation, and unified GPU-CPU cache management. Returning requests reuse the KV cache retained in GPU or CPU memory and recompute only missing segments while preserving reuse of the cached suffix. We implement Penelope in SGLang and evaluate it on three Qwen3 model sizes using real agent traces. Compared with SGLang, Penelope reduces mean time to first token by up to 60% and job completion time by up to 37% with a GPU-only cache, and by up to 76% and 60% with a two-tier GPU-CPU cache.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.00391v2</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jiakun Fan, Han Meng, Yuxuan Xia, Hao Mark Chen, Dong Li, Dimitrios S. Nikolopoulos</dc:creator>
+    </item>
+    <item>
+      <title>PegasusAI Studio: Legible Cyberinfrastructure for AI-Assisted Scientific Workflows</title>
+      <link>https://arxiv.org/abs/2611.13309</link>
+      <description>arXiv:2611.13309v2 Announce Type: replace 
+Abstract: AI coding agents can now construct scientific workflows, but operating them on shared cyberinfrastructure (CI) raises problems that code generation does not solve. Agents need current knowledge of the workflow system and its execution sites and access to the runtime state of distributed executions, while facilities need to attribute every agent action to a user and bound it by that user's privileges. We present PegasusAI Studio, an AI-assisted science gateway built on the Pegasus and HTCondor stack. Studio makes CI legible to agents by projecting one facility-curated knowledge base into the native configuration of several coding agents, by introspecting workflow interfaces and execution sites, and by grounding diagnosis in workflow and scheduler telemetry. Agent actions run within the facility's existing controls. Studio combines federated authentication, per-user execution environments and scheduler credentials, records of agent-initiated workflow runs, provider-neutral model access, observability, and approval controls for state-changing actions. The same application runs as a JupyterHub-based gateway on a research cloud and as an Open OnDemand application on HPC systems. We evaluate Studio through case studies of legacy CASA weather workflow modernization, a gravitational-wave reanalysis, an EEG analysis built with an open-weight model, and an Event Horizon Telescope (EHT) M87 image reconstruction that recovered from two failed runs to a zero-failure execution. The evaluation establishes that these mechanisms operate as designed.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.13309v2</guid>
+      <category>cs.DC</category>
+      <category>cs.AI</category>
+      <category>cs.SE</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Komal Thareja, Mats Rynge, Berent Aldikacti, Angelina Ju, Ian Lumsden, Anirban Mandal, Rajiv Mayani, Kin Wai Ng, Hamza Safri, Michael Stealey, Sai Swaminathan, Michela Taufer, Karan Vahi, Michael Zink, Ewa Deelman</dc:creator>
+    </item>
+    <item>
+      <title>PACER: GPU Excursion Management for ML Workloads</title>
+      <link>https://arxiv.org/abs/2611.17206</link>
+      <description>arXiv:2611.17206v3 Announce Type: replace 
+Abstract: Variability is an inherent characteristic of modern GPU systems, arising from a combination of process variation, dynamic environmental conditions, and power management decisions. Prior work has characterized inter-GPU variability and found consistent performance differences across GPUs. However, we observe that modern workloads, particularly large language models (LLMs), exhibit significant intra-GPU variability. Their short-running kernels interact poorly with the coarse granularity of dynamic power management mechanisms, leading to unpredictable performance.
+  A key source of this intra-GPU transient variability is power excursions, also referred to as electrical design power peaks (EDP$_{p}$), where power temporarily exceeds the GPU's rated power limits. While power management mechanisms are designed to ensure reliable operation despite the presence of EDP$_{p}$ sustained power peaks cause throttling that detrimentally impacts overall application performance. To the best of our knowledge, our work is the first to characterize the magnitude and frequency of EDP$_{p}$, showing that frequent, significant power overshoots are especially common in ML workloads, which combine high power draw, short kernels, and rapidly changing compute demands. To address this, we design and leverage hardware and firmware mechanisms to provide consistent power management behavior that reduces intra-GPU variability due to EDP$_{p}$ and improves overall performance. We evaluate our techniques across a range of popular workloads. Our approach improves performance by 3-12% over state-of-the-art GPU power management and comes within 3% of an oracular solution.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.17206v3</guid>
+      <category>cs.DC</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Rutwik Jain, Nathaniel Morris, Yiwei Jiang, Shidhartha Das, Gary Kao, Indrani Paul, Shivaram Venkataraman, Srilatha Manne, Matthew D. Sinclair</dc:creator>
+    </item>
+    <item>
+      <title>Zero-Overhead Online Tile Planning for Expert-Parallel MoE Decoding</title>
+      <link>https://arxiv.org/abs/2612.16465</link>
+      <description>arXiv:2612.16465v3 Announce Type: replace 
+Abstract: Expert-parallel Mixture-of-Experts (MoE) decoding is limited by high-bandwidth memory (HBM) weight reads and pipeline stalls on the slowest GPU. Existing optimizations improve one factor at the expense of another: sharing GPU execution units (EUs) between communication and matrix multiplications (MegaMoE) throttles HBM bandwidth, whereas splitting tokens evenly across duplicated hot experts (EPLB) triggers extra weight reads and pads fixed-size hardware tiles.
+  We propose ECO, a single-kernel execution scheme built on spatial EU partitioning in GC-MoE that uses dedicated communication EUs to remove dispatch stalls and tile imbalance with zero critical-path overhead. ECO replaces GC-MoE's three-step dispatch handshake with a two-step push-then-pull protocol that broadcasts compact routes before pulling activations on demand. While compute EUs run the local shared expert and single-copy (1-copy) experts, communication EUs pack tokens for duplicated (multi-copy) experts into whole tiles online and leave unused copies idle. Across 8--32 GPUs on DeepSeek-V4.1-Flash and GLM-5.3 production traces, ECO reduces MoE layer latency by up to $29.1\%$ over MegaMoE + EPLB, matching an offline oracle within $1\,\mu$s on most settings. In live 32-GPU SGLang serving, ECO cuts end-to-end time per output token (TPOT) by $10.8\text{--}11.7\%$ up to $32\mathrm{K}$ context ($516.7\mathrm{k\,tok/s}$).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.16465v3</guid>
+      <category>cs.DC</category>
+      <category>cs.OS</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Peng Chen, Yong Li, Jiarui Liu, Ling Tang, Hailiang Zhao, Xianliang Chen, Kan Liu, Tao Lan, Shuiguang Deng</dc:creator>
+    </item>
+    <item>
+      <title>A Bias-Correction Decentralized Stochastic Gradient Algorithm with Momentum Acceleration</title>
+      <link>https://arxiv.org/abs/2501.19082</link>
+      <description>arXiv:2501.19082v3 Announce Type: replace-cross 
+Abstract: Decentralized stochastic optimization algorithms can process large-scale data sets in parallel. Unlike centralized stochastic gradient descent (CSGD), the convergence behavior of decentralized algorithms is influenced by the network sparsity, which amplifies the impact of stochastic noise and data heterogeneity, leading to a longer transient time required to achieve linear speedup. In this paper, we propose a momentum-accelerated decentralized stochastic gradient algorithm, termed Exact-Diffusion with Momentum (EDM), which mitigates the bias induced by data heterogeneity and incorporates momentum techniques to enhance convergence performance. We analyze the convergence properties of the algorithm under both general nonconvex objectives and those satisfying the Polyak-Lojasiewicz (PL) condition. Our theoretical results show that the proposed method can eliminate the effects of data heterogeneity and reduce the additional stochastic variance introduced by decentralization. Specifically, our theory not only matches the optimal upper bounds established for the original algorithm but also explains how momentum, in the decentralized setting, mitigates the impact of network sparsity on stochastic-gradient noise. As a consequence, the transient time is reduced from $\mathcal{O}(n^3(1-\lambda)^{-2})$ to $\mathcal{O}(\max\{n^{5/3}(1-\lambda)^{-4/3}, n(1-\lambda)^{-2}\})$ in the nonconvex case, and from $\widetilde{\mathcal{O}}(n(1-\lambda)^{-1})$ to $\widetilde{\mathcal{O}}(\max\{n^{1/3}(1-\lambda)^{-2/3}, (1-\lambda)^{-1}\})$ under the PL condition. We further validate our theoretical findings through simulation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2501.19082v3</guid>
+      <category>cs.LG</category>
+      <category>cs.DC</category>
+      <category>math.OC</category>
+      <category>stat.ML</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:journal_reference>Yuchen Hu, Xi Chen, Weidong Liu, and Xiaojun Mao. Journal of Machine Learning Research, 27(252):1-66, 2026</arxiv:journal_reference>
+      <dc:creator>Yuchen Hu, Xi Chen, Weidong Liu, Xiaojun Mao</dc:creator>
+    </item>
+    <item>
+      <title>Securing Autonomous Vehicle Systems via Twin-Aware Federated Reinforcement Learning</title>
+      <link>https://arxiv.org/abs/2607.08137</link>
+      <description>arXiv:2607.08137v2 Announce Type: replace-cross 
+Abstract: Federated reinforcement learning (FRL) is crucial for enabling collaborative learning across multiple agents without sharing raw data, thereby enhancing privacy and scalability in the decision-making process within dynamic vehicular environments. However, poisoning attacks pose a significant threat to the security and reliability of FRL-based systems, particularly in safety-critical autonomous driving, where this vulnerability remains largely unexplored. These attacks can compromise the global control model by subtly injecting malicious system parameters, leading to potential hazards. To counter these challenges, we present \alg (\underline{Sec}ure \underline{A}ggregation with \underline{p}oisoning-\underline{p}revention and historical reinforcement) as a defensive framework aimed at enhancing the robustness of FRL systems designed for safety-critical driving scenarios. \alg strategically integrates digital twins for rehearsal-based learning and leverages historical aggregated model parameters along with a selected central gradient to ensure that only benign data is aggregated, effectively mitigating the influence of malicious agents. Theoretical guarantees are provided for the convergence performance of \alg in the presence of poisoning attacks. We also validate the effectiveness of \alg using developed digital twins that model realistic highway environments to evaluate the control of autonomous vehicles under adversarial conditions.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2607.08137v2</guid>
+      <category>cs.CR</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <category>cs.NI</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zifan Zhang, Minghong Fang, Dianwei Chen, Zhuqing Liu, Prashant Khanduri, Xianfeng Yang, Anupam Das, Yuchen Liu</dc:creator>
+    </item>
+    <item>
+      <title>X-CoSD: Communication-Efficient Cross-Vocabulary Collaborative Speculative Decoding</title>
+      <link>https://arxiv.org/abs/2609.09166</link>
+      <description>arXiv:2609.09166v2 Announce Type: replace-cross 
+Abstract: This paper investigates collaborative speculative decoding (CoSD), a distributed large language model (LLM) inference framework in which an on-device small language model (SLM) drafts candidate tokens and a server LLM verifies them. Existing CoSD methods assume that the SLM and LLM share a vocabulary and incur substantial communication overhead because residual resampling can require exchanging token distributions between the user device and the edge server. To address these limitations, we propose cross-vocabulary CoSD (X-CoSD), a lossless and communication-efficient framework for heterogeneous SLM--LLM vocabularies. X-CoSD uses hybrid resampling (HR), which partitions residual resampling between the common-vocabulary region on the device and the LLM-only region on the server. Consequently, distribution transmission is limited to the common-vocabulary region. We also propose X-CoSD-E, an enhanced variant based on server resampling with device verification (SR-DV). In SR-DV, the server sends a small set of replacement candidates sampled from the server LLM, together with their probabilities, for local verification by the device. We prove that both X-CoSD and X-CoSD-E preserve the server LLM's output distribution. Experiments show that they increase token generation speed while maintaining generation quality comparable to that of server LLM inference.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.09166v2</guid>
+      <category>cs.CL</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Jaeduk Lee, Wan Choi</dc:creator>
+    </item>
+    <item>
+      <title>Scout: Open-World Species Recognition on the Edge</title>
+      <link>https://arxiv.org/abs/2609.22897</link>
+      <description>arXiv:2609.22897v2 Announce Type: replace-cross 
+Abstract: Large vision-language models (VLMs) enable recognition beyond a fixed class set, but their computational demands prevent them from running on many edge devices. Cloud offload makes this capability accessible, but sending every image consumes scarce bandwidth and communication energy. We ask how to bring the open-world recognition capability of VLMs to the edge while operating within tight compute, energy, and bandwidth budgets. Wildlife monitoring provides a natural setting for exploring this question because camera traps encounter species not known at deployment. We present Scout, an autonomous open-world recognition system that invokes a cloud VLM intermittently to teach new classes to a compact edge model. Given only the deployment location and empty site frames, Scout autonomously turns each species identified by the VLM into persistent, site-conditioned recognition capability in a resource-efficient edge model, without a predefined species list, human labeling, or manual tuning. Across 30 camera-trap deployments in three regions on an NVIDIA Jetson Orin Nano, the accuracy of Scout remains within 1.2% of a model given a predefined species list. On species outside its initial class set, Scout achieves 66.3-76.8% accuracy, compared with 70.2-84.5% for full cloud offload, while using 63-78% less deployment energy.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.22897v2</guid>
+      <category>cs.CV</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Mohammad Mehdi Rastikerdar, Hui Guan, Deepak Ganesan</dc:creator>
+    </item>
+    <item>
+      <title>Bidirectionality is Necessary in Cellular Machines for Exact-Arrival Multi-Agent Path Finding</title>
+      <link>https://arxiv.org/abs/2610.26272</link>
+      <description>arXiv:2610.26272v2 Announce Type: replace-cross 
+Abstract: On ranked directed acyclic graphs coupled by vertex conflicts we study exact-arrival multi-agent path finding (departure and arrival pinned in place and time) posed as a distributed output task: every cell must emit its own bit of a valid joint path-support mask. The machines are cellular: one automaton per cell, state factored over cells, communication only along a fixed local fabric, synchronous rounds, a query-independent output round, no central decoder, and a per-topology transition code. "Necessary" here means: on an explicit hard topology, over all its feasible queries, no universally correct local-only architecture can renounce either temporal orientation; with global flags, impossibility becomes a bandwidth-round trade-off. The class is not vacuous: a flooding machine solves every instance in as many rounds as the diameter of the local fabric. The bound survives two concessions: we supply every agent's exact individual cavity, which alone solves the single-agent problem in zero rounds and makes the single-agent direction theorem vacuous; and we allow $k$ one-bit global aggregate flags. On a twelve-cell, two-agent, depth-three topology no forward-only machine with $k=0$ is correct on two feasible queries, for any number of rounds; the time-reversed topology does the same to backward-only machines. Placing $p$ copies side by side gives, for forward-only machines, $J_R+kR\ge p$ at constant depth, where $J_R$ measures how much of the query reaches the targets' cones and is $0$ here. A backward-only machine solves that family in constant rounds and a flag-streaming one in $\lceil p/k\rceil+O(1)$, so the bound is tight in order; on the composite family neither orientation can be renounced. The finite lemmas of the gadget and the pair-invariance contradictions are checked in Lean 4; the semantic bridge, the cone lemma and the counting are paper proofs. We report no benchmarks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2610.26272v2</guid>
+      <category>cs.ET</category>
+      <category>cs.CC</category>
+      <category>cs.DC</category>
+      <category>cs.MA</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Masashi Aono</dc:creator>
+    </item>
+  </channel>
+</rss>

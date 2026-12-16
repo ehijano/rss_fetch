@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.OS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.OS</link>
+    <description>cs.OS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.OS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 16 Dec 2026 05:33:04 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Faster Program Loading on Linux</title>
+      <link>https://arxiv.org/abs/2612.23814</link>
+      <description>arXiv:2612.23814v1 Announce Type: new 
+Abstract: Loading a program on Linux is slow if the program depends on many or large shared libraries. Some programs take 100 milliseconds or more to reach main even when all the files are in the page cache. The main reason for this slowness is that the loader does too much work at startup. It builds the complete memory image of the process, serially, before the program runs, although the process often uses only a fraction of that image.
+  We speed up loading by changing how the linker, the loader and the kernel share the work. First, the linker records which library defines each imported symbol, so that the loader does not have to search for it. Second, the linker stores relocations in a form that the kernel can apply, and the kernel applies them when a page is first accessed. Third, the loader does what remains, mapping files and resolving symbols, with multiple threads. For the first two, we extended ELF in a compatible way, so files produced by our linker still load on an unmodified Linux system, but without the speedup. Unlike prelinking, our design is compatible with ASLR.
+  With our prototype, twelve programs, including FFmpeg, Clang and LibreOffice, load 2.7x to 11x faster. For example, FFmpeg reaches main in 20 ms instead of 104 ms. When these programs return from main immediately, they also exit with 26 to 76% less private dirty memory, because relocations are applied only to the pages that the program touches.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23814v1</guid>
+      <category>cs.OS</category>
+      <category>cs.PF</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Rui Ueyama, Takahiro Shinagawa</dc:creator>
+    </item>
+    <item>
+      <title>Decoupling the Unix Dynamic Linker from the C Library</title>
+      <link>https://arxiv.org/abs/2612.23815</link>
+      <description>arXiv:2612.23815v1 Announce Type: new 
+Abstract: The loader, or dynamic linker, builds a process's memory image before the program runs. Its work includes mapping shared libraries into memory, resolving symbols and applying relocations. On Unix-like systems, the loader is tightly coupled with the C library. A program that uses a loader of its own must therefore also bring its own libc in place of the system's, which is too great a maintenance burden for most developers. This holds back innovation in the loader.
+  This paper shows that the loader and libc can be separated. We define a small public interface between them. In it, the loader owns loading, linking and thread-local storage, and libc owns everything else. We reorganize glibc, musl and FreeBSD's libc around the interface without changing their ABIs and validate them with their own test suites. To demonstrate what the separation enables, we write a loader from scratch that works with all three C libraries. We add three features to it, such as performing a whole-program analysis at load time to strengthen control-flow protection. Each needs only a small change to the loader and none to libc. With this separation, loader ideas that required changing libc for everyone can now be explored by anyone in their own programs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23815v1</guid>
+      <category>cs.OS</category>
+      <category>cs.SE</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Rui Ueyama, Takahiro Shinagawa</dc:creator>
+    </item>
+    <item>
+      <title>PACE: PCIe Arbitration for Co-located GPU Execution</title>
+      <link>https://arxiv.org/abs/2612.23957</link>
+      <description>arXiv:2612.23957v1 Announce Type: new 
+Abstract: High GPU demands and expenses cause operators to frequently co-locate applications to improve GPU utilization. There is currently no effective method to arbitrate the PCIe link, which connects the GPU and CPU, across applications --- a critical point of contention when applications use large CPU memory to store data and stream across PCIe.
+  We present PACE, PCIe Arbitration for Co-located Execution, which divides PCIe bandwidth across concurrent GPU applications. Arbitrating PCIe is difficult, as GPU-initiated accesses to CPU memory are fine-grained loads/stores indistinguishable from GPU memory accesses, and CPU-initiated transfers must adhere to stream semantics. PACE consists of two parts, PACE-GPU and PACE-CPU, managing accesses from the GPU and CPU, respectively, and handling the intricacies of each.
+  PACE-GPU gates GPU-initiated accesses using credits and a few monitor GPU threads that arbitrate bandwidth at microsecond scales. PACE-CPU uses a server process that arbitrates PCIe requests while preserving CUDA stream semantics, splitting large transfers into smaller chunks so a high-priority copy never waits long behind a lower-priority one. We provide a library interposer and an LLVM recompilation pass using taint tracking, allowing integration with applications without manual code rewriting.
+  PACE lets a latency-critical DLRM inference engine co-locate with a GNN training framework while staying within the required SLO, improving p50 and p99 inference latencies by 1.9X and 3.8X compared to MPS co-location. PACE also improves the throughput of an offloaded LLM inference framework by 73% when co-located with a PCIe-intensive process, reaching within 5% of isolated performance.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23957v1</guid>
+      <category>cs.OS</category>
+      <category>cs.AR</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Aditya K Kamath, Arvind Krishnamurthy, Simon Peter</dc:creator>
+    </item>
+    <item>
+      <title>Selectable In-Pointer ECC Hardening for FreeRTOS</title>
+      <link>https://arxiv.org/abs/2612.25002</link>
+      <description>arXiv:2612.25002v1 Announce Type: new 
+Abstract: Real-Time Operating Systems (RTOSes) play a crucial role in safety-critical domains. The corruption of a kernel pointer can compromise scheduling and system availability, leading to critical failures.
+  To enhance their reliability, this work presents a software hardening mechanism that encodes a 48-bit pointer payload within its original 64-bit storage word using a single-error-correcting Hamming code. The implemented solution also allows selecting at build time the target pointers to protect, without enlarging kernel objects or replicating execution.
+  To demonstrate the efficacy of our proposed approach, we conducted a campaign of 293,040 transient and permanent fault injections targeting 10 kernel pointer locations. We observed that the non-Benign outcome rate decreases from 90.35% without protection to 0.39% with all targets protected. Additionally, fault-free measurements characterize the timing overhead, while static analysis shows a code size increase of less than 1.8%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25002v1</guid>
+      <category>cs.OS</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Luca Mannella, Stefano Di Carlo, Alessandro Savino</dc:creator>
+    </item>
+    <item>
+      <title>Let the Signal Set the Pace: Workload-Agnostic Adaptive Sampling</title>
+      <link>https://arxiv.org/abs/2612.23904</link>
+      <description>arXiv:2612.23904v1 Announce Type: cross 
+Abstract: Sampling can preserve the overall trend of a monitored signal while missing the very events it is meant to capture. Periodic sampling cannot react when metrics alternate between stable and bursty periods, so short excursions and large values may fall entirely between samples. This motivates adaptive sampling: however, existing approaches often assume a particular signal structure or rely on workload-specific information or prediction models. To remove this dependency, we present SigPace, an adaptive sampling algorithm that concentrates observations around changes in the signal, using only the observations it has already sampled and with no offline bootstrapping or workload-specific tuning. SigPace uses a lightweight statistical tracker updated at runtime: as new samples arrive, an urgency controller dynamically adjusts the sampling interval, shortening it after changes and lengthening it during stable periods. We evaluate this design against periodic sampling and literature-inspired adaptive baselines using cloud workload traces, Java allocation monitoring, I/O monitoring, and Kubernetes autoscaling. Over the CloudPerfTrace traces, no tested adaptive configuration both samples less and retains more peaks than SigPace's default configuration. At matched sample counts, SigPace collects up to $3\times$ as many peaks as periodic sampling.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.23904v1</guid>
+      <category>cs.DC</category>
+      <category>cs.OS</category>
+      <category>cs.PF</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Matteo Franzil, Luis Augusto Dias Knob, Domenico Siracusa</dc:creator>
+    </item>
+    <item>
+      <title>Creators, Turtles and Puppeteers: Three Axes of Runtime Reflection for Simpler, Safer Computing</title>
+      <link>https://arxiv.org/abs/2612.24412</link>
+      <description>arXiv:2612.24412v1 Announce Type: cross 
+Abstract: Orthogonal persistence, migration of running processes across machines and processor architectures, live reoptimization, dynamic software upgrades and security based on fine-grained capabilities---these features have each been separately achieved before through heroic engineering. I argue that a reflective architecture can automatically provide all these features together to every program, thereby significantly simplifying software development. To describe this architecture, I distinguish three well-defined axes of reflection often conflated under the prefix "meta": evaluation stages (ante/post: what prepares a computation), implementation layers (hypo/hyper: what implements it), and control planes (back/front: who controls it). I introduce a general concept of migration, wherein a back-computation changes its front-computation's hypo-computation while preserving observable behavior. Not only can back-computations and migration provide the features listed above, but they can also enable a much safer division of authority between components than libraries do, improve performance and flexibility compared to service-oriented architecture, and empower users to adapt and control their own computations in ways unforeseen by the original programmers. I outline formal concepts of observability and faithful implementation on which the system's soundness rests, and explain why AI-generated code checked with formal methods makes such systems newly affordable, and newly necessary. Finally, I propose Bagatelle, a deliberately minimal prototype, to answer the question: can a computation be interrupted at an arbitrary point under one implementation and resumed under a very different one, with mechanically checked guarantees? Join me in building it to find out.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.24412v1</guid>
+      <category>cs.PL</category>
+      <category>cs.CR</category>
+      <category>cs.OS</category>
+      <category>cs.SE</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Fran\c{c}ois-Ren\'e Rideau</dc:creator>
+    </item>
+    <item>
+      <title>SJMalloc: the security-conscious, fast, thread-safe and memory-efficient heap allocator</title>
+      <link>https://arxiv.org/abs/2410.17928</link>
+      <description>arXiv:2410.17928v2 Announce Type: replace 
+Abstract: Heap-based exploits that leverage memory management errors continue to pose a significant threat to application security. The root causes of these vulnerabilities are the memory management errors within applications, however various hardened allocator designs have been proposed as mitigation. A common feature of these designs is the strategic decision to store heap metadata separately from the application data in use, thereby reducing the risk of metadata corruption leading to security breaches. Despite their potential benefits, hardened allocators have not been widely adopted in real-world applications. The primary barrier to their adoption is the performance overheads they introduce. These overheads can negatively impact the efficiency and speed of applications, which is a critical consideration for developers and system administrators. Having learned from previous implementations, we developed SJMalloc, a general-purpose, high-performance allocator that addresses these concerns. SJMalloc stores its metadata out-of-band, away from the application's data on the heap. Through multiple novel design decisions, SJMalloc still achieves comparable performance to modern allocators and outperforms several of them in some workloads. Furthermore, SJMalloc exposes the standard POSIX allocation API and can be deployed as a replacement for the system allocator without requiring changes to existing applications.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2410.17928v2</guid>
+      <category>cs.OS</category>
+      <category>cs.CR</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Stephan Bauroth</dc:creator>
+    </item>
+    <item>
+      <title>KernelArmor: End-to-End Agentic System for Establishing Memory and Thread Safety for CUDA</title>
+      <link>https://arxiv.org/abs/2611.18754</link>
+      <description>arXiv:2611.18754v2 Announce Type: replace 
+Abstract: Optimized CUDA kernels can pass testing while retaining subtle memory and concurrency bugs. We present KernelArmor, an agentic framework that combines LLM-generated annotations with an extended SMT verifier to establish memory and thread safety under explicit contracts. KernelArmor can reason about kernels with advanced CUDA features, such as tensor cores, packed accesses, warp synchronization, asynchronous copies, and library calls, returning source-level diagnostics to guide verification and repair. Across 740 instances containing 1,370 production-grade CUDA kernels, it reports potential bugs in 78.6% of instances and establishes safety for 11.4%, outperforming the evaluated state-of-the-art tools in detection coverage, identifying 100% of cuCatch memory-safety bugs and all in-scope cuHadron races. Integrated into an agentic optimization loop, KernelArmor produces verified kernels in all 77 trajectories while retaining 99% of the unconstrained geometric-mean speedup.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.18754v2</guid>
+      <category>cs.OS</category>
+      <category>cs.PL</category>
+      <category>cs.SE</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Bodhisatwa Chatterjee, Mohamed Tarek Ibn Ziad, Sana Damani, Siva Kumar Sastry Hari, Christos Kozyrakis</dc:creator>
+    </item>
+    <item>
+      <title>An AI Agent Execution Environment to Safeguard User Data</title>
+      <link>https://arxiv.org/abs/2604.19657</link>
+      <description>arXiv:2604.19657v4 Announce Type: replace-cross 
+Abstract: AI agents promise to serve as general-purpose personal assistants for their users, which requires them to have access to private user data. This poses a serious privacy risk: an AI model may hallucinate or make mistakes, and adversaries may attack it (e.g., via prompt injection) to exfiltrate user data.
+  This paper presents GAAP (Guaranteed Accounting for Agent Privacy), an execution environment for AI agents that guarantees confidentiality for private user data. GAAP's goal is to support personalized, per-user policies while keeping the required amount of user interaction low, and it achieves that by developing a permissions database that persistently stores allowed data disclosures (i.e., which data items can be disclosed to external parties). To make this permissions database usable, GAAP precisely tracks and identifies data disclosures, introducing a planning language with a selective disclosure multi-shot capability, a framework to capture tool call data disclosure properties, and a disclosure log that enables tracking indirect data flows through external services. Our evaluation confirms that GAAP blocks all data disclosure attacks from a broad suite, including those that make other state-of-the-art systems such as Codex and Conseca disclose private user data to untrusted parties, with only up to a 5% drop in task completion.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2604.19657v4</guid>
+      <category>cs.CR</category>
+      <category>cs.AI</category>
+      <category>cs.OS</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Robert Sorab Stanley, Avi Verma, Lillian Tsai, Konstantinos Kallas, Sam Kumar</dc:creator>
+    </item>
+    <item>
+      <title>When Benign Is Unverified: Label-Signal Mismatch and Abstention-First Triage in Graph-Based Memory Forensics</title>
+      <link>https://arxiv.org/abs/2611.01225</link>
+      <description>arXiv:2611.01225v2 Announce Type: replace-cross 
+Abstract: The evaluation of learned memory-forensic triage depends on the reliability of provenance-assigned labels, particularly when benign snapshots lack documented independent verification. We study what label-signal mismatch leaves unestablished in the evaluation, calibration and abstention of graph neural networks. The audit pipeline combines typed graphs from Volatility 3 output, a temperature-scaled graph isomorphism network with edge features (GINE), two one-class encoders and an abstention mechanism. On MalVol-25 no benign-labelled snapshot has a recorded verification, and a rule layer rates 11 of 15 descriptive controls HIGH or CRITICAL, against 14 of 15 infected captures. Across 14 matched pairs, logistic regression over graph-level attributes, refitted per held-out pair, orders 11 correctly; the GINE was scored in-sample only (win/tie/loss 9/4/1), so a benefit of graph learning is neither shown nor excluded. The fusion path issues no decisive verdict on any of 43 snapshots, with or without its uncertainty gates; its recognition floor and triage band were not ablated. On CIC-MalMem-2022 every row of both classes records an injection, which is therefore uninformative, while the mean number of DLLs per process reaches AUROC 0.9971 with malware families held out and benign rows ungrouped: a shortcut candidate, not detection evidence. In the Sihwail et al. (2021) sample, the injection indicator fires on 516 of 966 benign-labelled observations. These findings motivate seven reporting artefacts for auditing label quality, construct validity, calibration and abstention. The contribution is an evaluation methodology rather than a claim of improved malware detection.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.01225v2</guid>
+      <category>cs.CR</category>
+      <category>cs.OS</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Mohamed Chahine Ghanem, Viraj Rajeshbhai Chudasama, Dipo Dunsin, Eduardo Almeida Palmieri, Aisha Junejo, Raymond Chan, Mohand Tahar Kechadi</dc:creator>
+    </item>
+    <item>
+      <title>Zero-Overhead Online Tile Planning for Expert-Parallel MoE Decoding</title>
+      <link>https://arxiv.org/abs/2612.16465</link>
+      <description>arXiv:2612.16465v3 Announce Type: replace-cross 
+Abstract: Expert-parallel Mixture-of-Experts (MoE) decoding is limited by high-bandwidth memory (HBM) weight reads and pipeline stalls on the slowest GPU. Existing optimizations improve one factor at the expense of another: sharing GPU execution units (EUs) between communication and matrix multiplications (MegaMoE) throttles HBM bandwidth, whereas splitting tokens evenly across duplicated hot experts (EPLB) triggers extra weight reads and pads fixed-size hardware tiles.
+  We propose ECO, a single-kernel execution scheme built on spatial EU partitioning in GC-MoE that uses dedicated communication EUs to remove dispatch stalls and tile imbalance with zero critical-path overhead. ECO replaces GC-MoE's three-step dispatch handshake with a two-step push-then-pull protocol that broadcasts compact routes before pulling activations on demand. While compute EUs run the local shared expert and single-copy (1-copy) experts, communication EUs pack tokens for duplicated (multi-copy) experts into whole tiles online and leave unused copies idle. Across 8--32 GPUs on DeepSeek-V4.1-Flash and GLM-5.3 production traces, ECO reduces MoE layer latency by up to $29.1\%$ over MegaMoE + EPLB, matching an offline oracle within $1\,\mu$s on most settings. In live 32-GPU SGLang serving, ECO cuts end-to-end time per output token (TPOT) by $10.8\text{--}11.7\%$ up to $32\mathrm{K}$ context ($516.7\mathrm{k\,tok/s}$).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.16465v3</guid>
+      <category>cs.DC</category>
+      <category>cs.OS</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Peng Chen, Yong Li, Jiarui Liu, Ling Tang, Hailiang Zhao, Xianliang Chen, Kan Liu, Tao Lan, Shuiguang Deng</dc:creator>
+    </item>
+  </channel>
+</rss>
