@@ -1,0 +1,935 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.SE updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.SE</link>
+    <description>cs.SE updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.SE" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 17 Dec 2026 05:36:31 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Saturday</day>
+      <day>Sunday</day>
+    </skipDays>
+    <item>
+      <title>Think harder, not hotter? Temperature and reasoning effort in LLM unit test generation</title>
+      <link>https://arxiv.org/abs/2612.25263</link>
+      <description>arXiv:2612.25263v1 Announce Type: new 
+Abstract: Context: Unit-test generation with large language models means choosing a temperature and, for reasoning models, an effort level. Studies usually fix the first, omit the second, and judge tests by coverage or mutation score. Objective: We measure their effect on six outcomes: line and branch coverage, mutation score, pass rate, and historical-bug detection on whole files (strict) or tests passing on fixed code (green). Method: Six models produced 41,730 generations for 107 single-function BugsInPy bugs, varying temperature (0.0-1.0) and, on four models, effort. Prompts show fixed code, so detection means catching regressions. Results: Temperature mostly matters little: after correction, five of 36 linear effects remain, all 3- to 7-point declines on two models. Reasoning matters more. Over no reasoning, its highest level improves all six outcomes on three of four models and multiplies strict detection by 1.8-4.2, mostly through cleaner files, and green detection by 1.2-1.4. On files with a green test, coverage rises less than green detection on all four models, as does mutation score on three, partly because both started higher, though not detectably when only assertion failures count. At equal token cost, the lowest level beats extra non-reasoning samples on distinct bugs in 17 of 20 strict comparisons but only about half the green ones. With a different seed for each generation, temperature zero consistently repeated files for one of six models, and effort settings mean different things across vendors. Conclusions: For practitioners, reasoning pays off most when every test must pass. For researchers, coverage and mutation score can understate its effect.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25263v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Simon Leunig</dc:creator>
+    </item>
+    <item>
+      <title>Waking a Harness-Invoked Agent: A Blocking Receive in a Child Process and the Token Cost of Polling Instead</title>
+      <link>https://arxiv.org/abs/2612.25264</link>
+      <description>arXiv:2612.25264v1 Announce Type: new 
+Abstract: A language-model agent run by a command-line harness exists only while the harness invokes it: between turns there is no process, no socket and no event loop to deliver a message to. Coordinating several such agents on one machine is usually handed to a queue, a broker or an inter-agent protocol, which deliver to a running consumer. The missing primitive is a wakeup, and we give one: a blocking receive in a child process. The agent parks a small C program on a shared log; the program sleeps on an inotify watch, costs nothing while it waits, and exits when a message for its seat arrives, which is the one signal a harness already turns into an invocation. The alternative, the model polling the log itself, costs one activation per poll, and every activation is billed for the whole context, cached or not. We measure that on two models: billed tokens per poll equal the context at every interval, almost all of them cache reads, so an idle seat's bill is polls per hour times context, from cents to tens of dollars an hour for an empty board, while the parked child makes no model call at all. The transport under the wakeup is an append-only log in one directory, locked for writers, with a cursor per member, claims as exclusive file creation and presence as held locks, in under a thousand lines of C99 with no heap allocation. A send and the wake it causes take about two milliseconds whatever the log's size, since a reader starts from its own cursor. A pilot put three agent seats on one such log to repair a SWE-bench Verified issue; the official harness scored the joint patch resolved, and the whole exchange is one readable file.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25264v1</guid>
+      <category>cs.SE</category>
+      <category>cs.DC</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Vasili Gavrilov</dc:creator>
+    </item>
+    <item>
+      <title>Legate: Trust-Boundary Conformance Testing for AI-Integrated Software</title>
+      <link>https://arxiv.org/abs/2612.25269</link>
+      <description>arXiv:2612.25269v1 Announce Type: new 
+Abstract: AI is being integrated into high-stakes, citizen-facing software faster than it can be assured, and the governments regulating it write policy they can neither implement nor verify at scale. We present Legate, an expert-driven, report-only harness that assesses an AI-integrated system -- from a single model call to an autonomous agent -- by reconstructing it as a trust-boundary graph and certifying that graph against policy. Legate has five layers. It identifies the security boundaries where untrusted content or privileged authority crosses into the system; compiles them into a directed trust-boundary graph, derived from design and/or code by a coding agent, with reflexion analysis and severity-ranked unknowns for under-specified components; translates controls from OWASP (the LLM and Agentic Top 10) and NIST (the AI RMF) into machine-checkable predicates over the graph; orchestrates existing tools -- garak, promptfoo, AgentDojo, static scanners -- as witnesses for those predicates rather than reimplementing them; and emits a conformance attestation explicit about coverage, so under-specified parts lower a coverage score and are never silently passed. We give a formal model and prove the attestation is sound -- it never issues a passing verdict that conceals an unassessed boundary -- that its severity ranking is monotone in the authority a blind spot gates, and that monitor placement admits a (1-1/e) approximation via submodular maximization. We specify a benchmark (graph fidelity, detection, orchestration lift, and coverage honesty under partial input) against single-tool baselines, demonstrate the pipeline on a government citizen-services assistant, and report a first measured instantiation of the detection claim across five model families that grounds the model transmission probability in real compliance data. The full benchmark study is forthcoming.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25269v1</guid>
+      <category>cs.SE</category>
+      <category>cs.CR</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Debjyoti Paul</dc:creator>
+    </item>
+    <item>
+      <title>Talking in Code: A Systematic Review of Human-LLM Conversation in Writing and Reviewing Code</title>
+      <link>https://arxiv.org/abs/2612.25272</link>
+      <description>arXiv:2612.25272v1 Announce Type: new 
+Abstract: Natural language conversation has become a working interface to source code: developers now instruct, steer, and correct large language models in chat panels, editors, pull requests, and agent consoles. We systematically reviewed studies of how developers and large language models communicate when writing and reviewing code. From 3,526 unique records retrieved across four digital libraries, complemented by backward and forward snowballing, we select and analyze 181 peer-reviewed primary studies published between 2022 and mid-2026. Each is coded against sixty extraction fields. The synthesis contributes four reusable structures. T1 is an anatomy of developer-model dialogue that reconciles the units, structures, and move vocabularies used across the field. T2 is a taxonomy of fifteen conversational breakdowns in four macro-failures: intent formation, interpretation, common ground, and control and trust. T3 catalogues thirteen mechanism classes by their moment of intervention in the conversational loop. T4 is an evidence profile that grades every claim by how realistic the interaction was and which turn regime was evaluated. The coverage map shows which mechanism classes and breakdowns appear in the same studies. Few studies combine a proposed mechanism with an account of sycophancy, verification burden, or fluent responses that conceal misunderstanding. Standalone chat interfaces account for 62% of studies. We integrate the four structures into the Common Ground Framework, a reference model with defined procedures for diagnosing conversational tooling, positioning new studies, and auditing evaluations. We derive from the empty regions of the coverage map a ten-item research roadmap for conversation-aware software engineering.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25272v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Mahyar T. Moghaddam, Torben Worm</dc:creator>
+    </item>
+    <item>
+      <title>Soft Skills in the AI-Driven Software development and design</title>
+      <link>https://arxiv.org/abs/2612.25273</link>
+      <description>arXiv:2612.25273v1 Announce Type: new 
+Abstract: As generative artificial intelligence (GenAI) and autonomous coding agents make syntax production abundant, software organizations must reconsider what separates effective engineers from interchangeable tool operators. We advance an evidence-backed position that soft skills are substantially more critical in the AI age than before, and we analyze which of ten core competencies are appreciating fastest and why. Following the Synthetic Knowledge Synthesis (SKS) methodology, we examine 1,425 Scopus records (1983-2027; relative recall RI = 0.95 against 100 seed papers), combining VOSviewer mapping with trajectory profiling across ten soft skills (comparing 2015-2022 vs. 2023-2026 annual rates and GenAI vs. classical AI prevalence). Although 64.0% of records appeared in 2023-2027, research attention is sharply uneven. Four verification and co-creation capabilities lead GenAI acceleration: critical thinking (14.6x annual velocity; 3.22x GenAI enrichment), problem-solving (9.6x; 1.64x), teamwork and collaboration (6.5x; 1.31x), and creativity (4.4x; 1.46x). In contrast, emotional intelligence, leadership, communication, and time management remain scarce in GenAI studies despite intensifying workplace need, while adaptability (12.0x) and conflict resolution (1.9x) exhibit heavy technical polysemy. Far from peripheral, soft skills now form the binding human bottleneck of AI-augmented software engineering and require urgent rebalancing across practice, education, and research.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25273v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Peter Kokol, Bojan \v{Z}lahti\v{c}, Marko Kokol</dc:creator>
+    </item>
+    <item>
+      <title>Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks</title>
+      <link>https://arxiv.org/abs/2612.25276</link>
+      <description>arXiv:2612.25276v1 Announce Type: new 
+Abstract: A benchmark grader is a verifier: every reported success is a claim the grader certified. For tool-using agents scored by deterministic checks on a final state, a checker that examines too little of that state turns some wrong outcomes into reported successes, and those hide among the passes. We report an audit of one such grader on an 800-scenario benchmark for non-linear video editing, conducted during benchmark development after the evaluation runs had been collected. The audit modifies stored reference trajectories in five ways and asks whether the grader still passes them; a modification that still passes is a candidate, which a coding-agent workflow then judged against the instruction. The audit recorded 527 candidate sites; some led to added checks, some to a corrected stored reference trajectory, and some were left unchanged, most because the instruction leaves the value open. Re-executing comparisons on stored final states, without rerunning evaluated agents, shows changes in both directions: replacing only the scorer file turned 482 failures into passes and 412 passes into failures. The next comparison, changing the surrounding code while holding the scorer file and corpus constant, changed 673 verdicts. We suggest three checks for other final-state graders: inspect accepted outcomes as well as failures; record which scorer file and which code around it produced each verdict; and report fail-to-pass and pass-to-fail changes separately. The evidence comes from one domain and agent-generated semantic judgments without human validation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25276v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Junha Jang</dc:creator>
+    </item>
+    <item>
+      <title>Defining Software Development Pipeline Code Attacks</title>
+      <link>https://arxiv.org/abs/2612.25355</link>
+      <description>arXiv:2612.25355v1 Announce Type: new 
+Abstract: In this paper, we define software development pipeline code attacks; outline a threat model; and analyze several high-profile attacks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25355v1</guid>
+      <category>cs.SE</category>
+      <category>cs.CR</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Paul Gazzillo</dc:creator>
+    </item>
+    <item>
+      <title>Testing Agent Updates Against Saved Checkpoints: Detecting and Repairing Misassigned Results</title>
+      <link>https://arxiv.org/abs/2612.25364</link>
+      <description>arXiv:2612.25364v1 Announce Type: new 
+Abstract: An agent update can pass fresh-start tests yet attach saved research to the wrong request when an interrupted workflow resumes. We investigate this failure using native LangGraph checkpoints, two research applications, and fixed model and service responses. In Open Deep Research, changing dispatch order preserves fresh behavior but misassigns research during partial recovery. The parent attaches valid tool-call identifiers after recovering the wrong child results, so checking those identifiers misses the error. Across five dispatch reorderings and six partial-completion patterns in one three-topic workflow, all 30 continuations produce incorrect associations. A small repair exposes the research topic already stored in each child checkpoint, validates the returned topics, and assembles results by topic before assigning caller identifiers. For unique, unchanged topics, it restores the correct associations and downstream inputs in all 30 cases without repeating completed work or rewriting old checkpoints. Tests of three published workflow patterns further distinguish misassociation from reordered model inputs and repeated execution. The results show how update tests can detect errors hidden by successful completion, and when existing checkpoint provenance is sufficient to repair them.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25364v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Jeffrey Zhou, K. Mani Chandy</dc:creator>
+    </item>
+    <item>
+      <title>Ban, Restrict, or Permit? How AI Contribution Policies Shape Open-Source Workflows and Contributor Engagement</title>
+      <link>https://arxiv.org/abs/2612.25469</link>
+      <description>arXiv:2612.25469v1 Announce Type: new 
+Abstract: Open-source projects increasingly receive contributions written with generative artificial intelligence (AI) tools, prompting the adoption of AI contribution policies that range from outright bans to disclosure requirements to open acceptance. Maintainers adopt these policies to control whether and how AI-generated content enters projects, yet evidence on whether these policies change how projects work or who participates in them is limited. Using data mined from 102 open-source GitHub repositories that adopted an AI contribution policy and 102 comparison repositories with no detected policy matched on project characteristics, we compare development workflow (i.e., pull requests, merges, review and merge latency, etc.) and contributor engagement (i.e., active contributors, newcomers, discussions, etc.) before and after adoption with a difference-in-differences design. Our results show no substantial changes in incoming work after adoption, and no detectable differences across banned, restrictive, or permissive policies. We observed adoption is followed by a short-lived surge of newcomers, with first-time contributors rising 44% in the first four weeks before falling back to pre-adoption levels. These findings suggest that written AI policies, regardless of strictness, do not substantially alter project workflows or communities in the short term.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25469v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Mike Liu, Thomas G. Ruchti, Chris Brown</dc:creator>
+    </item>
+    <item>
+      <title>Precheck: Promoting Assertions to Contracts in Java</title>
+      <link>https://arxiv.org/abs/2612.25520</link>
+      <description>arXiv:2612.25520v1 Announce Type: new 
+Abstract: Many developers use assertions to specify constraints on how a method can be used. Such tacit constraints are not necessarily documented, and may rely on private structures that prevent validation by client code. We present Precheck, a static analysis tool to detect leading assertions in Java source code and convert them into proper interface contracts. Precheck identifies assert statements at method entry points, checks whether the expression they evaluate is accessible to client code, and injects a statement describing the precondition in the method's header documentation. Precheck is open source and available as a Maven plugin for integration as part of a project's build cycle. With Precheck, developers can obtain additional value from assertions by systematically promoting them to interface contracts.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25520v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Martin P. Robillard, Edwin Kim</dc:creator>
+    </item>
+    <item>
+      <title>Solving Tasks or Building Spaghetti Repositories? SpaghettiCodeBench: Benchmarking Repository Maintainability Beyond Task Completion</title>
+      <link>https://arxiv.org/abs/2612.25624</link>
+      <description>arXiv:2612.25624v1 Announce Type: new 
+Abstract: Coding agents increasingly build repositories whose code becomes the starting point for future work, yet benchmarks usually score only passing immediate tests. This overlooks verbose, duplicated, or tangled spaghetti code until a later maintainer must understand or extend it. To measure downstream maintainability directly, we present SpaghettiCodeBench, a two-stage benchmark that decouples from-zero repository construction from independent maintenance. Across 30 task families, builders construct repositories over cumulative requirements, and independent maintainers then solve future maintenance tasks under a fixed 20-turn budget on each repository and a clean reference. We evaluate maintainability primarily through maintenance success (Future Pass@20) and token cost relative to the reference (Token Tax). Across 10 builder models, Future Pass@20 ranges from 50.3\% to 74.7\%, below the 93.3\% reference rate, and successful edits require $1.09\times$ to $1.95\times$ as many tokens as the reference. Diagnostic analysis shows that contract violations account for most failures, and higher structural burden in the built codebases correlates with higher token cost. In summary, this work provides a reproducible testbed for evaluating and developing coding agents that support sustainable software evolution beyond immediate task completion. The code and data are available at https://github.com/COOLPKU/SpaghettiCodeBench</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25624v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.CL</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Qiliang Liang, Jianyong Xia, Kewen Zhu, Zhihao Li, Zhong Liang, Zongchao Chen, Ran Le, Yang Song, Tao Zhang, Yunfang Wu, Yang Liu</dc:creator>
+    </item>
+    <item>
+      <title>What does it cost an AI reviewer to find a bug?</title>
+      <link>https://arxiv.org/abs/2612.25690</link>
+      <description>arXiv:2612.25690v1 Announce Type: new 
+Abstract: Does more reasoning effort help an AI code reviewer find more bugs when it can post only a few comments? We tested seven AI models on 150 benchmark pull requests and on 160 historical and 20 new open-source pull requests. Without a comment limit, three of four models found a larger share of known bugs at high effort. These three models also posted more comments, and the gains disappeared when we matched comment counts. Under a two-comment limit, high effort increased the cost per matched bug for all five models. Only GPT-6.2 Sol found a significantly larger share of known bugs at high effort. At low effort, Claude Haiku 5.5 matched more known bugs than GPT-6.2 Sol and almost as many as Claude Sonnet 5.5, at one-twelfth of the cost per match. We replayed the historical pull requests with GPT-6 Luna and Claude Haiku 5.5. For both models, one low-effort pass cost less per bug that two AI judges confirmed than a high-effort pass or two low-effort passes. To control review cost and comment volume, we recommend that teams set a comment limit before each review and compare models at low effort. We also recommend that teams measure the cost per human-confirmed serious bug across all incoming pull requests, including reviews with no comments.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25690v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Tuhin Kanti Sharma (Salesforce)</dc:creator>
+    </item>
+    <item>
+      <title>Claimed Fixed, Merged, but Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests</title>
+      <link>https://arxiv.org/abs/2612.25697</link>
+      <description>arXiv:2612.25697v1 Announce Type: new 
+Abstract: Does a security warning warrant a code change? If so, does the change resolve the concern? We examined 120 review concerns raised before merge on 74 agent-authored pull requests (PRs) submitted as security fixes. Two coders independently assessed each item against the reviewed and merged revisions (Cohen's $\kappa = 0.87$ for the final verdict). Of the 93 security warnings, we judged 57 likely inapplicable and 32 plausible. We could not assess the remaining 4. We counted 55 fix claims: 22 replies stating that a concern was fixed and 33 changes applied without such a statement. Likely inapplicable and plausible warnings drew fix claims at similar rates (34 of 57 and 18 of 32, respectively). The merged code fully resolved 15 of the 18 plausible warnings with a fix claim. Overall, the merged code supported 15 of 55 claims as repairs (11 of 22 stated claims and 4 of 33 applied changes). Most of this verification gap arose from responses to warnings we judged likely inapplicable (34 of the 40 remaining claims). None of the 22 replies cited a test or check on the changed code. We identified seven apparent regressions, five involving likely inapplicable warnings and two involving plausible ones. We reproduced one and inferred six from code inspection. Examples included a placeholder image digest that satisfied a scanner but appeared to prevent deployment and a change that left an HTML-escaping helper unsafe. No review thread acknowledged these regressions. Our evaluation distinguishes successful repair from correct handling. We counted 38 of 93 warnings as correctly handled: 15 repairs, 7 justified rejections, and 16 likely inapplicable warnings left unchanged. We provide a four-question verification protocol, a manually annotated dataset with supporting evidence, a codebook, and replication scripts.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25697v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.CR</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Niruthiha Selvanayagam, Cedric Lam</dc:creator>
+    </item>
+    <item>
+      <title>PLC-TGV: Detecting PLC Logic Bombs with Trigger-Guided Test Generation and Symbolic Verification</title>
+      <link>https://arxiv.org/abs/2612.25903</link>
+      <description>arXiv:2612.25903v1 Announce Type: new 
+Abstract: A logic bomb in a programmable logic controller (PLC) program is malicious code that can activate under specific conditions and then disrupt the physical process. Detecting PLC logic bombs presents two challenges: efficiently discovering hidden, long-delayed triggers and supporting detection decisions with sufficient evidence. In this paper, we present PLC-TGV, which combines trigger-guided test generation with symbolic verification. To address the first challenge, PLC-TGV generates multi-scan test cases by tracing data and control dependencies backward from the variables in the safety requirement and using the relevant state updates to estimate when a trigger may activate. To address the second challenge, PLC-TGV issues an alert only after independent replay confirms a violation. If testing yields no confirmed violation, PLC-TGV uses symbolic verification to search for a counterexample or establish that the specified safety requirement holds under the model. Across 998 tasks, PLC-TGV achieved an F1 score of 98.08%, compared with 28.86% for PLC-Defuser and 94.56% for ESBMC-LLB. Its average analysis time was 0.85 seconds per task, compared with 48.35 seconds for PLC-Defuser and 5.52 seconds for ESBMC-LLB.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25903v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ang Jia, Shun Wang, Yaxin Duan, Zhilei Ren, Xiaochen Li, He Jiang</dc:creator>
+    </item>
+    <item>
+      <title>Scaling Commonsense Test Oracles: Automatically Mining Testing Commonsense from Mobile App Bug Reports</title>
+      <link>https://arxiv.org/abs/2612.25981</link>
+      <description>arXiv:2612.25981v1 Announce Type: new 
+Abstract: Detecting functional bugs in mobile applications remains challenging because reliable test oracles are often unavailable. Prior studies have shown that testing commonsense, i.e., behavioral expectations that users naturally take for granted, can provide useful oracle knowledge. However, such knowledge is still largely constructed through manual analysis, limiting its scale and behavioral coverage. In this work, we present AutoTestSense, an automated approach for mining reusable testing commonsense from mobile app bug reports. AutoTestSense first extracts structured instance-level commonsense rules that capture the behavioral expectation violated by a reported failure together with its applicable context. It then groups semantically related rules and uses LLM-based generalization and consolidation to derive reusable generalized rules while preserving meaningful context-specific conditions. During testing, relevant rules are retrieved according to the observed execution context and supplied as external behavioral knowledge to existing LLM-based GUI bug-detection techniques. Applying AutoTestSense to 4,634 real-world bug reports from 868 Android applications yields 1,399 generalized commonsense rules.Human evaluation shows that these rules faithfully capture the behavioral expectations underlying their source bugs and are generally judged to represent valid, reusable testing commonsense. Comparison with prior manual analysis further supports the quality of the automatically extracted rules and shows that AutoTestSense can complement manual analysis by identifying additional reusable commonsense.We additionally augment three LLM-based GUI bug-detection techniques under two MLLM backbones with the mined knowledge.Across all evaluated configurations, commonsense augmentation increases true positives while reducing false positives, with F1 improvements of 8--28 percentage points.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25981v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zheng Ding, Bo Liu, Yanjie Jiang, Yuxia Zhang, Hui Liu</dc:creator>
+    </item>
+    <item>
+      <title>How Do Issue Reports Generate Demand for Developer Effort in Open Source?: A Case Study</title>
+      <link>https://arxiv.org/abs/2612.25987</link>
+      <description>arXiv:2612.25987v1 Announce Type: new 
+Abstract: Ensuring that maintainers of Open Source Software are capable of putting enough effort to address all reported issues is an essential condition of project sustainability. To understand factors generating such demand for maintainers' effort, we use a combination of interviews with project maintainers and issue reporters, and mining GitHub data. Specifically, we look into how maintainers prioritize their effort and what external factors they consider, in projects facing high demand for maintainers effort. We further interviewed 64 issue reporters from 12 popular projects, asking them what context their issue originated from and what was their usage status at the time of reporting. We then developed a set of signals to automatically differentiate between issue sources and evaluated their predictive power using the previous interviews as the ground truth.
+  We found that projects facing high effort demand tend to be at the very end of the dependency chain, serving either end users or end programmers. We found that in our sample issues originated dominantly from work-related environment, and were mostly reported by established users, as opposed to new adopters and one time users. While we found no significant relation between reporter's usage status and the origin context of their issues, we found that established users dominantly report bugs, as opposed to new adopters and one time users, who mostly ask questions. Finally, we found that while there is no a single decisive signal that can differentiate issue sources, there is a set of medium strength signals that can be used jointly. We hope that our findings would help inform projects' practices of effort demand prioritization, improving sustainability in projects with inadequate supply of effort.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25987v1</guid>
+      <category>cs.SE</category>
+      <category>cs.CY</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Marat Valiev, Bogdan Vasilescu, James Herbsleb</dc:creator>
+    </item>
+    <item>
+      <title>Software Engineering 3.0: A Specification-Driven Agentic Engineering Paradigm</title>
+      <link>https://arxiv.org/abs/2612.25996</link>
+      <description>arXiv:2612.25996v1 Announce Type: new 
+Abstract: Large language models (LLMs) and tool-using agents are changing software development from human-directed code production toward delegated, multi-step engineering execution. Yet repository-level task success does not by itself establish that an agent has understood the intended system, respected engineering constraints, produced maintainable artifacts, or generated trustworthy evidence. This paper proposes Software Engineering 3.0 (SE 3.0), a specification-driven agentic engineering paradigm that integrates the quality of engineering inputs, the control of agent execution, and the assurance of engineering outputs. Its central principle is: specifications provide the engineering basis; agents perform delegated execution; humans retain decision authority and accountability; and verifiable evidence supports quality decisions. We introduce three complementary engineering disciplines: Spec Engineering, Harness Engineering, and Quality Engineering, supported by a shared Engineering Cognition System (ECS). We define a minimal engineering meta-model that connects intent, specifications, constraints, tasks, agents, execution episodes, artifacts, verification obligations, evidence, risks, and decisions. We distinguish this architecture from prior work on repository-level agents, multi-agent software development, specification-driven development, agent harnesses, software supply-chain provenance, and AI risk governance. We further specify an end-to-end lifecycle, quality-gate semantics, human-led organizational arrangements, and testable research propositions. Finally, we present a pre-registerable empirical research protocol using embedded-software repositories, with controlled comparisons, factorial ablations, fault injection, and artifact-level evaluation. SE 3.0 is proposed as an integrative conceptual framework; its effectiveness remains an empirical question rather than an established result.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25996v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Shaomin Zhu, Chunrong Fang</dc:creator>
+    </item>
+    <item>
+      <title>Ask Me Anything: Towards Designing an Effective Code Chat Agent with Heterogeneous Information Sources</title>
+      <link>https://arxiv.org/abs/2612.26015</link>
+      <description>arXiv:2612.26015v1 Announce Type: new 
+Abstract: Modern enterprise-scale software development involves rapidly expanding codebases and increasingly heterogeneous ecosystems of artefacts, which makes it progressively harder for developers to understand, maintain, and support ongoing system development. To support this need, we develop Code Chat, an in-house question answering (Q&amp;A) agent that searches, retrieves, and synthesises domain-specific knowledge from diverse information sources across large scale enterprise ecosystems. Although the agent can answer queries by drawing on information across all available sources, efficiency remains a key challenge given the sheer size of the search space. Hence, to better inform the agent design, we conducted an empirical study of 300 developer queries to characterise common types and identify their required information sources. Through thematic analysis, we find that 82-89% of queries fall into three dominant categories: code search, code understanding, and tooling and service knowledge. To effectively interact with diverse information sources, we develop a dedicated routing layer that explicitly infers relevant information sources that are likely required to answer developer queries. Our routing layer significantly improves source-inference accuracy over the agent's implicit tool selection process by up to 49%. Finally, we demonstrate that integrating this routing layer improves overall agent performance, reducing latency by up to 55% and cost by up to 70%, while producing higher quality answers. Our findings offer empirical insights into the questions developers ask in practice and the design of efficient AI agents for developer Q&amp;A in enterprise environments.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26015v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Hong Yi Lin, Wachiraphan Charoenwet, Patanamon Thongtanunam, Kla Tantithamthavorn, Yong Sing You, Zhiguo Yu, Minwoo Jeong, Ming Wu</dc:creator>
+    </item>
+    <item>
+      <title>Rechecking Root-Cause Analysis Benchmark Comparisons Without Reruns</title>
+      <link>https://arxiv.org/abs/2612.26092</link>
+      <description>arXiv:2612.26092v1 Announce Type: new 
+Abstract: When root-cause analysis (RCA) benchmarks patch labels, metrics, or logs, reported scores can still be recalculated from saved records, yet teams cannot tell if "B beats A" still holds. We introduce proof-carrying RCA evaluation to verify revised comparisons without rerunning methods. It binds claims to versioned contracts, bounds compatible histories via shared case constraints, and decouples verdicts from exact scores to emit checkable certificates, fail-safe abstentions, or targeted log checks. On 510 repaired RCAEval queries, our verifier lifts decided predicates from 91 to 126 (+38.5%; 134, +47.3% with one added contract premise) over independent bounds. It flags 13/220 OpenRCA 2 comparisons as unverifiable from six real label edits (4.5x); under controlled Greptime tag hiding, it isolates and resolves 38/66 pairs via verified reads of the 33% replaced runs. Our framework also derives a 42-bit Sock Shop retention mask that restores subgroup audits.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26092v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Tianqi Zhang, Wei Li, Lijun Cai, Lixin Zhao, Aimin Yu, Dan Meng</dc:creator>
+    </item>
+    <item>
+      <title>Resource-Compatible Elision of Speculative Value Construction for Semantic JSON Decoding</title>
+      <link>https://arxiv.org/abs/2612.26115</link>
+      <description>arXiv:2612.26115v1 Announce Type: new 
+Abstract: Large language models (LLMs) are widely used to generate JSON outputs for downstream applications. Constraint engines check candidate tokens during generation to ensure that the JSON output satisfies structural and semantic requirements. These checks can temporarily construct partial values and then undo the changes, even when a candidate cannot complete a value or trigger a semantic event. We propose a method that accelerates candidate-token checks by identifying when temporary value construction and its associated undo work can be safely skipped. The method preserves the engine's constraint decisions and resource-limit behavior. We implement and evaluate our method in two constraint engines, MaskForge and OC-Sidememory. On 24 preselected configuration fields from 12 repositories, the method achieves geometric mean speedups of 2.34-3.76 times in processing fixed, complete JSON output sequences. Comparisons use the fastest warmed traversal baseline, selected per instance from implementations without our optimization. With Qwen2.5-Coder-3B-Instruct, our method speeds up full requests by 1.16$\times$ on CPU compared with native MaskForge. When GPU (Metal) inference runs concurrently with constraint checking, speedups are 1.24$\times$ for single requests and 1.32$\times$ for batches of four requests. All 1,025 paired generations produce identical token sequences and output bytes. Capture and imported-membership tasks extend the measured gains to additional runtime semantic relations.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26115v1</guid>
+      <category>cs.SE</category>
+      <category>cs.CL</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Qibai Chen, Haoting Qiu, Mengxiao Qian</dc:creator>
+    </item>
+    <item>
+      <title>Testing the Isabelle Ecosystem: An Empirical Study</title>
+      <link>https://arxiv.org/abs/2612.26284</link>
+      <description>arXiv:2612.26284v1 Announce Type: new 
+Abstract: We present a study of testing approaches for the Isabelle theorem prover, a widely used proof assistant, and its components. Our methodology decomposes the Isabelle system into subsystems, each centred on the interaction between two components. We investigate 5 interaction points: 1. the kernel's higher-order unifier, which is in the trusted core, 2. Sledgehammer's interface to external provers, 3. Isabelle/jEdit and the PIDE layer, 4. the Poly/ML compiler frontend and runtime on ARM64, and 5. the lexer of Poly/ML, as a standalone component on x86-64. We have investigated 11 testing pipelines for the 5 interaction points. We report statistics per pipeline: findings, testing metrics such as coverage, and software engineering metrics such as the time from report to patch acceptance.
+  We uncovered 26 distinct anomalies. We reported 22 findings to developers: 12 were confirmed and 11 were fixed in response to our reports. Further, we developed 7 patches, 6 of which were accepted. Notably, we uncovered a soundness defect that allows proofs of False.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26284v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Mohammad Abdulaziz, Enzo Bestetti, Karine Even-Mendoza, Bartosz G{\l}owacki, Aravinth Kaneshalingam, Jiangjing Xu</dc:creator>
+    </item>
+    <item>
+      <title>ESBMC v8.7: Choosing a Type Encoding per Value for Bounded Model Checking of Python (Competition Contribution)</title>
+      <link>https://arxiv.org/abs/2612.26325</link>
+      <description>arXiv:2612.26325v1 Announce Type: new 
+Abstract: ESBMC-Python verifies Python programs by translating them into the GOTO language of the software model checker ESBMC. The central difficulty is that a Python name can hold values of different types, while a bit-precise encoding gives each variable one type. ESBMC-Python therefore chooses, for each value, how it is represented in the formulae. Where it is safe, it duplicates code so that each copy has fixed types, and a list statically proved to hold only integers becomes a typed array. A runtime type tag remains only where neither applies, and an unsupported operation on a tagged value becomes a check that fails only on paths that reach it. A reported violation must first be confirmed by concrete execution in CPython or by re-solving with unbounded integers. In its first participation in the Python category, ESBMC-Python scored 2364 points with no incorrect results, ranking third of four verifiers in the overall category.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26325v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Weiqi Wang, Bruno Farias, Rafael S\'a Menezes, Xianzhiyu Li, Fernanda Alice Duarte, Rosiane de Freitas, Sergillam B. Oliveira, Eddie B. de Lima Filho, Lucas C. Cordeiro</dc:creator>
+    </item>
+    <item>
+      <title>Graph-Based Representation and Similarity Matching of C Programs with ACSL Specifications</title>
+      <link>https://arxiv.org/abs/2612.26414</link>
+      <description>arXiv:2612.26414v1 Announce Type: new 
+Abstract: Reusing verification artifacts requires identifying structural and semantic similarities across programs and their specifications. In this paper, we focus on graph construction as a foundational step toward this goal. We present a pipeline that converts imperative programs and their annotations into typed, attributed graphs. Our experiments cover dataset including C with ACSL annotations. The pipeline integrates abstract syntax tree parsing with semantic embeddings derived from SentenceTransformer model. This enables the generation of graph representations that capture both structural relationships and semantic context. Our results show that consistent graph representations can be constructed across different languages and annotation styles. This work provides a practical basis for future steps in semantic enrichment and approximate graph matching for scalable verification artifact reuse.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26414v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Arshad Beg</dc:creator>
+    </item>
+    <item>
+      <title>Memorization Diagnostics for Code LLMs Should Be Architecture and Scale Aware</title>
+      <link>https://arxiv.org/abs/2612.26569</link>
+      <description>arXiv:2612.26569v1 Announce Type: new 
+Abstract: Whether code LLMs solve programming problems through genuine understanding or by memorizing training examples remains an open question. Existing diagnostics approach this problem from two directions, input-side prompt perturbations and generation-side likelihood probes. We evaluate synonym fuzzing on the input side and CoDeC on the generation side across model families and scales. We find that the effectiveness of these probes is inconsistent. We then use invertible I/O transformations to keep the core task fixed while adding contract requirements on both the input and output sides. This lets us examine whether a drop in pass@1 under the added contract is a reliable signal of memorization. Runtime opcode analysis and inspection of failure modes show that performance can drop even when the core computation remains similar. Some failures arise from difficulties in meeting the added contract. Our findings show that a pass@1 drop can serve as a diagnostic starting point, but should not be treated as direct evidence of memorization.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26569v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Prateek Kumar Rajput, Abdoul Aziz Bonkoungou, Alberick Euraste Djir\'e, Xunzhu Tang, Yewei Song, Iyiola Emmanuel Olatunji, El Hacen Diallo, Jacques Klein, Tegawend\'e F. Bissyand\'e</dc:creator>
+    </item>
+    <item>
+      <title>SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?</title>
+      <link>https://arxiv.org/abs/2612.26678</link>
+      <description>arXiv:2612.26678v1 Announce Type: new 
+Abstract: Scientific research rests on software, and coding agents are beginning to write it. Existing benchmarks test isolated functions, scripts, or patches, or they ask for whole programs and check only that the code builds, runs, and matches its interface. For scientific software this is not enough, because a program can run and still return plausible but wrong scientific values. We introduce SciProgramBench, in which an agent rebuilds one of 25 real scientific products from six domains, each a command-line tool, a Python library, or a desktop GUI application. Each run starts from an empty repository and the public documentation, with optional execute-only access to the original. The original release serves as an executable reference, so 32,708 hidden cases over 1,886 capabilities grade program behavior and scientific correctness separately without an LLM judge. Of these cases, 4,825 check science against independent truth. Across 15 models with access to the original, the strongest agent, Claude Opus 5.5, passes 62.8% of cases, and GPT-6 Astra passes 59.0%. As an indicative comparison under different settings, Astra passes 87.7% on the general-purpose programs of ProgramBench. Of the science cases that Opus answers, 16.7% are wrong, and no product is rebuilt in full.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26678v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yuyang Wu, Qiyao Xue, Zhaoyang Chu, Yueqi Song, Yue Huang, Xujian Wang, Weichen Liu, Guanxing Lu, Filipp Nikitin, Runtian Gao, Sihan Chen, Yuhsiang Wang, Shaoning Hsu, Jingping Nie, Xiangliang Zhang, Graham Neubig, Olexandr Isayev</dc:creator>
+    </item>
+    <item>
+      <title>Ask2Solve: Teaching Coding Agents to Ask in Multi-Turn Conversations</title>
+      <link>https://arxiv.org/abs/2612.26814</link>
+      <description>arXiv:2612.26814v1 Announce Type: new 
+Abstract: Coding agents increasingly work on software engineering (SWE) tasks where requirements emerge through conversations with users. Yet most training data provide complete requirements upfront, offering few examples of when to ask for clarification. Existing interactive benchmarks expose this gap but the approach cannot scale for training. We present Ask2Solve, a pipeline that automatically converts SWE tasks into verified multi-turn conversations by moving the original requirement to a simulated user while preserving the original verification tests. We used the pipeline to generate 9,006 verified conversations from three existing SWE datasets. We fine-tuned a 92B-parameter openPangu mixture of experts (MoE) model on these conversations to teach it when to seek clarification and feedback during development. Training on Ask2Solve conversations changed how the agent approached software development in both interactive and independent settings. When working with users, the fine-tuned model sought more clarification during implementation, followed the plan approval process more consistently, and improved task resolution rate on SWE-Interact from 20.0% to 26.7%. It also achieved higher resolution on SWE-Together, increasing from 12.5% to 14.4%. Importantly, the benefits extended to tasks without user interaction. The fine-tuned model resolved 51.6% of SWE-Bench Pro tasks compared to 42.8% for the baseline model, and passed 60.5% of required DeepSWE tests compared to 43.2%. It also verified its final code changes more frequently before completing independent tasks. Together, these findings show that existing SWE tasks can be converted to verified multi-turn training data at scale and that learning to collaborate with users can also benefit autonomous coding</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26814v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Kishanthan Thangarajah, Boyuan Chen, Ahmed E. Hassan</dc:creator>
+    </item>
+    <item>
+      <title>When Skill Libraries Help Coding Agents: Lessons for Practice</title>
+      <link>https://arxiv.org/abs/2612.26833</link>
+      <description>arXiv:2612.26833v1 Announce Type: new 
+Abstract: Coding agents increasingly use skill libraries for debugging, testing, and verification, but choosing or developing an effective library remains difficult. Popularity and published benchmark results do not establish whether a library will benefit a team's coding agents, while comprehensive evaluations require substantial effort. We propose a three-condition diagnostic approach for identifying potential limitations before broader evaluation. Routing examines whether relevant skills reach the agent, adherence examines whether the agent follows the prescribed workflow, and scope examines whether verification covers task requirements. We implement the approach in a lightweight Python tool to support library adoption and new skill development. We investigate the approach through 54 settings across three libraries, three models, two agent harnesses, and three benchmarks. Although libraries substantially change agent behavior, only nine settings show statistically significant improvements in task resolution. Examining these outcomes through the three conditions reveals that significant gains occur in when all three are sufficiently supported. We further investigate whether the diagnosis guides targeted modifications to existing libraries. Strengthening routing or adherence changes agent behavior without significant resolution gains, whereas broadening verification scope improves resolution by 11.3% over the original library on a bug-fixing benchmark. These findings provide practical guidance for identifying limitations in existing skill libraries and prioritizing improvements before broader evaluation or adoption</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26833v1</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Kishanthan Thangarajah, Boyuan Chen, Ahmed E. Hassan</dc:creator>
+    </item>
+    <item>
+      <title>Nobody Reads the Code Anymore. Time for Software Engineering!</title>
+      <link>https://arxiv.org/abs/2612.26924</link>
+      <description>arXiv:2612.26924v1 Announce Type: new 
+Abstract: Nobody reads the code anymore, or soon nobody will. AI agents write it, other agents review it, and in a growing number of teams it ships without a person reading the diff. Researchers and practitioners respond by adapting code review, governance, and quality control so that a person stays in control of every change. We argue that, for business and consumer software, it is time to let go: stop guarding the code and price the remaining risk, as businesses price most other risks. How much checking a change needs should then depend on what its failure would cost. If we let go, human code review loses its point, technical debt needs a second look now that agents do the reading, and requirements debt becomes the one that people can manage. We propose three ways to measure requirements debt. We also describe an alternative to pull requests, where people agree on what the software should do and agents write and review the code. Software engineers then use independent evidence to check that the software meets its requirements. With these proposals, we aim to start a discussion about a fundamental change in software engineering. We expect software engineers to keep their jobs. Junior engineers would spend less time perfecting code and more time learning a domain.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26924v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.CY</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Giuseppe Destefanis, Daniel Graziotin</dc:creator>
+    </item>
+    <item>
+      <title>Deep Monkey Studio: An AI-Native Platform for Programmable 3D Worlds</title>
+      <link>https://arxiv.org/abs/2612.25151</link>
+      <description>arXiv:2612.25151v1 Announce Type: cross 
+Abstract: AI-assisted 3D creation requires addressable objects with data, behavior, and runtime state, together with feedback from execution. We present Deep Monkey Studio, an AI-native platform combining a modular engine, programmable scenes, and tool-driven agents. The platform connects engineering and 3D models, live data, 2D/3D editing, scripts, plugins, domain computation, physical simulation, and cross-platform delivery, making a 3D world an environment that can be constructed and operated over time. Deep Engine provides WebGPU rendering, programmable materials, render-graph scheduling, a shared resource budget, and browser/native execution interfaces. Asset, scene, and execution contracts connect these capabilities to editors and agents; agents operate through a tool gateway, revision checks, receipts, and persistent checkpoints. We articulate the design motivation from Vibe Coding to Vibe World and use industrial scenes to explain the integrated workflow. Recorded results from 86 targeted tests and engine comparisons characterize selected software behaviors and operating costs. A 1,000-object fixture records seven draw calls while exposing startup and dynamic-update costs. We discuss the environment interfaces this architecture can provide for AI for Science and world-model research, distinguishing available mechanisms from research capabilities still to be evaluated.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25151v1</guid>
+      <category>cs.HC</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Wenpeng Zhang</dc:creator>
+    </item>
+    <item>
+      <title>CLI-First: What an Agent Knows About an Interface Matters More Than Its Protocol</title>
+      <link>https://arxiv.org/abs/2612.25155</link>
+      <description>arXiv:2612.25155v1 Announce Type: cross 
+Abstract: Coding agents now build and operate much of the software they touch, mostly from a terminal. We propose CLI-first development: a capability is done only when it works from the product's command-line interface (CLI), and that CLI is the reference client against which the other clients are checked. In a personal-finance product that adopted the rule, coverage fell behind until a dedicated phase restored it, and an agent's pass through the CLI found a safety control that held only on the web path. We then test a popular claim: that CLIs cost agents less than Model Context Protocol (MCP) servers. In 704 runs on one product, we varied the protocol, what the agent knew about the interface, and whether it could compose operations. Knowledge mattered more than protocol. On chains of dependent steps, agents that learned the CLI from its help cost 1.6 to 2 times as much as agents given the curated MCP server, while a composed CLI with a compact command sheet could not be told apart from the server for the stronger model. On two tasks that repeat an operation, the composed CLI cost 36 to 39% less, at the price of coarser oversight. In 1,440 follow-up runs, the parts of the sheet that mattered depended on the model. On the product's rewritten version, the composed CLI with a sheet cost less than its MCP server, partly because that server had grown.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25155v1</guid>
+      <category>cs.HC</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Chandra Irugalbandara</dc:creator>
+    </item>
+    <item>
+      <title>Let's Get Them All: Towards More Inclusive Marketing of Software Engineering Education</title>
+      <link>https://arxiv.org/abs/2612.25165</link>
+      <description>arXiv:2612.25165v1 Announce Type: cross 
+Abstract: To increase the representation of women and other underrepresented groups in the software industry, attention should be paid to how these groups are recruited into relevant higher education programmes. Modern student recruitment marketing aims to create a multifaceted yet realistic picture of the field and to reach more diverse target groups. We seek to understand how SE study programmes in Finland utilise different inclusive marketing strategies alongside the official university branding and student recruitment. With regard to diversity, the results particularly emphasised equality, accessibility, and flexible study pathways that take into account students' different backgrounds. Participants viewed the development and promotion of diversity marketing as important for increasing the field's appeal and accessibility. The results show how marketing run by software engineering programme staff and faculty members complements official student recruitment through multiple channels, including social media and more personal marketing activities.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25165v1</guid>
+      <category>cs.CY</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Sonja Hyrynsalmi, Aino Heimonen, Ella Peltonen</dc:creator>
+    </item>
+    <item>
+      <title>Closed-Loop Observability and Reasoning for Layout Optimization in Enterprise Web Journeys</title>
+      <link>https://arxiv.org/abs/2612.25175</link>
+      <description>arXiv:2612.25175v1 Announce Type: cross 
+Abstract: Enterprise digital journeys like account-opening flows suffer from high abandonment rates that are difficult to diagnose without tailored observability data and cross-team coordination. We present Coral, a system that observes customer interactions and proposes interface improvements without requiring application teams to instrument their code. Coral combines zero-code browser telemetry with LLM-driven analysis to identify user friction points, visualize digital flows, and generate UI optimization recommendations that maintain brand conformance. We evaluate our system on an account-opening flow using blinded LLM-based pairwise comparisons of the generated redesigns and their corresponding baseline pages. Our evaluation shows that Coral's redesigned pages achieve 5.38% higher aggregate evaluation scores than the baseline across criteria related to clarity, reduced friction, and visual appeal. These results provide initial evidence that Coral can generate promising interface recommendations from user interaction data, establishing a foundation for scaling Coral across enterprise digital journeys.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25175v1</guid>
+      <category>cs.HC</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Michal Buczek, Sachi Sisodia, Sharlize De Guzman-Ganuelas, Stephanie Li, Heitor R. Guimar\~aes</dc:creator>
+    </item>
+    <item>
+      <title>AI Defenders: Large Language Model Opponents for Practising Mutation Testing in Code Defenders</title>
+      <link>https://arxiv.org/abs/2612.25184</link>
+      <description>arXiv:2612.25184v1 Announce Type: cross 
+Abstract: Code Defenders is a mutation testing game in which students practise writing tests and mutants by competing against each other. This interaction makes learning about testing engaging, but it also creates a dependence on suitable opponents: students need other players for self-study, and instructors need class games where opposing teams remain active and balanced. To address this problem, we integrated Large Language Models (LLMs) as attackers and defenders into Code Defenders. Generating tests is a common use case for LLMs, but that does not make them meaningful players. We therefore evaluated the LLM players, driven by gpt-5.2, in a controlled study with 24 undergraduate students, where each student played one game against another student and one game against an LLM opponent. LLM defenders achieved higher coverage and mutation scores than student defenders, while LLM attackers largely matched student attackers. Attackers reported more challenge against LLM defenders, and submitted fewer mutants, more of which no test in the study killed. The LLM usage of the entire study cost under $10, making LLM players a promising enhancement of Code Defenders for self-study and classroom use.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25184v1</guid>
+      <category>cs.CY</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1145/3856208.3856241</arxiv:DOI>
+      <dc:creator>Aaron Prott, Gordon Fraser, Steffen Herbold</dc:creator>
+    </item>
+    <item>
+      <title>Software Engineering in the Age of Delegation</title>
+      <link>https://arxiv.org/abs/2612.25195</link>
+      <description>arXiv:2612.25195v1 Announce Type: cross 
+Abstract: Coding agents increasingly perform software implementation, challenging what software engineering education should teach and assess. We propose defining engineering as exercising informed control over consequential systems while accepting responsibility for their outcomes. This definition shifts educational priorities from performing implementation to exercising judgment over consequential decisions and governing delegated work. We operationalize these priorities in a redesigned undergraduate software engineering course enrolling 115 students at a large U.S. research-intensive institution. Students learn to make and defend engineering decisions through process, requirements, specification, architecture, design, and validation, then use models and controls to govern delegation. An open-ended, regulation-driven project requires teams to negotiate shared specifications and independently implement and cross-test their systems, while oral examinations assess individual engineering judgment. We describe the course's initial offering and identify open questions about implementation expertise and the assessment of engineering competence.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25195v1</guid>
+      <category>cs.CY</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>James C. Davis, Steve France, Ayaan M. Kazerouni, Ayatallah M. M. Ahmed, Lexy Arinze, Kirsten A. Davis</dc:creator>
+    </item>
+    <item>
+      <title>A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction</title>
+      <link>https://arxiv.org/abs/2612.25198</link>
+      <description>arXiv:2612.25198v1 Announce Type: cross 
+Abstract: Evaluating agents on long-horizon scientific workflows requires detailed, task-specific criteria that credit meaningful intermediate progress. PaperBench provides such criteria for machine learning paper reproduction through expert-written hierarchical rubrics, but creating them is expensive and difficult to scale. A rubric-generation agent could automate this process, yet its quality would ordinarily depend on a manually designed prompt and workflow. We ask whether such an agent can instead improve itself from experience. Starting from a minimal single-pass generator, an editor proposes revisions to its shared generation policy while keeping model weights fixed. A validation gate accepts only candidates that improve an objective combining Code Development projected score calibration, full rubric paper-derived requirement coverage, and Code Development matched-leaf agreement. The selected agent is frozen before evaluation on papers held out from optimization. On a fixed split of 20 PaperBench papers, optimization accepts four updates within 30 rounds. We additionally compare against a substantially more detailed author-designed policy, created with AI assistance but without access to development metrics, optimization outcomes, or held-out results. Across 330 held-out submissions, the final agent reduces MAE from $0.1276$ to $0.0943$, raises Spearman correlation from $0.8269$ to $0.8950$, and raises hierarchical coverage from $0.6868$ to $0.7627$. These results show that validation-gated self-improvement can improve a reusable rubric-generation policy that transfers to papers held out from optimization.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25198v1</guid>
+      <category>cs.AI</category>
+      <category>cs.LG</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zheng Zhang, Dewei Feng, Kefei Wang, Ruijie Xi, Xiaoshan Lin, Balakrishnan Varadarajan</dc:creator>
+    </item>
+    <item>
+      <title>PDF Looker Pro: an open-source annotating PDF reader and document editor</title>
+      <link>https://arxiv.org/abs/2612.25222</link>
+      <description>arXiv:2612.25222v1 Announce Type: cross 
+Abstract: Portable Document Format (PDF) readers are abundant, but open-source readers that write into a PDF rather than beside it are not: most either render the page and keep annotations in a sidecar, or depend on a large commercial-grade engine. This paper describes PDF Looker Pro, a desktop PDF reader, annotator and page editor whose PDF layer is written from scratch in TypeScript and whose only runtime dependency is the pdf.js rendering engine. We report the engineering rather than a new algorithm, because the interesting failures in this kind of system are invariants that are easy to state and easy to violate. Three are examined in detail: an incremental annotation writer must rebuild a page's /Annots from ``existing minus replaced, plus new'' or it will duplicate every annotation on every save and resurrect every deleted one; a whole-document rewrite must materialise attributes a page previously inherited, or flattening the page tree silently resizes and reorients it; and merging two documents must renumber every reference in the incoming object graph while copying stream bytes verbatim. The annotation model keeps two representations of each mark, a standard subtype for interoperability and a private dictionary for lossless round-tripping, and the paper is explicit about the cost of that duality. The system is verified by 789 behavioural assertions over 31 suites --- 734 against the browser build and 55 against the packaged application --- and we report the defects that methodology caught, including one the authors introduced into the harness itself, together with the case in which it gave a false sense of coverage. The application is 17{,}323 lines of source over 47 files, MIT licensed, and publicly available.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25222v1</guid>
+      <category>cs.HC</category>
+      <category>cs.DL</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Chengxi Zhang</dc:creator>
+    </item>
+    <item>
+      <title>Zero: Programming Long-Horizon Mathematical Research Across Agents and Tools</title>
+      <link>https://arxiv.org/abs/2612.25223</link>
+      <description>arXiv:2612.25223v1 Announce Type: cross 
+Abstract: We introduce $\textsc{Zero}$, a new framework for programming long-horizon mathematical research. $\textsc{Zero}$ represents research procedures as executable workflows. A meta-agent constructs and revises these workflows, while a runtime executes them across agents and mathematical tools. Researchers can start from a problem, provide procedural knowledge, or augment an existing research system. $\textsc{Zero}$ lifts an existing system's workflow into its executable representation, where the different stages can be modified, reassigned to different resources, or extended with new capabilities. Across four studies, $\textsc{Zero}$ (i) proves optimality of a previously open discrete-packing instance and finds novel constructions for more than 15 related variants; (ii) improves the state of the art for the five-color almost-coloring problem of the plane, lowering the removed fraction from the previous state-of-the-art value of 3.74 % to below 3.5 %, with the construction validated by exact-arithmetic geometric checks; (iii) resolves two open questions in Lagrangian relaxation; and (iv) extends existing research harnesses with formal verification and open-solver backends. Together, these results suggest a shift from programming individual mathematical agents to programming the mathematical research process itself.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25223v1</guid>
+      <category>math.OC</category>
+      <category>cs.AI</category>
+      <category>cs.LG</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Nico Pelleriti, Konrad Plato, Max Zimmer, Sebastian Pokutta</dc:creator>
+    </item>
+    <item>
+      <title>Learning Latent Specifications from Structural Peers</title>
+      <link>https://arxiv.org/abs/2612.25449</link>
+      <description>arXiv:2612.25449v1 Announce Type: cross 
+Abstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified. We propose a neuro-symbolic approach to infer latent specifications: constraints on intended behavior that are not documented but can be recovered by reconciling multiple sources of evidence. Our central hypothesis is that structurally related implementations within a codebase are evidence of shared invariants. Symbolic program analysis identifies groups of such structural peers and LLM agents then reconcile evidence from the peers, documentation, and domain knowledge to infer candidate specifications and to decide whether differences between implementations are legitimate variation or deviations from intent (i.e. bugs). We evaluate the specifications our approach infers and assess their correctness using bug-detection as a proxy task. On a fixed checkout of wolfSSH, it recalls 5/5 CVEs and 72.8% of defects fixed upstream after the pin (513 of 705), compared with 4/5 CVEs and 47.2% (333 of 705) for an unstructured LLM baseline given the same code scope.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25449v1</guid>
+      <category>cs.AI</category>
+      <category>cs.PL</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Leyi Cui, Saikat Chakraborty, Madanlal Musuvathi, Sarah Fakhoury</dc:creator>
+    </item>
+    <item>
+      <title>LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics</title>
+      <link>https://arxiv.org/abs/2612.25530</link>
+      <description>arXiv:2612.25530v1 Announce Type: cross 
+Abstract: Recent evidence suggests that backdoors can be implanted with surprisingly few poisoned samples. This creates an asymmetry: while implanting a backdoor may require only a handful of poisoned samples, identifying those samples hidden among a massive training corpus becomes increasingly difficult. For neural code models, this challenge is particularly acute because existing defenses are typically designed and evaluated at poisoning rates of 1% or higher, where poisoned samples are much easier to distinguish from clean data. In this paper, we propose LockStep, a backdoor defense technique for neural code models that detects poisoned training samples from their training dynamics. Our key insight is that, although a successful backdoor requires the model to eventually learn poisoned samples extremely well, the artificially introduced trigger-target association causes them to be learned differently from clean samples. Across 90 training runs, we uncover a distinctive learning curve: poisoned samples rise sharply in probability during the first two epochs and consistently saturate near one by the fourth epoch. LockStep exploits this learning signature to distinguish poisoned from clean samples. We evaluate LockStep across three code-generation tasks and three trigger types at a 0.09% poisoning rate. LockStep detects 64.8-90.0% of poisoned samples and substantially outperforms two pre-training defenses, including the state-of-the-art KillBadCode. Retraining on the cleaned data reduces the average attack success rate (ASR) to below 2% in 8 of 9 settings on CodeT5+, without noticeable loss in clean performance. The same cleaned data also significantly reduces the ASR of StarCoderBase-1B in all 9 settings, suggesting that LockStep captures properties of poisoned data that transfer across model architectures.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25530v1</guid>
+      <category>cs.CR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Xiang Lan, Bowen Xu</dc:creator>
+    </item>
+    <item>
+      <title>Analogical Reasoning Between Concept Lattices for Safety-Critical Knowledge Transfer</title>
+      <link>https://arxiv.org/abs/2612.25564</link>
+      <description>arXiv:2612.25564v1 Announce Type: cross 
+Abstract: Maintenance and certification processes for cyber-physical systems have relied on knowledge encoded in natural language standards and operating procedures. However, transferring this knowledge across domains remains informal and error-prone, particularly when involving safety-critical refinement constraints.
+  To address this challenge, we present an analogical reasoning method that leverages large language models to parse natural language text into structured concept lattices that encode refinement relations among concepts. Given source and target domains modeled as concept lattices, we design an algorithm to map analogous subregions in the lattices. Starting from concept (node)-level correspondences, identified using embedding-based semantic similarity, our algorithm finds matching regions using a novel quantitative score that jointly captures semantic and structural similarity. Our algorithm is designed to enforce refinement consistency while permitting user-tunable weighting of semantic and structural information for greater interpretability. We evaluate our approach on an example and a case study mapping an airborne software assurance process to a functional safety certification process for automotive software.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25564v1</guid>
+      <category>cs.IR</category>
+      <category>cs.SE</category>
+      <category>cs.SY</category>
+      <category>eess.SY</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Nikhil Vijay Naik, Yvonne M. Fonken, Peggy Wu</dc:creator>
+    </item>
+    <item>
+      <title>AsmScout: Learning What to Inspect in Assembly Code under an Evidence Budget</title>
+      <link>https://arxiv.org/abs/2612.25829</link>
+      <description>arXiv:2612.25829v1 Announce Type: cross 
+Abstract: A control-flow summary can identify the block that governs a loop's exit. Inspecting that block reveals the condition that ends the loop. AsmScout learns to follow such clues in assembly code, deciding what to inspect next and when to answer under an evidence budget. Across three model families, adding reinforcement learning to trajectory supervision improves binary code retrieval and budgeted reasoning. For Qwen2.5-Coder-7B, mean reciprocal rank rises from 0.2194 to 0.3355. On reasoning tasks, adaptive inspection outperforms a prescribed plan. Even when the model plans its own requests for each question, revising them as evidence arrives raises mean answer quality from 0.5325 to 0.6353 at the same evidence budget. The Qwen policy trained without tools leads on direct prediction, suggesting that finding relevant code and interpreting it are distinct skills.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25829v1</guid>
+      <category>cs.LG</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Rongze Chen, Xinyi Wang, Qiyuan Chen, Chunfu Jia</dc:creator>
+    </item>
+    <item>
+      <title>Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring</title>
+      <link>https://arxiv.org/abs/2612.25928</link>
+      <description>arXiv:2612.25928v1 Announce Type: cross 
+Abstract: In open-ended bioinformatics research, several analyses can support defensible conclusions. Evaluating an autonomous agent therefore requires assessing how it justifies its claims, even when no single reference answer exists. We introduce Codar-Bio-Bench, a benchmark of 20 studies on public datasets (0.39 MB-16.4 GB). Agents choose and execute an analysis in a sandbox, then submit a report, figures, and source tables. A multimodal judge assesses the research and checks plots against their sources. Code aggregates grades across 347 research criteria and 62 figure units, applies error caps, and verifies quotations from execution logs. We report process scores and resource use separately. Across 15 configurations (300 runs), the spread in mean scores is 34.61 points for eight agents on DeepSeek-V4.1-Flash-1017 (44.70-79.32) and 34.68 for eight models in Codar (57.09-91.76), using unrounded means. Of 160 runs in the model comparison, 120 score at least 70, but only 95 also meet the validation requirements for a strict pass. Across agents, reproducibility trails question framing by 46.9 percentage points on average, and figure legibility trails chart selection by 29.4 percentage points. Aggregate scores alone cannot establish whether an agent performed the required validation checks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25928v1</guid>
+      <category>cs.AI</category>
+      <category>cs.CE</category>
+      <category>cs.CL</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zhangchi Feng, Yangyifei Luo, Zhuoxiao Yang, Yuen Zeng, Wenhao Fang, Peilin Li, Junye Zhang, Tao Zhou, Chenyang Wang, Chenhui Zhu, Yilin Zhang, Tianyang Gao, Diandian Xin, Yuanyuan Wang, Shenghao Wan, Fanhao Mu, Xingyu Shi, Harry Jiang, Zhixin Cai, Stella Lin, Shichao Wang, Jie Cao, Ray Zhang, Gaowei Fan, Shiqi Gao, Yanling Liao, Yaowei Zheng, Yifan Fu, Yuanlong Yan, Bingmiao Gao, Richong Zhang, Jianxin Li</dc:creator>
+    </item>
+    <item>
+      <title>ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems</title>
+      <link>https://arxiv.org/abs/2612.26013</link>
+      <description>arXiv:2612.26013v1 Announce Type: cross 
+Abstract: In large language model (LLM)-based multi-agent systems, early errors propagate across turns before task failure. Failure attribution identifies the responsible agent (WHO) for the earliest decisive error and its fault step (WHEN). However, existing methods require repeated LLM queries, ground-truth task answers, task re-execution, LLM fine-tuning, or internal access without modeling observable step transitions. In this work, we propose ModCue, a model-based method that extracts $\langle \textit{Agent}, \textit{Action}, \textit{State} \rangle$ triples in one LLM call per trace. From annotated failure traces, ModCue learns term suspiciousness scores for field and Action-State interaction terms, groups steps into abstract states, and estimates a discrete-time Markov chain (DTMC). For a new trace, it sums normalized content scores by agent for WHO and weights that agent's scores with DTMC transition surprisal to locate WHEN without further LLM queries. On Who&amp;When across three LLM backbones, ModCue outperformed CHIEF, FALAT, and FAMAS in overall WHO and exact WHEN accuracy, reaching 68.37% WHO and 37.77% exact WHEN with DeepSeek-V4-Flash. It also reduced token consumption by 84.3%-85.2% over CHIEF and 48.8%-53.2% over FALAT, whereas FAMAS used 241-289 times as many tokens.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26013v1</guid>
+      <category>cs.AI</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ranjun Peng, Xuan Xie, Zhijie Wang</dc:creator>
+    </item>
+    <item>
+      <title>SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits</title>
+      <link>https://arxiv.org/abs/2612.26154</link>
+      <description>arXiv:2612.26154v1 Announce Type: cross 
+Abstract: Which reported results on LLM-assisted vulnerability discovery establish the effect of a component? Which carry over to a constrained profile with a few hours per target, a shared CPU pool and remote model access with rate limits? We identified no evaluated system under the combined short deadlines, request restrictions and shared compute of this constrained profile. Selected comparisons that keep the scaffold fixed show that open-weight models can produce vulnerability findings, while relative performance varies by model, task and endpoint (outcome measure). LLM-assisted vulnerability discovery combines fuzzing, program analysis, agents and validation, but reported gains depend on comparators, outcome definitions, task information and resource conditions. We therefore systematize evidence for 32 building blocks in an evidence ledger, a table with one record per atomic claim that states its source provenance, comparison, allocated limits, realized consumption and applicability. The analysis separates component effects from module attribution, model substitutions from joint changes of model and scaffold, and technical feasibility from demonstrated performance under combined constraints. We distinguish target reproduction from valid off-target discovery and failure occurrence from countermeasure effectiveness. The resulting research gaps concern constrained end-to-end evaluation, adaptive allocation, experience across projects and validation without a trusted reference patch. Agents produced the ledger's codes. The author plans a stratified assessment of 55 external claims against a locally frozen snapshot. This assessment was specified in advance. This version reports no human assessment results.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26154v1</guid>
+      <category>cs.CR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Thorsten Weber (Hochschule Niederrhein University of Applied Sciences)</dc:creator>
+    </item>
+    <item>
+      <title>Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA</title>
+      <link>https://arxiv.org/abs/2612.26419</link>
+      <description>arXiv:2612.26419v1 Announce Type: cross 
+Abstract: Reverse-mode automatic differentiation is central to optimisation, inverse problems and gradient-based inference. Handwritten adjoints offer control over execution time, memory use and parallel execution but require specialist effort to construct, verify and maintain. We present agent-written tapeless adjoints for automating source-level adjoint construction and maintenance. A header-only C++20/CUDA library shares expression text between forward and reverse assignments. Nine construction rules govern reversal, control flow, intermediate storage and execution semantics. Separate writer and reviewer agents construct and inspect adjoints, with an independent verification harness assessing correctness.
+  Across 264 study runs covering GradBench problems, five classical numerical kernels and twelve functions from MAGRATHEA, an open-source planetary-interior modelling code, every target ultimately received a verified adjoint. No full-procedure run produced a false success, and hidden tests identified no incorrect verified adjoints. The adjoints generally outperformed CoDiPack on shallow workloads; the complete MAGRATHEA objective and gradient cost 1.54--1.78 primal solves. Deep compositions incurred recomputation costs but avoided large operation tapes. The reviewer detected a defect missed by numerical tests, and dependency tracking identified all 63 value-changing maintenance mutations. Silent gradient errors in tested Enzyme configurations reinforce the importance of independent verification. The approach enables inspectable, maintainable scientific adjoints, with performance, verification and token-cost trade-offs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26419v1</guid>
+      <category>cs.MS</category>
+      <category>astro-ph.IM</category>
+      <category>cs.AI</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Andrew Green, Carolyn Devereux, Raimund Kirner, Uwe Naumann</dc:creator>
+    </item>
+    <item>
+      <title>Formally Verifying Signal's Security at the Machine-Code Level</title>
+      <link>https://arxiv.org/abs/2612.26424</link>
+      <description>arXiv:2612.26424v1 Announce Type: cross 
+Abstract: Formal verification is an approach to software correctness in which one mathematically proves that a program satisfies a logical specification. While the method provides rigorous guarantees, it has historically been difficult to scale to real-world software. Here we show that advances in AI-based mathematical reasoning can help overcome this barrier. We introduce AlphaProof Code, a framework in which humans and AI agents collaborate on writing mathematical specifications in the Lean proof assistant, and autonomous agents write machine-checked proofs. We used AlphaProof Code to verify key security properties of the compiled machine code of libsignal, the reference implementation of the Signal messaging protocol. The proofs comprise about 4.0 million lines of Lean and rest on about 15,000 lines of human-vetted, Signal-specific specifications, alongside a reusable 15,000-line formalization of Arm machine-code semantics. These are the first security proofs for the unmodified compiled code of a widely deployed cryptographic implementation, and show that contemporary AI agents can verify real-world software down to machine code.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26424v1</guid>
+      <category>cs.AI</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Swarat Chaudhuri, Andrew Ferraiuolo, Anton Kovsharov, Tej Chajed, Sam Schlesinger, Karn Seth, Jonathan Katz, Charles Sutton, Pushmeet Kohli</dc:creator>
+    </item>
+    <item>
+      <title>Spot, Spell, Score: Rule-Aligned Fine-Grained Figure Skating Assessment</title>
+      <link>https://arxiv.org/abs/2612.26562</link>
+      <description>arXiv:2612.26562v1 Announce Type: cross 
+Abstract: Automatic figure skating assessment is dominated by end-to-end regression, where a model watches an entire program and predicts its final score in a single step. Official judging works differently: the technical element score (TES) is assembled element by element, the exact identity of each element determines a base value fixed by the rulebook, and only execution quality is left to judgment. Direct regression therefore entangles a value that should be looked up with a quality that should be assessed. We present a rule-aligned framework that restores this structure: it spots each element, spells its exact name among 205 rule-defined categories, retrieves the corresponding base value from the official table rather than predicting it, and scores execution separately. Naming each element exactly poses two challenges, one temporal and one structural: the decisive evidence, such as a single rotation, can be briefer than the temporal resolution of program-level features, and the 205 names form a long-tailed vocabulary whose members share components and ordinal relations. We address them with Temporal Foveation, which re-examines localised jumps and spins at sub-second density, and the Atom Patch, which injects compositional and ordinal structure into name prototypes. A separate audio-visual branch with an explicit rhythm representation predicts the program component score (PCS). On the figure skating benchmark FineFS, our method achieves state-of-the-art performance on all TES metrics and most PCS metrics, and produces an auditable score sheet of segments, exact names, base values, and execution grades. The project page is at: https://happy-new-bears.github.io/spot-spell-score/.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26562v1</guid>
+      <category>cs.CV</category>
+      <category>cs.MM</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Han Hu, Dongheng Lin, Jianbo Jiao</dc:creator>
+    </item>
+    <item>
+      <title>The Calibration Forward Is Part of the Artifact: Build Nondeterminism and Calibration-Execution Sensitivity in Weight-Only LLM Quantization</title>
+      <link>https://arxiv.org/abs/2612.26652</link>
+      <description>arXiv:2612.26652v1 Announce Type: cross 
+Abstract: Weight-only post-training quantization (PTQ) is usually treated as a deterministic map from base model, calibration data, and hyperparameters to a quantized checkpoint. We show that the artifact is also a function of how its calibration forward pass executes. On Llama-3.1-8B-Instruct with GPTQ W4A16 under the default PyTorch SDPA dispatch, heterogeneous-length calibration samples select cuDNN attention kernels whose outputs are not bitwise reproducible across processes. Two builds differ in 221 of 224 packed tensors; six fixed-order rebuilds span .20-.80 on 130K single-needle retrieval (A4/A5 .78 vs .20, exact McNemar p=4.18e-7), while 32-document PPL spans only 0.012 (3.527-3.539; BF16 3.409). The same divergence appears on a non-passcode 130K variable-tracking task (n=100; A4 3.56/5 vs A5 1.15/5, p=1.4e-6), while deterministic pairs produce 100/100 identical outputs. Bitwise reproducibility does not remove execution sensitivity: paired uniform-length calibrations give 4K a 48-point lead over 16K under default dispatch and a 4-point deficit under flash-only (interaction +0.52, 95% CI [0.38,0.66]), and held-out calibration streams vary fixed rules substantially. We report an assembled role-routed hybrid (RRF-GPTQ) and preliminary joint-build single-needle results in the paper; we propose a protocol treating calibration execution, backend, and calibration stream as part of the artifact recipe.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26652v1</guid>
+      <category>cs.LG</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Chunyang Zhao</dc:creator>
+    </item>
+    <item>
+      <title>Building Better WebAssembly Decompilers with Large Language Models</title>
+      <link>https://arxiv.org/abs/2612.26703</link>
+      <description>arXiv:2612.26703v1 Announce Type: cross 
+Abstract: WebAssembly is becoming widely used beyond the browser, but the tools available to decompile and understand it, and therefore to recognize malicious or vulnerable modules, remain far less mature than those for native code. Recent work has explored the use of Large Language Models (LLMs) for decompilation tasks, as they can infer information such as variable names and types from context, yet they are also prone to hallucinations. In this work, we study how LLMs can contribute to WebAssembly decompilation by employing them in different stages of our pipeline. First, we use a coding agent to extend Ghidra's WebAssembly plugin and develop a tool that converts its output into standard C, obtaining a deterministic static stage that runs without any model. On top of the static stage, we compare three uses of an LLM: a single refinement pass, a loop with compiler feedback, and a loop with test feedback. We evaluate them on 1,131 C functions, each compiled at four optimization levels. The static stage alone raises the share of samples that pass their tests from 13.8% with the original Ghidra plugin to 88.1%. A single refinement pass improves readability but lowers this share to 84.7%, compiler feedback brings it to 88.8%, and test feedback raises it to 97.1%. Overall, the LLM contributes most to correctness when used to build the static stage, whereas at runtime it primarily improves readability and requires a signal of failure to avoid introducing errors.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26703v1</guid>
+      <category>cs.CR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Emmanuele Massidda, Davide Balzarotti, Giorgio Giacinto</dc:creator>
+    </item>
+    <item>
+      <title>Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models</title>
+      <link>https://arxiv.org/abs/2612.26721</link>
+      <description>arXiv:2612.26721v1 Announce Type: cross 
+Abstract: Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests. An exact decomposition shows when this beats rewriting: when accepted edits are more often right than the rewrite on the same bugs. The policy is native to masked diffusion language models (DLMs), where locating, editing and writing code are one masked-prediction operation. We locate suspicious lines by the DLM's own masked reconstruction and fill them with a length-free filler learned from bugs in its own correct programs, a self-improvement step that needs no human repairs. On HumanEvalFix (hidden tests), RtR repairs 69.7% of bugs at 9.9 sequential forwards with a LLaDA code model (mean of three filler seeds), against 58.5% at 22.2 for test-gated rewriting, and is the best DLM repair method on average over four benchmarks and three backbones. RtR runs on top of any model that can edit and rewrite: with Qwen2.5-Coder-7B fill-in-the-middle edits and up to five Qwen2.5-Coder-7B-Instruct rewrites, it repairs 93.9% of HumanEvalFix in 5.7 seconds per bug, against 93.3% in 14.9 seconds for rewriting alone.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26721v1</guid>
+      <category>cs.CL</category>
+      <category>cs.AI</category>
+      <category>cs.PF</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Tal Oved, Lior Wolf</dc:creator>
+    </item>
+    <item>
+      <title>Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli</title>
+      <link>https://arxiv.org/abs/2612.26821</link>
+      <description>arXiv:2612.26821v1 Announce Type: cross 
+Abstract: Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation. We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting assertion, and positive/negative stimuli. The three references validate one another in co-simulation, and each of them scores a separate task on the bug. In these tasks, the agent must localize the bug, write an assertion that detects it, and generate a stimulus that triggers it. In addition, design-comprehension probes on the six processor and SoC designs that contain the bugs show how well agents comprehend the RTL. In total, Triptych comprises 1,300 task instances over 122,888 lines of RTL. Seven LLM agents with repository-navigation tools localize the buggy module with 83.0% F1 on average but the buggy statements with 54.0%. They reach 61.4% on assertion generation and 46.5% on stimulus generation. Per-bug scores of the three tasks correlate weakly, with mean Spearman coefficients between 0.11 and 0.21. Therefore, for each bug, the score of one task is a weak proxy for the others, and Triptych reports all three.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26821v1</guid>
+      <category>cs.AR</category>
+      <category>cs.CR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yinshuai Li, Jinyan Xu, Liangwei Qiu, Wei Peng, Yinqian Zhang</dc:creator>
+    </item>
+    <item>
+      <title>ACES: Specializing Query Engines with AI Agents under Assumption Contracts</title>
+      <link>https://arxiv.org/abs/2612.26905</link>
+      <description>arXiv:2612.26905v1 Announce Type: cross 
+Abstract: LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specialization that misses optimizations. We introduce ACES, the first agent system to address this problem through an assumptions as specification paradigm that states user-permitted assumptions explicitly as part of a specialization contract. To support this paradigm, we design an abstract relational assumption model that expresses data properties as machine-checkable predicates, enabling ACES to combine refinement-based verification and witness-guided optimization to prevent over-specialization and mitigate under-specialization. On TPC-H across five frontier LLMs, ACES generates engines that correctly exploit 67.9%-85.8% of assumptions versus at most 26.8% for prior approaches, with 2.1x-5.9x geometric mean speedups over them and up to 23.9x over DuckDB.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26905v1</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <category>cs.MA</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Chenyang Zhang, Baotong Lu, Ruize Tang, Tianzheng Wang, Chen Xu, Qi Chen, Jing Liu</dc:creator>
+    </item>
+    <item>
+      <title>StatValidBench: Benchmarking Statistical Conclusion Support in Data Analysis Agents</title>
+      <link>https://arxiv.org/abs/2612.26972</link>
+      <description>arXiv:2612.26972v1 Announce Type: cross 
+Abstract: Data-analysis agents are often evaluated by whether they execute code or complete a requested workflow. Operational success, however, does not guarantee that the final statistical conclusion follows from the data under the stated study conditions. We introduce StatValidBench to evaluate this context-to-conclusion chain directly. The benchmark pairs 72 controlled simulation tasks across six statistical settings - with answer keys recomputed from prespecified executable analyses - with 20 public-data tasks whose keys are confirmed by statistical experts from complete task and reproducible analysis records. To address this chain, StatValidAgent uses a design-aware, tool-using workflow that reconstructs the statistical target, executes an analysis, records decision-relevant evidence, and verifies the evidence-to-answer link before finalization. Across six models on the simulation tasks, StatValidAgent raises answer support from 320/432 (74.1%) to 369/432 (85.4%), with positive aggregate gains for every model and statistical setting. Against three comparator scaffolds across four models, it also achieves the highest observed support for each model on both simulation and public-data tasks. Together, StatValidBench directly measures whether statistical conclusions are supported, and StatValidAgent improves aggregate answer support across models, statistical settings, and public-data tasks.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.26972v1</guid>
+      <category>cs.AI</category>
+      <category>cs.MA</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Liang You, Jingzhuo Hu, Zhiyin Zhou, Chuchu Wu, Di Zhu, Ziwei Wang, Chen Xie</dc:creator>
+    </item>
+    <item>
+      <title>Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</title>
+      <link>https://arxiv.org/abs/2612.27211</link>
+      <description>arXiv:2612.27211v1 Announce Type: cross 
+Abstract: AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator's geometry rules, not the limits in each part's datasheet, so violations of those limits surface weeks later on a built board. We present PCBUnit, a harness that gives circuit boards unit tests. Our key observation is that the test oracle is already written in datasheets and standards. The harness gives each part a cell per physics category, an agent fills in the failure modes and their quoted limits, and each simulated reading carries an error band. What simulation cannot decide becomes safe bench steps. The agent writes each simulation, but the harness computes the error band and grades the reading, so the agent cannot grade its own test. On 15 open-source boards, PCBUnit checked 2.8 times as many parts as a bare agent given the same simulators and datasheets, quoted every limit from the page it cited and took 25 times as many verdicts from validated simulators. Its bench plans would leave 0.1% of the risk (vs. 82%), with no step that could damage the board. More details can be found at https://hopwinslab.com/project/2027-MobiSys-PCBUnit.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.27211v1</guid>
+      <category>cs.AI</category>
+      <category>cs.AR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ruirong Huang, Zhe Ou, Jienan Chen, Zihan Wang, Renjie Zhao</dc:creator>
+    </item>
+    <item>
+      <title>Evaluating Large Language Models for Multilingual Vulnerability Detection at Dual Granularities</title>
+      <link>https://arxiv.org/abs/2506.07503</link>
+      <description>arXiv:2506.07503v3 Announce Type: replace 
+Abstract: Various deep learning-based approaches utilizing pre-trained language models (PLMs) have been proposed for automated vulnerability detection. With recent advancements in large language models (LLMs), several studies have begun exploring their application to vulnerability detection tasks. However, existing studies primarily focus on specific programming languages (e.g., C/C++) and function-level detection, leaving the strengths and weaknesses of PLMs and LLMs in multilingual and multi-granularity scenarios largely unexplored. To bridge this gap, we conduct a comprehensive fine-grained empirical study evaluating the effectiveness of state-of-the-art PLMs and LLMs for multilingual vulnerability detection. Using over 30,000 real-world vulnerability-fixing patches across seven programming languages, we systematically assess model performance at both the function-level and line-level. Our key findings indicate that GPT-4o, enhanced through instruction tuning and few-shot prompting, significantly outperforms all other evaluated models, including CodeT5P. Furthermore, the LLM-based approach demonstrates superior capability in detecting unique multilingual vulnerabilities, particularly excelling in identifying the most dangerous and high-severity vulnerabilities. These results underscore the promising potential of adopting LLMs for multilingual vulnerability detection at function-level and line-level, revealing their complementary strengths and substantial improvements over PLM approaches. This empirical evaluation of PLMs and LLMs for multilingual vulnerability detection highlights LLMs' value in addressing real-world software security challenges.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2506.07503v3</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:journal_reference>Shu, Honglin, et al. "Evaluating large language models for multilingual vulnerability detection at dual granularities." Empirical Software Engineering 31.4 (2026): 110. https://link.springer.com/article/10.1007/s10664-026-10832-4</arxiv:journal_reference>
+      <dc:creator>Honglin Shu, Michael Fu, Junji Yu, Dong Wang, Chakkrit Tantithamthavorn, Junjie Chen, Yasutaka Kamei</dc:creator>
+    </item>
+    <item>
+      <title>An Empirical Study of Foundation Models for Variability-Induced Compilation Errors in Configurable C Code</title>
+      <link>https://arxiv.org/abs/2601.16755</link>
+      <description>arXiv:2601.16755v3 Announce Type: replace 
+Abstract: Conditional compilation can hide compilation errors under untested feature combinations. We investigate foundation models (FMs) for detecting such errors and restoring compilability in configurable C code, first in a controlled setting and then in real projects. Study I evaluates GPT-OSS-20B on 5,000 synthetic snippets generated by ChatGPT-5.2 from 30 seeds and exhaustively compiled under all Boolean feature assignments; it also includes a comparison with TypeChef and evaluates Gemini 3.6 Flash on a stratified sample. GPT-OSS-20B achieved 84.7% micro-precision and 52.1% micro-recall for affected configurations. Coverage depended on reporting style: presence conditions covered 99.4% of failing configurations, whereas model-reported explicit enumerations covered 29.5% under a prompt requesting only a minimal justifiable set. GPT-OSS-20B restored compilability for 1,930 of 2,665 faulty snippets (72.4%), while Gemini 3.6 Flash did so for 182 of 190 sampled faulty snippets (95.8%). A paired counterfactual audit found no evidence that a label-correlated #define property materially influenced GPT-OSS-20B's predictions. Study II evaluates GPT-6.2 Sol on 100 files, each containing a target fault, from five configurable systems; the model sees only the faulty file. It detected 90 of 95 seeded faults and four of five historical bugs; these results measure only sensitivity, since no fault-free files are included. Its repairs compiled in the fault-triggering configuration for 84 seeded faults, and 83 preserved all observed native test outcomes, yet a targeted self-test exposed a regression in code the tested configuration does not compile. FMs can support detection, triage, and candidate repairs, but should complement compiler-based and variability-aware analyses; neither compiler acceptance nor passing tests establishes semantic correctness.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2601.16755v3</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Rohit Gheyi, Lucas Albuquerque, M\'arcio Ribeiro, Eduardo Almeida, Danyllo Albuquerque, Mirko Perkusich</dc:creator>
+    </item>
+    <item>
+      <title>Architectural Anti-Patterns in a Student-Developed Microservice System: An Observational Case Study</title>
+      <link>https://arxiv.org/abs/2602.07147</link>
+      <description>arXiv:2602.07147v3 Announce Type: replace 
+Abstract: Software architecture education requires students to apply architectural concepts in realistic tasks. In project-based courses, functional correctness alone does not reveal how architectural principles are reflected in students' design decisions. We investigate architectural anti-patterns as an artifact-based lens for analyzing a student-developed microservice system. We conducted an observational case study across three editions of a project-based Software Architecture Design course involving 216 Master's students in 67 teams. We analyzed the final consolidated web application assembled from selected student contributions. Using an established taxonomy, we identified 23 of 58 microservice architectural anti-pattern types, concentrated in Team Organization, Security, and Service Interaction, with fewer issues in Intra-service Design and Inter-service Decomposition. We related anti-patterns to architectural principles and interpreted their presence and absence considering course emphasis, students' prior experience, and project constraints. Structural principles such as service boundaries, cohesion, modularity, and responsibility allocation were more consistently reflected in the final artifact, whereas cross-cutting and operational concerns such as resilience, security, observability, CI/CD, configuration management, documentation, and technology governance remained more fragile. Students may deliver functionally integrated systems while still needing explicit scaffolding for architectural qualities less visible in a final demonstration. Architectural anti-pattern analysis can thus provide indirect, artifact-based evidence of how architectural principles are reflected in student-developed systems. It offers a reference case to help instructors anticipate recurring architectural challenges and translate lessons learned into project requirements, scaffolding, and assessment criteria.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2602.07147v3</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <arxiv:DOI>10.1145/3859278</arxiv:DOI>
+      <arxiv:journal_reference>ACM Transactions on Computing Education (2026) Copia</arxiv:journal_reference>
+      <dc:creator>Anna Rita Fasolino, Marco De Luca, Michele Perlotto, Stefano Marano, Porfirio Tramontana</dc:creator>
+    </item>
+    <item>
+      <title>Large Language Models for Multi-Lingual Equivalent Mutant Detection: An Extended Empirical Study</title>
+      <link>https://arxiv.org/abs/2607.00511</link>
+      <description>arXiv:2607.00511v3 Announce Type: replace 
+Abstract: Mutation testing is a powerful technique for ensuring software quality. However, the presence of equivalent mutants introduces unnecessary costs and biases, limiting its practical effectiveness. Although numerous equivalent mutant detection (EMD) methods have been proposed, they often face distinct challenges: pure-code analysis methods can be limited by their reliance on specific compiler infrastructures, while existing machine-learning approaches remain constrained by scarce training data and limited generalization to unseen mutants. Large language models (LLMs) have recently demonstrated remarkable performance across diverse code-related tasks by better capturing program semantics. Yet their potential for EMD remains largely unexplored, particularly in the multi-lingual context. This paper presents the first comprehensive empirical study on LLMs for EMD, using 3,302 Java and 1,088 C mutant pairs to benchmark against state-of-the-art methods, explore strategy variations, assess efficiency, and evaluate cross-lingual generalization. Experimental results show that LLM-based approaches achieve higher F1-scores than the evaluated traditional methods, with fine-tuned code embedding yielding the highest detection accuracy among the tested strategies. Moreover, LLM-based approaches strike a practical balance between effectiveness and efficiency with inference times comparable to existing machine-learning models. Importantly, fine-tuned LLMs demonstrate measurable generalization across programming languages. These findings establish LLMs as a viable and efficient approach for tackling the longstanding challenge of equivalent mutant detection, offering new directions for advancing mutation testing in practice.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2607.00511v3</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.1145/3861064</arxiv:DOI>
+      <arxiv:journal_reference>ACM Transactions on Software Engineering and Methodology (2026)</arxiv:journal_reference>
+      <dc:creator>Honglin Shu, Zhao Tian, Dong Wang, Junji Yu, Jiazhe Zhang, Xuejie Cao, Junjie Chen, Yasutaka Kamei</dc:creator>
+    </item>
+    <item>
+      <title>SmartHomeSecure: Automated Detection and Repair of Smart Home Configuration Errors Using Large Language Models</title>
+      <link>https://arxiv.org/abs/2607.06748</link>
+      <description>arXiv:2607.06748v2 Announce Type: replace 
+Abstract: Smart home automation platforms increasingly rely on user-authored YAML configuration files to define device behaviors, but these files are prone to syntax, formatting, and semantic logic errors that can cause automation failures and safety risks. Existing YAML validators, static analysis tools, and general-purpose large language models offer limited support for end-to-end diagnosis and repair because they lack domain-specific understanding and validated correction workflows. This paper presents SmartHomeSecure, a prototype for automated detection and repair of Home Assistant configuration errors using lightweight program analysis and constraint-guided large language model generation. SmartHomeSecure parses YAML files, detects syntactic and common semantic errors, normalizes error context, applies deterministic auto-fixes for routine defects, and constructs constrained prompts that guide LLMs toward minimal and structurally valid repairs. The system is implemented as a modular web application with four layers: UI Shell, Feature Orchestrator, Domain Engine, and Integration Layer. Its repair pipeline was evaluated on 100 real-world Home Assistant YAML files with manually injected errors across five categories: syntax/parsing, indentation, mapping, sequence, and scalar quoting errors. Four models were tested: gpt-oss-20b, gpt-oss-120b, llama-3.1-8b, and llama-3.3-70b. Results show that three models achieved 100% error detection accuracy, with repair success rates ranging from 87% to 93%. Manual verification found no hallucinated or incorrect repairs among successful outputs. These findings suggest that combining domain-aware program analysis with constrained generative AI is a feasible approach for improving the reliability and usability of smart home configuration repair.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2607.06748v2</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yizhi Wang, Xinghua Gao, Reachsak Ly, Alireza Shojaei, Na Meng</dc:creator>
+    </item>
+    <item>
+      <title>From Collaboration to Regulation: Characterizing Governance Practice in Three Deep Learning Open Source Communities</title>
+      <link>https://arxiv.org/abs/2607.19022</link>
+      <description>arXiv:2607.19022v2 Announce Type: replace 
+Abstract: Open source software (OSS) projects document governance rules to coordinate contributions and maintain quality. Yet maintainers have limited guidance on which rules to codify, when to introduce or revise them, and how to organize them across documents. We conducted a mixed-methods study of three mature deep learning frameworks, PyTorch, TensorFlow, and Paddle. Using the Institutional Analysis and Development framework, we analyzed 109 documents and identified 18 rule themes across seven rule types. Operational rules, such as contribution workflows, appeared in all three projects, whereas structural rules, such as role hierarchies, varied across projects. Tracing more than 1,700 commits, we found that operational rule themes generally appeared earlier in the documentation and were revised more often. Many structural themes appeared later and changed less frequently. Over time, documentation became more specialized as rule descriptions accumulated in files devoted to specific tasks or roles. Substantive rule changes reflected four governance functions, which we classified as Norm Alignment, Workflow Refinement, Coordination Structuring, and Community and Governance Development. A follow-up analysis from January 2025 to October 2026 found continuity in rule themes, revision patterns, and governance functions. Projects made responsibilities, contribution requirements, and review procedures more explicit, including those for AI-assisted development. From these findings, we derive 33 governance practices for maintainers to assess and adapt, particularly in mature, large-scale deep learning OSS projects with substantial coordination demands and organizational involvement.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2607.19022v2</guid>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ruiqiao Qiu, Wenhao Yang, Minghui Zhou</dc:creator>
+    </item>
+    <item>
+      <title>Matched oracles detect quantum transpiler faults invisible to output-equivalence testing</title>
+      <link>https://arxiv.org/abs/2609.24230</link>
+      <description>arXiv:2609.24230v2 Announce Type: replace 
+Abstract: Quantum programs reach hardware through a transpiler, and result reliability depends on three properties that output checks cannot see: the recorded qubit layout that maps measured bits back to logical qubits, the global phase that becomes physical when a circuit is controlled, and run-to-run reproducibility. A mining study estimates that about 28% of merged Qiskit transpiler bug-fixes repair such faults. We build oracles matched to each property and reproduce nine known historical Qiskit faults from source. An output-equivalence oracle is blind to all nine, and the matched procedures detect all nine, five through unchanged generic components and four through adapters. This documents detection of known defects, not the number of unknown defects the oracles would find: on three faults chosen afterwards one was caught by an unchanged component, and a harvest of four later fixes found none in scope. Synthetic mutants, a 675-configuration sweep and 2,400 clean compilations check internal consistency and specificity, with no false positives in tested configurations. Simulations with injected faults of the observed size (no hardware) show effects on phase estimation and readout. Within the exact tier (up to 12 qubits), the contract checker costs two to six orders of magnitude less than output checking.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.24230v2</guid>
+      <category>cs.SE</category>
+      <category>quant-ph</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Furqan Nasir, Muhammad Arif Shah, Iftikhar Alam</dc:creator>
+    </item>
+    <item>
+      <title>Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</title>
+      <link>https://arxiv.org/abs/2612.04613</link>
+      <description>arXiv:2612.04613v2 Announce Type: replace 
+Abstract: AI coding agents routinely produce correct solutions that include far more code than necessary, adding unrequested tests, documentation, refactoring and error handling beyond what the task requires. We formalize this phenomenon as over-engineering and introduce the Over-Engineering Score (OES), a family of metrics comparing the size and location of an agent's patch with the reference solution. Analyzing 6,790 agent--task pairs from 14 public agents on SWE-bench Verified, we find that over-engineering is pervasive (median OES between 0.67 and 8.20$\times$ the reference size, depending on the agent) and that a "Goldilocks zone" of 1--1.5$\times$ the reference has the highest resolution rate (59.6% vs. 34.8% for patches above 10$\times$), an association that persists under difficulty controls. A short system-prompt constraint that tells the agent to make the minimal change and not to add tests, documentation, type annotations, error handling or refactoring unless asked reduces mean OES by 40% across 14 models from 7 providers (13 of 14 models; median per-model reduction 43%), mostly by stopping edits to files the reference fix does not touch. Much of what it removes is unrequested test code: excluding test files, the reduction is 14%. It also cuts input tokens per task for 13 of 14 models, by up to 42%, and mean OES also falls for every model on SWE-bench Multilingual and Pro. Resolution does not change significantly in aggregate on any benchmark, and per-model effects go both ways.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.04613v2</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.CL</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jay Desai, Fanyou Wu, Srinivasan H. Sengamedu</dc:creator>
+    </item>
+    <item>
+      <title>Feedback-Driven Reasoning for Execution-Free Code Evaluation</title>
+      <link>https://arxiv.org/abs/2612.21269</link>
+      <description>arXiv:2612.21269v2 Announce Type: replace 
+Abstract: Reference-free large language model (LLM) judges assess code correctness without execution, test suites, or reference implementations. However, their reliance on interpreting candidate programs makes them susceptible to overlooking subtle functional defects. Inspired by perceptual decision-making and top-down program comprehension, we propose the TopDown method (TDM), a training-free approach that strengthens existing LLM code judges through specification-driven evidence. TDM separates expected program behavior from simulated execution: specification-only agents predict expected outputs for concrete inputs, while code-tracing agents infer the corresponding program outputs without execution. Discrepancies trigger bidirectional feedback, allowing both sides to reassess their outputs without access to the opposing answer. Persistent discrepancies are weighted according to their estimated reliability and incorporated into the judge's original verdict. Preliminary experiments on HumanEvalPack across six programming languages and MBPP+, using two open-weight LLM families, demonstrate improvements in Kendall's $\tau$ of 12-19% and 10-23%, respectively, over standalone judging, with statistically significant ranking improvements in 11 of 12 comparisons against standalone judging, self-consistency, and multi-agent judging. Compared with MCTS-Judge, TDM achieves higher pairwise accuracy across all four model-benchmark configurations while consuming approximately one-sixth of its generated tokens. TDM also significantly improves Matthews correlation coefficient for Qwen-7B, with no statistically significant differences for Llama-8B. These findings highlight the potential of feedback-driven evidence refinement for improving execution-free code correctness evaluation. Our replication package is publicly available.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.21269v2</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Salma Roshdy Aly, Hussein Assaf, Ziad Kobti</dc:creator>
+    </item>
+    <item>
+      <title>AIRun: A Production Framework for Failure-Driven MCP Tool Evolution</title>
+      <link>https://arxiv.org/abs/2612.21382</link>
+      <description>arXiv:2612.21382v2 Announce Type: replace 
+Abstract: AIRun is a production data-access server exposing observability capabilities for eBay's messaging infrastructure through the Model Context Protocol (MCP), used by an existing LLM-based incident investigation agent operated by on-call engineers. We report six months of production experience building and operating AIRun. Deployment exposed recurring agent-specific failure modes less visible in conventional human-facing API workflows: agents omitted critical query constraints, misinterpreted ambiguous schema descriptions, and failed silently on timeout. In response, we evolved AIRun through a reusable engineering loop - instrument, observe, diagnose, remediate, verify - repeated as new failures surface, applied as five deployment milestones: instrument tool use for agent visibility, catalog recurring failures by root cause, evolve tool descriptions with anti-pattern examples, introduce asynchronous execution for long-running queries, and reduce token overhead as the tool suite grows. The later milestones are remedies for constraints specific to our deployment, not steps every adopting team will need. Across 1,200+ production agent queries and 89 documented failures, execution success rose from 60% at initial deployment to 85% at the end of a structured Jan-Mar 2026 measurement period, while partition-filter omission fell from 75% to 5%. A separate December 2026 gateway-log snapshot recorded 93.6% call success across 1,446 calls from 21 engineer accounts, indicating continued production use beyond the original period. Through five production case studies, we report the engineering practices that proved useful and lessons for practitioners building AI-consumable tools.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.21382v2</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.5281/zenodo.25174119</arxiv:DOI>
+      <dc:creator>Abhijeet Apsunde, Prasad Wali, Paul Son, Sai Charan Malipeddy</dc:creator>
+    </item>
+    <item>
+      <title>GraphInstruct: A Progressive Benchmark for Diagnosing Capability Gaps in LLM Graph Generation</title>
+      <link>https://arxiv.org/abs/2605.09997</link>
+      <description>arXiv:2605.09997v3 Announce Type: replace-cross 
+Abstract: Graph-structured data underpins applications from citation analysis and social-network modeling to molecular design and knowledge-graph construction, and Large Language Models (LLMs) are increasingly used as prompt-driven graph synthesizers. Classical graph-generation reviews catalog deep generative models and their evaluation primitives, but predate the LLM era and provide no foundation for evaluating instruction-following graph synthesis. Recent LLM-era benchmarks evaluate models along graph-type or task-domain axes; such organizations, however, average over structural complexity and cannot localize where in the complexity spectrum an LLM breaks down. To close this diagnostic gap, we introduce GraphInstruct, a progressive-complexity benchmark that stratifies LLM graph generation into six complexity levels and five evaluation dimensions, paired with 800 hand-authored instructions, 1,582 algorithmically synthesized reference solutions, and a 12-LLM capability evaluation across 45 (model, strategy) configurations. We find that discriminative power peaks at multi-constraint composition rather than reasoning depth, that no single prompting strategy dominates across levels or model families, and that domain-semantic constraints remain iteration-invariant under all tested methods -- pointing to retrieval rather than additional compute as the next research frontier. Atop the benchmark, a verification-guided iterative framework with constraint-aware adaptive prompting consistently surpasses the prompt-engineering ceiling on tested target models, demonstrating that the benchmark's fine-grained signals drive method development. Data, code, and reproducibility artifacts are released alongside the paper at https://github.com/AI4DataSynth/GraphInstruct_formal</description>
+      <guid isPermaLink="false">oai:arXiv.org:2605.09997v3</guid>
+      <category>cs.SI</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Zihe Wei, Sheng Xiang, Ying Zhang, Changjun Jiang</dc:creator>
+    </item>
+    <item>
+      <title>What Output-Equivalence Oracles Miss: An Empirical Study of Equivalence-Invisible Bug Fixes in Quantum Transpilers</title>
+      <link>https://arxiv.org/abs/2609.13839</link>
+      <description>arXiv:2609.13839v4 Announce Type: replace-cross 
+Abstract: Quantum compilers use an output-equivalence oracle as their correctness screen: the compiled circuit must compute the same unitary as the original, modulo global phase and a qubit layout permutation. This oracle checks only that semantic map, so a defect in the circuit's layout, permutation, or phase records, or in a fixed-seed run's determinism, can pass unseen though the record is public. Objectives: We measure how often merged quantum transpiler bug-fixes repair faults invisible to this reference screen, whether the rate replicates in independently developed compilers, whether such fixes are distinguishable from ordinary ones by cheap surface signals, and what fault mechanisms recur among them. Results: 19 of 68 fixes (28%, 95% Wilson CI 19-40%) repair faults invisible to the reference screen, even an augmented one. The unconditionally invisible channel alone, contract/permutation metadata, gives a floor of 10/68 (15%, CI 8-25%). A sensitivity check on 104 fixes (68 plus 36 more, not independent) holds the same rates: 29/104 overall (27.9%, CI 20-37%), 15/104 on that unconditional channel, and, on the 36 alone, 10/36 (27.8%, CI 16-44%). The gap replicates in tket (7/21, 33%); Cirq is a smaller, exploratory check only (2/10, 20%). We detected no systematic differences on five PR-level characteristics, on the primary corpus (19 vs 49) or the extended check (29 vs 75). The invisible class concentrates at representation-boundary crossings. Conclusion: In this corpus, roughly a quarter to a third of merged Qiskit transpiler fixes address faults an output-equivalence-centered screen cannot observe by construction, not Qiskit-specific and not explained by the surface signals measured. We release the corpus, codebook, and coding artifacts for this research.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.13839v4</guid>
+      <category>quant-ph</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Furqan Nasir, Muhammad Arif Shah, Iftikhar Alam</dc:creator>
+    </item>
+    <item>
+      <title>SoK: Failure Modes in Common Criteria Product Evaluation - A Taxonomy and Design-for-Evaluability Guidance</title>
+      <link>https://arxiv.org/abs/2610.10644</link>
+      <description>arXiv:2610.10644v2 Announce Type: replace-cross 
+Abstract: The Common Criteria (CC; ISO/IEC 15408) is the principal international framework for evaluating the security of IT products, and its certificates gate procurement across government, defense, and regulated industry. Yet evaluations routinely stall, fail, or yield certificates whose assurances do not survive real-world deployment. Prior work has approached this from two directions: economic critiques of misaligned incentives and "security theatre"; and recent data-driven studies that quantify vulnerabilities in already-certified products. Comparatively little systematizes the problem from the evaluator's operational vantage - recurring, cross-vendor failures against the Common Criteria work units themselves. This paper presents a systematization of knowledge (SoK) of failure modes in Common Criteria product evaluation. Drawing on the standard, the Common Evaluation Methodology (ISO/IEC 18045), public NIAP Protection Profiles, and published Security Targets and Certification Reports, we organize recurring failures into a lifecycle taxonomy spanning Security Target scoping, Protection Profile conformance, assurance evidence, cryptographic requirements, functional testing, vulnerability analysis, operational guidance, and post-certification configuration drift. We analyze their root causes, derive a design-for-evaluability framework that product teams can apply before evaluation begins, and identify open problems for cloud, continuous-delivery, and AI-enabled systems.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2610.10644v2</guid>
+      <category>cs.CR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1007/978-3-032-47240-3_4</arxiv:DOI>
+      <arxiv:journal_reference>Security Standardisation Research (SSR 2026), LNCS vol. 17386, pp. 67-90, Springer, 2027</arxiv:journal_reference>
+      <dc:creator>Punit Suketu Patel</dc:creator>
+    </item>
+    <item>
+      <title>A Resource Calculus for Degree Regulations</title>
+      <link>https://arxiv.org/abs/2612.08776</link>
+      <description>arXiv:2612.08776v2 Announce Type: replace-cross 
+Abstract: Degree regulations specify the academic requirements for a degree. They are seldom given a formal semantics, and the general results we know of concern the complexity of checking requirements, of comparing programs and of planning. We present a calculus for degree regulations in which credit is a resource that a requirement consumes, whereas an achievement is a property of the record and the student's background that is read without being consumed. Requirements are combined with a separating conjunction over footprints, which rules out double counting. We prove that satisfaction is preserved when a record is extended, that refinement of a regulation by a curriculum is sound, and that registering an admissible set of courses in the current term preserves the existence of a graduating plan, provided the rules on repeated attempts and on averages are monotone. Double majors, dual degrees, honors and revisions are derived without extending the language, and a minor is a further requirement on the same record. We encode a corpus of sixteen published documents from six countries, record where the calculus and the corpus agree, and identify the clauses the language cannot express.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.08776v2</guid>
+      <category>cs.LO</category>
+      <category>cs.CY</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Albert Sunny</dc:creator>
+    </item>
+    <item>
+      <title>Safe Calls, Broken Contracts: Detecting Unsound Encapsulation of Unsafe Calls in Rust Libraries</title>
+      <link>https://arxiv.org/abs/2612.19207</link>
+      <description>arXiv:2612.19207v2 Announce Type: replace-cross 
+Abstract: Rust developers routinely use library crates to build applications, whose memory safety thus depends on how those crates implement their safe APIs. When a safe API calls an unsafe function, the crate must uphold the callee's safety contracts for every use of its APIs permitted by safe Rust. Unsound encapsulation can expose Rust applications to memory errors even when the applications are written entirely in safe Rust.
+  This paper presents ruKLEE, a fully automated tool for detecting unsound encapsulation of unsafe calls in Rust crates. ruKLEE uses a large language model (LLM) to extract safety contracts from unsafe functions' documentation comments and translate them into a domain-specific language (DSL). ruKLEE maps the entities in each DSL specification to program values at each call site and generates a symbolic constraint capturing contract violations. ruKLEE then uses field-dependence-guided compositional symbolic execution to find a sequence of safe client operations that reaches the call in a state satisfying the constraint. We evaluate ruKLEE on 30 Rust crates. It detects 179 violations of safety contracts for unsafe standard library functions and reports no false positives, demonstrating its effectiveness. To date, crate maintainers have fixed 57 of the detected violations and confirmed another 57. RustSec has accepted 33 violations under nine advisories.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.19207v2</guid>
+      <category>cs.CR</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Shihao Xia, Xinyan Zhao, Boqin Qin, Linhai Song</dc:creator>
+    </item>
+  </channel>
+</rss>
