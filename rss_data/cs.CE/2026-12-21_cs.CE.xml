@@ -7,12 +7,198 @@
     <atom:link href="http://rss.arxiv.org/rss/cs.CE" rel="self" type="application/rss+xml"/>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 05:00:04 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:38:58 +0000</lastBuildDate>
     <managingEditor>rss-help@arxiv.org</managingEditor>
     <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
     <skipDays>
       <day>Sunday</day>
       <day>Saturday</day>
     </skipDays>
+    <item>
+      <title>ALDTwin - A Hybrid Physics-Based and Data-Driven Digital Twin of Atomic Layer Deposition Process for Semiconductor Innovation and Manufacturing</title>
+      <link>https://arxiv.org/abs/2612.29634</link>
+      <description>arXiv:2612.29634v1 Announce Type: new 
+Abstract: Atomic layer deposition (ALD) enables conformal thin film growth in advanced semiconductor fabrication, where equipment monitoring and maintenance ensure atomic-scale precision and consistency. In shared cleanrooms, however, monitoring tool health and predicting outcomes are challenging because single tools run diverse recipes, users, materials, and conditions with scarce fault labels. We present ALDTwin, a hybrid physics-based and data-driven digital twin with an LLM agent-coordinated workflow for weakly labeled ALD monitoring. It distinguishes intentional recipe-induced chamber conditioning from unintended equipment changes - drift, contamination and malfunctions. Using sensor data from a shared lab-scale ALD tool, the LLM agent coordinates data preparation and qualification before invoking simulation and anomaly models. Validated logs become process-relevant features, and an authoritative monitoring layer evaluates tool state, run completeness and data quality. Forty-four metrics are compared against adaptive recipe-specific baselines to suppress expected recipe variation and isolate equipment deviations. Qualified runs enter physics-based feature-scale simulation to estimate deposition outcomes; incomplete or abnormal runs bypass simulation but stay in longitudinal tracking, with abnormal runs escalated for engineer inspection. In parallel, two LSTM autoencoders detect abrupt deviations in multivariate sensor traces and gradual cross-run drift from process metrics. Metric-based anomaly scores feed a Kalman forecasting layer to project near-term tool behavior. By separating probabilistic LLM coordination from deterministic qualification and physics-based evaluation, ALDTwin integrates safeguards, unsupervised learning, simulation, and forecasting in an interpretable, self-verifying framework for trustworthy monitoring.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.29634v1</guid>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Jainil Dharmil Shah, Shao-Heng Yang, Xinyu Jia, Rishi Parikh, Shantanu Gupta, Vijay Gupta, Aditya Balu, Janhavi Giri, Gaurav Thareja, Santi Adavani, Zhihong Chen</dc:creator>
+    </item>
+    <item>
+      <title>SPX: Shared-Pole Exponential Operators for GPU-Native Full-Chip Dynamic IR Drop and ECO</title>
+      <link>https://arxiv.org/abs/2612.29878</link>
+      <description>arXiv:2612.29878v1 Announce Type: new 
+Abstract: Dynamic IR-drop analysis is still a time-stepping computation: a backward-Euler or trapezoidal transient performs thousands of dependent sparse triangular solves, which neither scales on GPUs nor amortizes across the many runs of an ECO loop. We observe that the power delivery network is a linear time-invariant system whose memory is short compared with a transient and whose transfer function separates into a few time constants shared by all source--readout pairs. We present SPX, a shared-pole exponential operator that keeps the spatial dimension and compresses time into a small set of real poles. Each current source carries one scalar state per pole that is propagated in closed form between waveform breakpoints; all readouts then follow from dense, batched matrix products, with no sparse solve at run time and constant time depth. Making this representation work on real grids requires three numerical ingredients: poles fitted by vector fitting on imaginary-axis samples, an orthonormal state basis that removes the cancellation between near-collinear pole states, and block low-rank storage with a derived FP16/FP32 precision rule. ECOs are handled by exact low-rank corrections at the frequency samples. On twelve designs from 51k to 2.66M nodes, including the IBM RLC grids, and against fifteen baseline solvers and two commercial tools at their standard settings, SPX on one GPU computes a full-chip transient in 24 ms--1.3 s with 0.005--9 microV maximum error. It is 5--71 times faster than a sparse direct GPU solver and 6.6--315 times faster than a multi-threaded CPU trapezoidal solver, while being 2--7,400 times more accurate than both. The only baseline that reaches its accuracy is 226--25,930 times slower. In 90-ECO sessions, incremental SPX passes every ECO on 8 of the 12 designs (80--96% on the rest) and is 61--3,825 times faster than the fastest baseline that passes all of them.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.29878v1</guid>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Junlang Huang, Hao Chen</dc:creator>
+    </item>
+    <item>
+      <title>When Does Amortized Inference Beat Classical Estimation? A Local-Information Account for Stochastic Differential Equations</title>
+      <link>https://arxiv.org/abs/2612.30093</link>
+      <description>arXiv:2612.30093v1 Announce Type: new 
+Abstract: When should an amortized neural estimator of the drift \(f\) and diffusion \(\sigma\) of a stochastic differential equation (SDE) outperform the classical Kramers-Moyal (KM) estimators it implicitly competes with? We give a local-information answer. In a neighbourhood containing \(n\) transitions, the best unbiased squared relative error is \(1/(\rho n)\) for \(f\) but \(1/(2n)\) for \(\sigma\), where \(\rho = f^2 \Delta t/\sigma^2\) is the per-step drift signal-to-noise ratio (median \(\approx 0.008\) in our corpus), making drift two orders of magnitude more information-starved. An observation-noise ratio \(\kappa\) also limits the information available for diffusion estimation. A shrinkage argument predicts when a learned prior helps: for drift, always; for diffusion, only under noise. A model aligned with this structure (a moment-field encoder over pooled KM statistics with locality-biased polynomial experts) confirms every prediction we could test: it outperforms every usable classical estimator on drift (seen-family error 0.603 to 0.232, below even a truth-tuned kernel), loses to kernel regression on clean diffusion, and achieves an error of 0.282 on noisy diffusion, where corrected classical estimators remain near 1.4 and the learned baseline FIM-SDE reaches 0.399. A bias-variance bin law extends this account to dimensions \(d=2,3\), where diffusion becomes information-starved even without noise and the network outperforms classical estimators on both fields, although FIM-SDE retains a small advantage on diffusion at \(d=3\).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.30093v1</guid>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Arnav Agarwal, Manikandan Padmanaban, Jagabondhu Hazra</dc:creator>
+    </item>
+    <item>
+      <title>Black-box and grey-box models for wastewater inflow time series forecasting</title>
+      <link>https://arxiv.org/abs/2612.30716</link>
+      <description>arXiv:2612.30716v1 Announce Type: new 
+Abstract: Forecasting inflow volume and composition at wastewater treatment plants (WWTPs) is essential for effective and reliable process optimization. Due to frequent sharp fluctuations in inflow time series, especially after heavy rainfall events, wastewater inflow and composition prediction remains a challenging task. We propose two data-driven models for day-ahead (36-hour) forecasts and compare their prediction performance. The models were trained and evaluated on data from two WWTPs in Germany. A systematic comparison of the models is conducted using error-based metrics and performance criteria, such as interpretability. The first model, a black-box Feed Forward Neural Network, has high flexibility, which leads to good forecast accuracy, especially in the long term. The second model, a grey-box Generalized Additive Model for Location Scale and Shape, has high interpretability, is especially accurate in the short term and produces probabilistic forecasts. The models were developed for integration into digital twins of the WWTPs, supporting continuous monitoring and real-time proactive management of the plants. The study demonstrates that day-ahead predictions are feasible with both models and provide reliable forecasts under a wide range of weather conditions. For COD, 15-minute time series were reconstructed from weekly measurement data, so the performance results should be interpreted as a feasibility study. Prolonged intense weather conditions were simulated in an exploratory, synthetic stress test to examine model robustness and ability to support critical scenario analysis. While this scenario is based on manufactured data, it suggests the potential of data-driven models for integration into digital twins of complex systems such as WWTPs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.30716v1</guid>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Stefania Trentin, Constantin Heim, Lukas Frank, Marco Mattuschka, Nora Elhaus, Alexander Popp, Max von Danwitz</dc:creator>
+    </item>
+    <item>
+      <title>Embodied Services: A Critical Review of Commitments, Computation, and Verification in Physical Space</title>
+      <link>https://arxiv.org/abs/2612.30828</link>
+      <description>arXiv:2612.30828v1 Announce Type: new 
+Abstract: A customer commissioning an embodied service delegates decisions about physical sensing or action to a provider. Even when two providers meet the same specification, replacing one with the other can interrupt the next operation. This critical review examines how such dependencies arise across service computing, robotics, and computing systems. We classify commitments by the outcome owed to the recipient, distinguishing observation, state attainment, and state maintenance, and by the discretion granted over the means of delivery. For each commitment, we examine whether the provider can fulfill it, whether the receiver can continue after fulfillment, and whether an observer can verify the outcome. These questions assign different values to the same information. A single grasp may work for every permissible pose even when the record leaves the supplier's performance unresolved. Conversely, an image that establishes compliance at release may reveal little about the pose at pickup. We trace how motion, computation, and communication affect these distinctions. A proposed thermal source location service illustrates how spatial representations and predictive world models guide the acquisition of evidence under a deadline. Reanalyses of published results show how acceptance criteria, delivery units, and demand affect policy choice. With equal weights on opening and closing a drawer, the policy selected in simulation scored 69\% on hardware, compared with 86\% for the best of six fixed policies in the same hardware evaluation. We identify the evidence needed to distinguish improved performance on existing orders from an expansion of the services a provider can offer.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.30828v1</guid>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Hailiang Zhao, Wenzhuo Qian, Ziqi Wang, Zhiwei Ling, Xiang Ao, Jianwei Yin, Shuiguang Deng</dc:creator>
+    </item>
+    <item>
+      <title>Agent-based transport model of Switzerland: A fully automated pipeline based on eqasim and MATSim</title>
+      <link>https://arxiv.org/abs/2612.29648</link>
+      <description>arXiv:2612.29648v1 Announce Type: cross 
+Abstract: In this paper, we present a new open source adaptation of the eqasim pipeline for Switzerland, enabling the generation of a synthetic population and corresponding travel demand, its integration with MATSim, and subsequent calibration procedures to ensure a multi criteria goodness of fit. Building on an earlier implementation, we introduce several major improvements across all stages of the pipeline, including the incorporation of new data sources, enhanced modeling approaches, improved accuracy, forecasting capabilities, and automated calibration.
+  In subsequent steps, the developed methodology will be applied to build region specific agent based transport models for Switzerland in collaboration with cantonal authorities, public transport operators, and cities, thereby directly linking state of the art methods with practical planning needs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.29648v1</guid>
+      <category>cs.MA</category>
+      <category>cs.CE</category>
+      <category>cs.CY</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Abdelkader Dib, Aurore Sallard, Milos Balac</dc:creator>
+    </item>
+    <item>
+      <title>The Verified Limit Order Book: Formal Proofs, New-Zero Extraction Tax, and Asynchronous Shells for Market Simulation</title>
+      <link>https://arxiv.org/abs/2612.29770</link>
+      <description>arXiv:2612.29770v1 Announce Type: cross 
+Abstract: Errors in limit order book reconstruction, such as stale queue positions or incorrect cached volumes, can distort simulated fills. We present the Verified Market Simulator (VMS), a formally verified engine that reconstructs the book and tracks the queue position of every resting order from historical order-by-order data. The engine is developed in Rocq and extracted to OCaml 5. We prove that its size-augmented AVL queues refine a functional list specification over whole message traces, with identical queue-position deltas. The proofs establish book-invariant preservation and price-level time priority. A verified runtime guard rejects invalid messages. The Rocq proofs are axiom-free. Extraction relies on trusted mappings to native OCaml primitives. On a full-depth AAPL trace of 5.58 million messages, the extracted tree engine produced bit-for-bit identical books and used 0.98 times the CPU time of a hand-written OCaml engine with the same design. Extraction added 6-8% to the list engine's CPU time, and the runtime guard added 29% to the extracted tree engine's CPU time. The unguarded extracted tree engine used 0.88 times the CPU time of the fastest correct hand-written list engine on the same trace. The results distinguish code-generation overhead from the costs of input validation and the gains from replacing linear queue scans with logarithmic tree operations.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.29770v1</guid>
+      <category>q-fin.TR</category>
+      <category>cs.CE</category>
+      <category>cs.LO</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Alexander Litchev, Michael Okeke, Maksymilian Sieklinksi, Nick Firoozye, Philip Treleaven</dc:creator>
+    </item>
+    <item>
+      <title>ForgeLM: a solver-grounded language model for steel frame design</title>
+      <link>https://arxiv.org/abs/2612.29850</link>
+      <description>arXiv:2612.29850v1 Announce Type: cross 
+Abstract: Language-model design agents can return a structural design that fails the code check with no sign that it does. Borrowing the world-model idea from model-based reinforcement learning, we fine-tune an 8B language model on finite-element results to predict, before any analysis, whether a planar steel frame under one load combination passes the code check, which provisions it fails and which member governs. We test this checker in two roles on a benchmark of 479 problems over four design tasks, which will be released with the finite-element engine. As a reviewer of a general-purpose language model's designs, it raises the share delivered compliant on every task, by 12 to 28 percentage points. As the acceptance test of a search that removes steel without any solver result, it returns frames lighter than direct generation and nearer an optimiser reference weight, at some loss of compliance. The checker's predictions stay calibrated inside a measured range of the training distribution; beyond it, the checker still ranks designs but its predicted utilisations lose calibration. A learned code check can thus screen designs while they are formed, with the solver confirming the final design once.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.29850v1</guid>
+      <category>cs.LG</category>
+      <category>cs.CE</category>
+      <category>cs.CL</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Mingyu Li, Ruda Zhang</dc:creator>
+    </item>
+    <item>
+      <title>Numerical Sensitivities for Supersonic Flows Around Blunt Bodies</title>
+      <link>https://arxiv.org/abs/2612.30372</link>
+      <description>arXiv:2612.30372v1 Announce Type: cross 
+Abstract: We continue the development of an algorithmic differentiation framework for computing the parameter sensitivities of solutions to hyperbolic partial differential equations. The main difficulty (and source of interest) remains the fact that these solutions can develop shocks even when the initial data is smooth; the simple application of algorithmic differentiation to numerical solvers for hyperbolic PDEs cannot capture this behavior. This difficulty is resolved for (systems of) quasi one-dimensional hyperbolic PDEs by applying the calculus of generalized tangent vectors, which explicity includes the position of shocks and their dependence on parameters. In this work, we extend the existing methods to a fully two-dimensional stationary flow governed by the inviscid Euler equations and show that the computed sensitivities exhibit the expected second-order accuracy. We combine the computation of generalized tangent vectors with both a simple and a state-of-the-art finite volume solver to show that the method does not depend on a specific solver implementation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.30372v1</guid>
+      <category>math.NA</category>
+      <category>cs.CE</category>
+      <category>cs.MS</category>
+      <category>cs.NA</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Alexander Fleming, Michael Herty, Soji Jacob, Dominik Krug, Matthias Meinke, Siegfried M\"uller, Uwe Naumann, Wolfgang Schr\"oder</dc:creator>
+    </item>
+    <item>
+      <title>Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents</title>
+      <link>https://arxiv.org/abs/2612.30413</link>
+      <description>arXiv:2612.30413v1 Announce Type: cross 
+Abstract: LLM doctors are increasingly popular due to their accessibility, speed and low cost. However, most benchmarks evaluating them are exam-style MCQs - where the full case history is available ab initio and 4 options are provided. Whereas, in the real clinics, patients arrive with an initial complaint, and clinicians ask questions to uncover key case information to make a diagnosis i.e. a multi-turn conversation. Several works examine the drop in performance from exam-style benchmarks to realistic multi-turn settings without 4 answer choices (i.e. free text evaluation). Recently, Multi-agent clinical LLM frameworks, which mimic a hospital -- with various agents specializing in different fields of medicine -- have emerged as the new standard for LLM medical diagnosis. However, Multi-agent frameworks have only been evaluated on exam-style benchmarks. Remedying this, we measure the deterioration of single and multi-agents when switching from these benchmarks to the realistic multi-turn free text setup across $1{,}389$ cases ($1{,}269$ MedQA and $120$ NEJM). Importantly, both frameworks are given the same limit on the number of questions they can ask. On MedQA, single-agent frameworks drop from $85.0\%$ to $39.8\%$, multi-agents drop from $84.6\%$ to $46.4\%$. This reduction in deterioration is backed by the higher fraction of patient facts uncovered through conversations. While the gap has reduced in multi-agent frameworks, it is still significant. To this end, we propose techniques including better architectures (the hub) and applying post-training techniques through GRPO-RLVR (left for future work) to improve the doctor's question asking abilities.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.30413v1</guid>
+      <category>cs.CL</category>
+      <category>cs.AI</category>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Aniruddha Mukherjee, Adithya Ubaradka, Hrishikesh Haritas</dc:creator>
+    </item>
+    <item>
+      <title>AlphaResearch: A Self-Evolving Agentic Approach for Alpha Mining and Optimization</title>
+      <link>https://arxiv.org/abs/2612.30481</link>
+      <description>arXiv:2612.30481v1 Announce Type: cross 
+Abstract: Automated alpha mining aims to extract predictive signals from noisy, nonstationary financial data. However, existing frameworks primarily focus on guiding factor search directions while struggling to systematically refine accumulated factor libraries or evolve the mining methodology itself. To address this limitation, we propose AlphaResearch, a self-evolving agentic apapproach that integrates automated factor discovery with feedback-guided factor refinement. The first stage constructs a parent-factor library through hypothesis generation, factor evaluation, trajectory evolution, and knowledge accumulation. The second stage employs Pairwise Factor Feedback Refinement (PFFR), which shifts the focus from factor-level selection toward modification-level feedback. By generating localized modifications of existing factors and evaluating the resulting child factors relative to their parents under a unified protocol, PFFR associates specific modifications with changes in predictive performance. Successful modification patterns and failure experiences are progressively distilled into reusable natural language refinement skills that guide subsequent factor optimization. A validation-based selection mechanism identifies the skill used for final refinement without updating the underlying language model parameters. We evaluate AlphaResearch against 16 baselines on the CSI300, CSI500, and CSI800 stock universes within the Chinese A-share market, considering both predictive quality and downstream strategy performance, where AlphaResearch achieves the best overall performance with annualized returns of 4.87%, 10.96%, and 10.21%, respectively. Ablation studies further confirm that PFFR-driven by pairwise evaluation and experience accumulation -- consistently delivers substantial improvements across all three stock universes.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.30481v1</guid>
+      <category>cs.AI</category>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Zhehao Yin, Yifei Li, Wencheng Wu, Yishuo Zhang, Jie Yan</dc:creator>
+    </item>
+    <item>
+      <title>GO-KGC: A Family of Compact Open LLMs for Knowledge Graph Extraction from Text</title>
+      <link>https://arxiv.org/abs/2612.31092</link>
+      <description>arXiv:2612.31092v1 Announce Type: cross 
+Abstract: Extracting knowledge from text is central to building and maintaining knowledge graphs. This requires a number of steps ranging from relation extraction to entity linking. However, extraction is challenging in practice because: (1) existing methods can be difficult to use, and usually cover only part of the task, leaving out, for example entity typing or entity linking; (2) many models are tied to a fixed schema; and (3) using frontier LLMs, while flexible, has issues in terms of costs and privacy. To address these challenges, we present GO-KGC, a family of compact open knowledge extraction models and a corresponding pipeline for their usage. GO-KGC can run locally, requiring only 8 GB of memory for the smallest model variant. Importantly, GO-KGC performs the entire knowledge extraction task including entity linking. Additionally, GO-KGC can be used with any input ontology allowing it to be used in different domains. We release the fine-tuned models (8B, 14B, 32B parameters) both full-precision and quantized, the corresponding pipeline, and the GO-KGC dataset. The dataset is an enriched version of the OSKGC dataset containing 10,171 texts with 19,763 triples that are anchored to text along with curated entity links to DBpedia, Wikipedia, and Wikidata. The models reach state-of-the-art performance. For example, on multi-sentence documents, the 4-bit 8B model achieves 87.5 F1 on triple extraction beating the best performing frontier model, Gemini 4 Neon, by 4.9 points.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.31092v1</guid>
+      <category>cs.CL</category>
+      <category>cs.CE</category>
+      <category>cs.DB</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Fina Polat, Ilaria Tiddi, Paul Groth</dc:creator>
+    </item>
+    <item>
+      <title>Invariant Neural Closures for Fiber Orientation: Tensor Structure, Realizability, and Admissible Reconstruction</title>
+      <link>https://arxiv.org/abs/2612.27655</link>
+      <description>arXiv:2612.27655v2 Announce Type: replace 
+Abstract: A neural closure can preserve tensor symmetry, contraction and rotational covariance while predicting moments that no fiber orientation distribution can realize. We analyze an invariant neural closure developed for short-fiber suspensions. It maps two invariants of the second moment to three coefficients of a fourth-order tensor basis. For any network weights, unscaled sigmoid outputs in this representation limit the aligned axial fourth moment to at most $143/175$ and force a negative transverse fourth moment. For a fixed axis of transverse isotropy, the realizable axial fourth moments $k$ at axial second moment $s$ form the interval $s^2\leq k\leq s$. Clipping to this interval gives the closest admissible tensor in Frobenius norm. On a grid of 81 axisymmetric Bingham distributions, the coefficient range alone excludes realizability in 59 cases. The frozen network fails in 65 cases. Projection eliminates these failures and reduces the mean relative Frobenius error from 0.2943 to 0.0390. A projected linear closure achieves 0.0357. Both projections select the same lower bound in 63 cases. These static tests isolate the effect of the physical constraint. A separate analytical calculation shows how the constraint controls the direction of evolution at the boundaries of the axisymmetric state space.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.27655v2</guid>
+      <category>cs.CE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Majid Rahmanov</dc:creator>
+    </item>
+    <item>
+      <title>Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring</title>
+      <link>https://arxiv.org/abs/2612.25928</link>
+      <description>arXiv:2612.25928v3 Announce Type: replace-cross 
+Abstract: Open-ended bioinformatics studies admit multiple defensible conclusions. Evaluating an autonomous research agent must go beyond the final answer to ask whether each claim is backed by a reproducible analysis and by figures traceable to the data. We introduce Codar-Bio-Bench, 20 public-data studies across six omics areas and three task families, with inputs from under a megabyte to more than ten gigabytes. Agents run analyses in a sandbox and submit a report, claim index, figures, and source tables. Our four-signal protocol combines research outcome, source-table figure verification, execution process, and resource efficiency, using task-specific rubrics, error caps, evidence tiers, and log-matched quotations. We compare eight agent systems on one base model with eight base models inside Codar, over configurations sharing a reference. Both comparisons show the same pattern: score spreads are similar; reproducibility and figure legibility are the shared bottlenecks; outcome and execution quality are only weakly coupled; and score thresholds disagree with the evidence requirement in both directions. More tokens do not reliably improve research, and strong scores can hide missing validation. By separating answer quality from supporting evidence, Codar-Bio-Bench evaluates not only what agents conclude, but how far their analyses entitle them to go. This separation makes such failures visible and actionable rather than hiding them in a single aggregate score.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.25928v3</guid>
+      <category>cs.AI</category>
+      <category>cs.CE</category>
+      <category>cs.CL</category>
+      <category>cs.SE</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zhangchi Feng, Yangyifei Luo, Zhuoxiao Yang, Yuen Zeng, Wenhao Fang, Peilin Li, Junye Zhang, Tao Zhou, Chenyang Wang, Chenhui Zhu, Yilin Zhang, Tianyang Gao, Diandian Xin, Yuanyuan Wang, Shenghao Wan, Fanhao Mu, Xingyu Shi, Harry Jiang, Zhixin Cai, Stella Lin, Shichao Wang, Jie Cao, Ray Zhang, Gaowei Fan, Shiqi Gao, Yanling Liao, Yaowei Zheng, Yifan Fu, Yuanlong Yan, Bingmiao Gao, Richong Zhang, Jianxin Li</dc:creator>
+    </item>
   </channel>
 </rss>
