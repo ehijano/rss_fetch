@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.DB updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.DB</link>
+    <description>cs.DB updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.DB" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 06:15:25 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>ReplayKV: Bounded-Replay Long-Context Serving with a Self-Built Index</title>
+      <link>https://arxiv.org/abs/2612.35550</link>
+      <description>arXiv:2612.35550v1 Announce Type: new 
+Abstract: Long-context serving costs memory and compute proportional to context length, although for most queries only a small, query-dependent fraction of the context is relevant. We present ReplayKV, a serving architecture for evidence-shaped long-context workloads (retrieval, tracking, aggregation, multi-hop QA) in which the serving engine indexes its own token stream: one CPU pass computes per-block lexical statistics and looks up semantic tags from a 2.4 MB table distilled offline from an embedding model, so no neural network, vector store, or second model exists in the serving path. At query time, typed operators select a bounded working set of a few thousand tokens; the model attends only to those tokens, making GPU memory independent of context length. The claim is scoped to a better serving architecture for this workload class, not general reasoning over arbitrary long contexts. On official RULER at 128K tokens, ReplayKV scores 95.38 (Qwen2.5-7B), 98.46 (14B), and 100.0 (32B), exceeding dense full-context attention at every scale (by 15.5-27.4 points) and on a held-out family (Llama-3.1-8B: 95.38 vs. 76.36). From 1M to 8M tokens, quality remains 95.0-100.0 (n=5 per task) on a single A100 at a constant 33.4 GB, context lengths where dense attention cannot run on this hardware. Eviction baselines (SnapKV, StreamingLLM) retaining 50x more tokens score 19.1-26.4 on the same data, and an embedding-retrieval pipeline at matched replay budget trails end-to-end while requiring roughly 100x the index size and a second resident model. ReplayKV is implemented as a vLLM plugin and an engine-agnostic proxy for local inference engines. All benchmarks use official data generators; code, runners, configurations, and per-sample artifacts are available at https://github.com/KookiesNKareem/replaykv</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35550v1</guid>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Kareem Fareed</dc:creator>
+    </item>
+    <item>
+      <title>Bridging Common Data Models and AI: A Hybrid Neuro-Symbolic Architecture for Biomedical Interoperability</title>
+      <link>https://arxiv.org/abs/2612.35554</link>
+      <description>arXiv:2612.35554v1 Announce Type: new 
+Abstract: Biomedical interoperability is commonly pursued by transforming heterogeneous data into common data elements, controlled terminologies, ontologies, or common data models. These schema-first approaches remain indispensable for reproducible analysis, regulatory reporting, and explicit provenance, but they require costly early commitment to shared definitions and often lag behind rapidly changing, multimodal data. Modern representation models, large language models, retrieval-augmented generation, vector indexes, and knowledge graphs support a complementary form of semantic interoperability where candidate correspondences and relevant records are identified at query time rather than exhaustively encoded before use. This article develops a rigorous hybrid framework for that transition. The framework distinguishes discoverability, semantic comparability, statistical comparability, and decision-grade reproducibility; formalizes data-element descriptions, probabilistic mapping relations, transformation rules, calibrated abstention, and hybrid retrieval; and separates federated search, federated statistical analysis, and federated model training. A reference architecture combines immutable source data, a minimal typed anchor, a semantic representation layer, an auditable mapping registry, policy-aware query planning, site-local execution, and protected aggregation. The framework does not treat vector proximity or language-model output as proof of semantic equivalence. Instead, AI components generate and rank hypotheses that must satisfy datatype, unit, value-domain, temporal, population, and provenance constraints and must be validated at the level required by the intended use. This architecture provides a viable alternative to universal up-front harmonization for discovery and data onboarding while preserving structured models wherever exact semantics, estimands, and auditability are required.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35554v1</guid>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Ivo D. Dinov, Simeone Marino</dc:creator>
+    </item>
+    <item>
+      <title>MACS: One SSD, Many Places to Compute</title>
+      <link>https://arxiv.org/abs/2612.35765</link>
+      <description>arXiv:2612.35765v1 Announce Type: new 
+Abstract: Modern SSDs rely on proprietary controllers that manage data transfers between the host and flash memory. Storage vendors design these controllers' hardware and firmware to meet performance, endurance, and cost objectives, drawing on a generic understanding of how applications use the device. This design, of course, leaves the device's internal behavior immutable. What if, instead, cloud providers and data-system designers could reprogram these controllers to meet the specific requirements of their applications? What if, beyond managing storage on their behalf, the device could also execute portions of those applications?
+  This paper presents a vision for a computational SSD architecture that enables this degree of device customization and near-data processing. Unlike prior approaches that offload processing to a single site, the architecture distributes it across several sites in the SSD. We call it the Multi-site Architecture for Computational SSDs (MACS). Each site represents an intermediate step along the data path between flash memory and the host, presenting a distinct opportunity to manipulate data at that stage. We explain why we selected these sites, how to dimension each to keep pace with the data, and what we learned from our early implementations. We then outline the research agenda for advancing MACS and discuss its potential to change how data-intensive systems interact with storage devices.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35765v1</guid>
+      <category>cs.DB</category>
+      <category>cs.AR</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Alberto Lerner, Philippe Bonnet, Kibin Park, Sangjin Lee</dc:creator>
+    </item>
+    <item>
+      <title>High-Value Compact Region Discovery via Center-of-Mass-Guided Adaptive Search</title>
+      <link>https://arxiv.org/abs/2612.35822</link>
+      <description>arXiv:2612.35822v1 Announce Type: new 
+Abstract: Scientific data from weather radar, brain imaging, and molecular-cloud observations are commonly represented as three-dimensional scalar fields, where voxel values represent quantities such as radar reflectivity, functional correlation, and emission intensity. The region discovery problem involves identifying high-valued, spatially connected, and geometrically compact voxel regions of arbitrary sizes. We formulate region discovery as a set optimization problem that balances total voxel value and geometric compactness. We propose Frontier-CoM, which combines voxel values with scale-compensated center-of-mass (CoM) displacement into a local gain that guides the addition of neighboring voxels and determines when region growth stops. The method incrementally updates the CoM as voxels are added, enabling constant-time scoring of each neighboring voxel. We establish theoretical guarantees for adaptive stopping and analyze solution quality. Experiments on synthetic data show that Frontier-CoM accurately recovers ground-truth region sizes and achieves comparable solution quality with orders-of-magnitude speedups over fixed-size optimization baselines. A brain imaging case study demonstrates that Frontier-CoM discovers neuroscientifically meaningful regions.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35822v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Xingzhong Fan, Fatemeh Nargesian, Nikolaus Augsten</dc:creator>
+    </item>
+    <item>
+      <title>The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation</title>
+      <link>https://arxiv.org/abs/2612.35915</link>
+      <description>arXiv:2612.35915v1 Announce Type: new 
+Abstract: The ever-growing volumes of unstructured data, often associated with different modalities, necessitate efficient management of such data. Traditional relational databases are not well-suited for managing and querying multi-modal unstructured data. Advances in Large Language Model (LLM) have ushered in a new paradigm that enables natural language processing tasks on unstructured text. Since LLMs are susceptible to `hallucination', Retrieval Augmented Generation (RAG) guided by vector indexes has emerged as a key enabler for LLM oriented data analysis. Consequently, several specialized vector database systems have been proposed. However, maintaining different data systems for different data tasks is fraught with challenges. A unified vector-relational database can offer the best of both worlds and hence may be preferable over custom solutions. Although vector-relational databases, based on vector extensions, have been introduced recently, their functionalities and performance vary widely. Recent innovations in LLMs technology have led to Vision-Language Models (VLMs) that can incorporate visual inputs. This has opened up new possibilities for analyzing multimedia data, besides text, through multi-modal retrieval. In this paper, we present a multi-faceted and systematic experimental evaluation of VLM supported multi-modal RAG search with two open-source vector-relational databases. For our experimental analysis, we utilize an AI-assisted personalized nutrition application that we have developed, as well as a synthetic dataset with different data volumes to evaluate the scalability. Our study reveals several interesting findings and a few issues with existing systems, and it points to some future research directions.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35915v1</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <category>cs.IR</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Suchitra Roy, Suprio Ray</dc:creator>
+    </item>
+    <item>
+      <title>CloudDBOpsBench: Fine-Grained Process Evaluation of Agents for Cloud Database Operations</title>
+      <link>https://arxiv.org/abs/2612.36383</link>
+      <description>arXiv:2612.36383v1 Announce Type: new 
+Abstract: Evaluating agents for cloud database operations requires both realistic cloud-service tasks and fine-grained assessment of their execution processes. However, existing interactive benchmarks primarily focus on DBMS-level operations and end-to-end outcomes, leaving cloud-specific operations and step-level capabilities insufficiently evaluated. To address these limitations, we present CloudDBOpsBench, an interactive benchmark comprising 975 tasks across six cloud database products, covering 23 anomaly categories and six operational assistance domains. CloudDBOpsBench transforms real-world operational scenarios into executable tasks while preserving essential operational mechanisms and diagnostic evidence. For fine-grained evaluation, it constructs multi-path step-level references from expert annotations and diverse agent traces, and attributes execution events to task-critical steps, enabling step-level assessment through programmatic verification and LLM-based judgment. Experiments show that (1) agents often understand tasks but fail to complete them, (2) this gap varies across cloud database products, and (3) even successful agents may violate safety constraints or make unsupported claims.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36383v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zhaoyan Hong, Zhenghao Ding, Junhao Lan, Xinwei Yu, Xinyi Zhang, Shuang Liu, Shuangqiao Wu, Wei Lu, Yun Luo, Xiaoyong Du</dc:creator>
+    </item>
+    <item>
+      <title>Co-Versioned Audit Inverse Views: Keeping Data and Measurement Semantics in One Snapshot</title>
+      <link>https://arxiv.org/abs/2612.36642</link>
+      <description>arXiv:2612.36642v1 Announce Type: new 
+Abstract: A historical analytic answer can preserve yesterday's records yet silently reinterpret them with today's measurement model. We call this requirement the \emph{semantic snapshot invariant}: data and the operator giving them meaning must resolve at one system-time cutoff. We instantiate this principle as a \emph{co-versioned audit inverse view} (\VAIV) for latent measurements. Anchors compile measurement semantics into a versioned catalog; typed data and structured catalog changes compile to exact physical deltas, with rebuild as fallback. For any fixed cutoff, replay is deterministic; live histories converge after receiving the same revisions. Across 2,400 controlled orders, \VAIV has zero violations and maximum discrepancy $2.22\times10^{-16}$. At 64 coordinates, validated-catalog numerical migration kernels are $19.42\times$ and $2.58\times$ faster than rebuild for parameter and rank-one changes. Stress tests remain certified through condition number $10^7$; at $10^9$ the certificate rejects explicit-inverse service while Cholesky remains accurate. An injected lifecycle over BPI Challenge 2018 values verifies all evidence transitions without presenting injected revisions as source events.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36642v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yusen Wu, Xiaotie Deng</dc:creator>
+    </item>
+    <item>
+      <title>Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers</title>
+      <link>https://arxiv.org/abs/2612.36815</link>
+      <description>arXiv:2612.36815v1 Announce Type: new 
+Abstract: Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple database systems (i.e. polyglot persistence systems). In particular, we propose to handle the storage and processing of long-term memories with five database paradigms, including knowledge graph databases, multi-model databases, spatiotemporal databases, probabilistic databases, and streaming databases. There are six tasks for long-term memory management, including consolidation, indexing, updating, compression, forgetting and retrieval. We discuss how to solve these six challenges of long-term memory with the five database systems. This tutorial will demonstrate two systems to show how to develop a polyglot database system to implement long-term memory. The tutorial targets researchers and practitioners who are interested in the synergy between AI agent memory and data management.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36815v1</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yu Wang, Bowen Qin, Xinle Wu, Yao Lu, Jiaheng Lu</dc:creator>
+    </item>
+    <item>
+      <title>HIG: A Balanced Hierarchical IVF Index for Efficient Range-Filtered Vector Search</title>
+      <link>https://arxiv.org/abs/2612.37231</link>
+      <description>arXiv:2612.37231v1 Announce Type: new 
+Abstract: Filtered vector search has become a fundamental capability in modern retrieval systems, as many applications need to combine semantic nearest-neighbor search with structured constraints. Applications such as online product search and RAG systems require vector indexes to serve metadata-filtered queries while incorporating incremental data. Existing hybrid indexes, however, cannot balance query performance and update throughput on such evolving workloads. To address this challenge, we propose HIG, a dynamically updatable index that augments a two-level IVF hierarchy with portal centroid graph refinement, enabling cross-partition routing repair under a fixed probing budget without vector-level graph maintenance. To quantify the query-update trade-off, we introduce the matched-recall Query-Update Geometric Mean (QUGM) as a unified metric for evaluating query-update efficiency. Experiments show that HIG achieves the highest trade-off across all three evaluated datasets, demonstrating the best overall balance between query and update performance.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37231v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Sangqi Zhang, Liwei Wang, Shuhao Zhang, Yujie Shu, Qing Xie, Zhiyong Peng</dc:creator>
+    </item>
+    <item>
+      <title>Efficient Datalog Processing in Recursive SQL</title>
+      <link>https://arxiv.org/abs/2612.37274</link>
+      <description>arXiv:2612.37274v1 Announce Type: new 
+Abstract: Datalog's concise, rule-based syntax makes it a natural fit for fixed-point problems such as graph analytics and static program analysis. SQL also offers fixed-point evaluation, without the concise syntax but with the advantage of decades of query optimization that make evaluation efficient in practice. Yet advanced analyses require advanced forms of recursion: points-to analysis, context-free language reachability, and ontology reasoning rely on non-linear recursion, where a recursive relation is joined with itself, and on mutual recursion, where several relations are defined in terms of each other. Most SQL engines reject mutually-recursive queries and evaluate the recursive step against a working table with only the delta, tuples derived in the previous iteration, which fails for non-linear queries because they require the accumulated relation that contains every tuple derived so far. Existing Datalog-to-SQL compilers therefore either stop at the linear fragment, restricting the set of analyses that can be executed, or drive the fixed point from outside the engine, hiding the full fixed-point computation from the query optimizer.
+  This paper proposes SNaQL, a compiler that unlocks non-linear and mutually-recursive queries on unmodified engines by compiling Datalog with stratified negation into a single SQL query. SNaQL expands each rule into its semi-naive variant, fuses each mutually recursive group into one relation, and provides three encodings that make the accumulated relation available alongside the delta. On eight workloads of four non-linear programs, SNaQL on Umbra outperforms the state-of-the-art Datalog engine Souffl\'e on every workload, by geometric means of 3.83x over its default schedule, with speedups up to 18.35x. Its portable encodings run on Hyper and PostgreSQL. SNaQL thus makes relational engines competitive with dedicated Datalog engines.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37274v1</guid>
+      <category>cs.DB</category>
+      <category>cs.PL</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Amir Shaikhha, Anna Herlihy, Hung Ngo</dc:creator>
+    </item>
+    <item>
+      <title>Set-Circuits: A Unifying Perspective on Factorised Representations</title>
+      <link>https://arxiv.org/abs/2612.37541</link>
+      <description>arXiv:2612.37541v1 Announce Type: new 
+Abstract: Factorised representations for different data models have been intensively studied over the last decades and have underpinned several results in enumerating and counting query results. Important examples include factorised databases, DNNF circuits, Path Multiset Representations and Enumerable Compact Sets. On the surface, these representation formats look very different. They all share a circuit-like structure but it is unclear how to compare their properties, how algorithms developed for one setting carry over to another, and how to translate succinctness results between them. In this work, we present a new unifying algebraic framework, called set-circuits, that allows us to view all previous proposals for factorised representations in database theory through the same lens. We show through several examples that set-circuits generalise many previous approaches and naturally leads us to introduce new variants of factorised representations. Through set-circuits, we can study these previous representations together, while also isolating the important properties which distinguish representation formats. For example, we are able to study the computational complexity of the emptiness, membership, enumeration, and counting problems in a unified way. Although most of these problems are hard in general, we pinpoint concrete examples where they become tractable. For overcoming this hardness barrier, we take inspiration from knowledge compilation and distinguish general subclasses of set circuits in which counting and enumeration problems become tractable. Furthermore, we can leverage succinctness results from knowledge compilation and factorised databases to general subclasses of set-circuits, and even generalise these techniques to prove new succinctness results. Together, this provides a unifying perspective on factorised representation in databases and opens several questions for future work.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37541v1</guid>
+      <category>cs.DB</category>
+      <category>cs.DS</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Cristian Riveros, Harry Vinall-Smeeth</dc:creator>
+    </item>
+    <item>
+      <title>FRESCO: Evaluating Authorization Freshness Across Independently Committing Systems in Banking and Insurance</title>
+      <link>https://arxiv.org/abs/2612.35541</link>
+      <description>arXiv:2612.35541v1 Announce Type: cross 
+Abstract: Banking and insurance workflows often verify authorization evidence in one system and commit business effects in another. When the two systems commit independently, evidence may change after verification, so stale decisions can still reach the ledger. Withdrawn payment consents, retroactive device-assignment corrections, and late sensor readings each impose different temporal rules. Prior authorization-consistency work does not compare enforcement strategies under these conditions. This paper introduces FRESCO (Freshness Evaluation of Strategies at Commit), which evaluates synchronous reads, pushed invalidation with a freshness limit, expiring leases, and a writer-side fence. A bitemporal reference checker scores each action against the evidence known at commit and the history known after correction. A Linux testbed ran 4,860 paired trials with 583,200 offered actions under delay, reordering, partition, and clock offset. During partition, the fence completed the most actions but recorded 1.58% stale commits, against 0.31% for synchronous reads. Extending the lease budget from 50 to 200 ms raised stale commits about 4.5-fold. Reconciliation applied all 4,387 expected adjustments without error. For payment initiation, synchronous reads and pushed invalidation reduced stale commits but did not eliminate them, while retroactive domains require reconciliation regardless of strategy. Code and data are available at https://github.com/joyjitroy/FRESCO.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35541v1</guid>
+      <category>cs.SE</category>
+      <category>cs.AI</category>
+      <category>cs.CR</category>
+      <category>cs.DB</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/publicdomain/zero/1.0/</dc:rights>
+      <dc:creator>Manjari Mettu, Sathiesh Veera, Joyjit Roy</dc:creator>
+    </item>
+    <item>
+      <title>Towards a Broad View on Meaningful Data Context for Agentic AI</title>
+      <link>https://arxiv.org/abs/2612.35735</link>
+      <description>arXiv:2612.35735v1 Announce Type: cross 
+Abstract: Large Language Models have introduced powerful capabilities for developing AI agents that are able to reason and operate autonomously. However, they also come with non-deterministic, unpredictable and hallucinatory behavior and do not have knowledge of the specific data sources or of other characteristics of the organizational setting. This study introduces a broad perspective on meaningful data-related context that grounds AI agents in the setting they operate in. The theoretical view features three levels of data context, namely 1) raw data, 2) metadata and prepped data, and 3) contextualized data. In addition, three context management patterns are introduced, i.e. the top-down, bottom-up and self-managed patterns.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35735v1</guid>
+      <category>cs.AI</category>
+      <category>cs.DB</category>
+      <category>cs.IR</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ralph Foorthuis</dc:creator>
+    </item>
+    <item>
+      <title>Efficient On-Device Vector Retrieval with Matryoshka Adaptive Dimension</title>
+      <link>https://arxiv.org/abs/2612.36185</link>
+      <description>arXiv:2612.36185v1 Announce Type: cross 
+Abstract: Personal on-device agents continuously accumulate embeddings that outgrow mobile DRAM, forcing approximate nearest neighbor search (ANNS) onto flash storage. Storage I/O dominates latency and exposes a fundamental tension between online adaptivity and flash efficiency: prior systems either lock reads to full vectors and static budgets, or use fine-grained pruning that fails to yield flash speedups. We observe that Matryoshka Representation Learning bridges this gap through progressive nested levels aligned with flash blocks. We present \textsc{MAD-ANNS}, an on-device ANNS engine co-designing prefix-guided progressive search, combining prefix-only navigation, calibrated cross-level early stopping and staged reranking, and decoupled residual refinement, with a flash-aligned runtime featuring graph-ordered tiered storage, stage-aware prefetching, and shared caching with cross-query reuse. Across mobile and desktop platforms, \textsc{MAD-ANNS} reduces latency by up to $7.36\times$ over widely-adopted systems at matched recall and DRAM budgets.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36185v1</guid>
+      <category>cs.AR</category>
+      <category>cs.DB</category>
+      <category>cs.DC</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Maoliang Li, Zimo Guo, Jiayu Chen, Hailong Zou, Zihao Zheng, Chenren Xu, Xiang Chen</dc:creator>
+    </item>
+    <item>
+      <title>BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation</title>
+      <link>https://arxiv.org/abs/2612.36467</link>
+      <description>arXiv:2612.36467v1 Announce Type: cross 
+Abstract: From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution-grounded data curation and training. We propose BridgeSQL, a pipeline-agnostic, execution-grounded framework for data curation designed as a downstream stage of from-scratch synthesis pipelines. BridgeSQL introduces two core mechanisms: (1) Code-Driven Database Population, which transforms empty schemas into realistic, large-scale databases via LLM-generated code, and (2) Execution-Grounded Peer Review, which uses multi-model agreement over execution results to screen candidates and construct training targets. The resulting curated datasets naturally support both Supervised Fine-Tuning and Reinforcement Learning from Verifiable Rewards. Using the same SFT recipe on a 7B model, BridgeSQL-48k achieves 60.1% average execution accuracy across seven cross-domain benchmarks, surpassing the 58.2% achieved by SynSQL-2.5M; GRPO-based RLVR further raises its performance to 61.7%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36467v1</guid>
+      <category>cs.CL</category>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yin Zhu, Yifu Liu, Teng Cao, Bin Yang</dc:creator>
+    </item>
+    <item>
+      <title>decdnnfrs: A Framework for Querying d-DNNF</title>
+      <link>https://arxiv.org/abs/2612.37156</link>
+      <description>arXiv:2612.37156v1 Announce Type: cross 
+Abstract: Industrial automated reasoning demands the rapid, repeated extraction of insights from complex formulas. Knowledge compilation into the Deterministic Decomposable Negation Normal Form (d-DNNF) addresses this by shifting the computational effort to an offline phase, after which many natively intractable tasks become polynomial-time operations. We present decdnnfrs, a performant framework for executing advanced reasoning queries directly on d-DNNF circuits. The library provides unified support for Satisfiability, Model Counting, Disjoint Model Enumeration, Direct Access, and Uniform Sampling. Crucially, decdnnfrs handles dynamic contexts through implicit conditioning via weight propagation, avoiding the computational overhead of explicit graph modification. It also incorporates dynamic smoothness tracking to maintain a compact memory footprint. This article is the extended journal version of a tool paper presented at SAT 2026, which we extend in two directions. First, we present a parallel model enumeration algorithm, in which threads repeatedly claim batches of consecutive model indices, jump to the first model of their batch through a direct access query, and enumerate the remainder of the batch sequentially. Second, we generalize the counting engine to weighted model counting and, more broadly, to the evaluation of d-DNNF circuits over commutative semirings, while preserving both implicit conditioning and dynamic smoothness.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37156v1</guid>
+      <category>cs.PL</category>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jean-Marie Lagniez, Emmanuel Lonca</dc:creator>
+    </item>
+    <item>
+      <title>Multimodal Unstructured Drive (MUDrive)</title>
+      <link>https://arxiv.org/abs/2612.37446</link>
+      <description>arXiv:2612.37446v1 Announce Type: cross 
+Abstract: Research in autonomous driving has largely focused on structured, on-road environments in densely populated urban areas, leaving off-road autonomy comparatively underexplored despite its importance for applications such as search and rescue, agriculture, and defense. Progress in developing solutions for off-road autonomy is heavily constrained by the high cost, safety risks, and limited coverage of real-world off-road data collection, particularly for rare terrain-induced failure cases. To address these challenges, we introduce MUDrive, a large-scale synthetic multimodal dataset for off-road autonomous driving generated in the Unity3D engine. MUDrive provides synchronized data from multiple RGB cameras, LiDAR, GPS, and IMU sensors across hundreds of long-horizon driving sequences spanning seven distinct off-road biomes, including forests, deserts, snow, and savannah environments. Each sequence features continuous changes in weather and lighting, enabling the study of temporal distribution shift and delayed terrain-induced failures. In addition to environmental diversity, MUDrive includes sequence-level annotations for collision events, terrain-induced immobilization, and weather-associated sensor blockages, supporting research in risk-aware planning and robustness evaluation. By combining long-duration temporal coverage, multimodal sensing, and procedurally generated terrain diversity, MUDrive provides a benchmark designed for systematic evaluation of learning-based autonomous driving models in unstructured, safety-critical environments. MUDrive is available at https://doi.org/10.21227/6vyn-cg61.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37446v1</guid>
+      <category>cs.RO</category>
+      <category>cs.DB</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Tim Ross, Julia Boone, Yagiz Doner, Fatemeh Afghah</dc:creator>
+    </item>
+    <item>
+      <title>Compass: SLO-aware Query Planner for Compound AI Serving at Scale</title>
+      <link>https://arxiv.org/abs/2504.16397</link>
+      <description>arXiv:2504.16397v3 Announce Type: replace 
+Abstract: The rise of compound AI serving that integrates multiple operators in a pipeline enables end-user applications such as generative AI-powered meeting companions, autonomous driving, and immersive gaming. These workloads span diverse deployment spaces, from cloud-only queries to edge-assisted ones across infrastructure tiers, often including both within an application. Achieving high service goodput -- i.e., meeting service level objectives (SLOs) for pipeline latency, accuracy, and costs -- requires joint planning of operators' placement, configuration, and resource allocation. However, diverse SLOs, varying runtime environments (e.g., heterogeneous device speeds), and a large volume of queries competing for shared infrastructure explode the planning space, making real-time serving and cost-efficient deployment intractable with existing advances.
+  This paper presents Compass, the first SLO-aware query planner that optimizes large-scale compound AI workloads across diverse deployment spaces. Compass decomposes the many-query, multi-SLO planning problem into tractable subproblems while preserving global decision quality, exploiting plan similarities within and across queries to slash the search steps. It further improves per-step efficiency with a plan profiler that performs selective profiling to achieve high-fidelity performance estimates at a fraction of the profiling cost. At runtime, Compass performs query-plan bipartite matching to maximize SLO goodput under resource contentions. Real-world evaluations show that Compass improves service goodput by 2.4--5.1x, reduces deployment costs by 3.8--4.5x, and accelerates planning by 4.2--10.5x, achieving service responsiveness within seconds and near-optimal decision quality.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2504.16397v3</guid>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Banruo Liu, Wei-Yu Lin, Minghao Fang, Yihan Jiang, Fan Lai</dc:creator>
+    </item>
+  </channel>
+</rss>

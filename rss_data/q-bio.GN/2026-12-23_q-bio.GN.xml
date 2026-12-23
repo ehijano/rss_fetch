@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>q-bio.GN updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/q-bio.GN</link>
+    <description>q-bio.GN updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/q-bio.GN" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 06:15:28 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>isoSeqQC: Improving Accuracy of Long Read Isoform Alignment</title>
+      <link>https://arxiv.org/abs/2612.37442</link>
+      <description>arXiv:2612.37442v1 Announce Type: new 
+Abstract: Long read isoform sequencing promises to open doors to find new transcript structures with a complete account of exon usage. However, technical challenges in read alignment, transcript annotation, and data comparison currently obscure the complex relationships between emerging data and true genetic variability. To overcome these analytical challenges, we have developed new methods to correct read alignments and transcript annotations and tested them in non-model Drosophila. Using change point statistics we flag poorly aligned read segments and realign them to produce more accurate read segment placement prior to downstream analysis. With corrected read segment alignments, we improve detection of intron/exon boundaries and identify chimeric transcripts. We find that small sequence re-arrangements, particularly when coupled with alternative splicing events, pose the greatest challenges to read alignments. Our work represents a technical step forward in isoSeq analysis, opening doors for studies of new exon formation and evolution of novel splicing patterns across species.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37442v1</guid>
+      <category>q-bio.GN</category>
+      <category>q-bio.QM</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Anthony J. Greenberg, Brandon A. Turner, James E. Titus-McQuillan, Rebekah L. Rogers</dc:creator>
+    </item>
+    <item>
+      <title>Sparse Triangular Solves on the Genotype Representation Graph at Wafer Scale</title>
+      <link>https://arxiv.org/abs/2612.36239</link>
+      <description>arXiv:2612.36239v1 Announce Type: cross 
+Abstract: Biobank analyses, such as PCA, repeatedly multiply a genotype matrix by a vector. The genotype representation graph compresses this matrix losslessly, and recent work expresses these products as sparse triangular solves and level-set sparse matrix-vector multiplies. Even with compression, these traversals dominate the runtime of PCA on GPUs. In this work, we introduce Kakuro, a wafer-scale design for genotype representation graph traversal that stores the compressed graph in the distributed SRAM of a Cerebras WSE-3 and solves it with a static, barrier-free schedule of row reductions and column broadcasts, executing the transposed solve by reversing the dataflow. The host-side graph reduction and latency-aware placement accelerate the solve by up to 3.3x. Because host transfers dominate individual solves on the CS-3, we co-design the graph traversals and the Lanczos eigensolver for PCA. Both traversals are fused over a single copy of the graph, and the Lanczos basis and vector updates remain on the wafer. On three simulated genotype graphs with up to one million haplotypes and Chromosome 1 of the public 1000 Genomes panel, Kakuro computes 30 principal components 11.5 to 18.3x faster than FP32 Lanczos on a single NVIDIA GH200, with both systems using resident graphs, identical starting vectors, and the same number of Lanczos iterations. The I/O model quantifies when successive on-wafer operator applications amortize host communication, and the cycle model predicts the solve cycles of 44 held-out graphs, including 1000 Genomes, with a maximum error of 1.5%.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36239v1</guid>
+      <category>cs.DC</category>
+      <category>q-bio.GN</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Arman Margarian, Jefferson Zhou, Zenchang Sun, Yifan Li, Qingyao Sun, Luk Burchard, Max Xiaohang Zhao, Giulia Guidi</dc:creator>
+    </item>
+    <item>
+      <title>Computing Each Sequence Context Once: Content-Addressed Convolution for Cohort-Scale Genomic Sequence Models</title>
+      <link>https://arxiv.org/abs/2612.37554</link>
+      <description>arXiv:2612.37554v1 Announce Type: cross 
+Abstract: Sequence-to-function models in genomics are now applied to whole cohorts, one haplotype at a time, although the haplotypes at a locus differ at only a few positions. We describe ContextOnce, an exact execution scheme for the convolutional layers of such models. A planning pass labels every activation with an integer that identifies the input sequence inside its receptive field; an execution pass then evaluates each label once per layer, no matter how many windows, haplotypes or offsets carry it. Each layer becomes a gather followed by a matrix product over distinct inputs, and a per-layer rule decides when to split the product by kernel tap. The plan is a function of sequence only, so one plan serves every model with the same layer geometry, and its size can be predicted from a VCF before any model is run (within 0.6% on SNV data). Attention layers and output heads are evaluated once per distinct window, which keeps hybrid models exact. For ChromBPNet on the 6,404 haplotypes of 1000 Genomes chromosome 6, the scheme runs 15.6x faster than compiled whole-window deduplication and 2.5-3.4x faster than an idealised form of per-window reuse against the reference, and agrees with the dense model to fp32 rounding. It needs no variant coordinates or alignment, and therefore applies unchanged to pangenome graph paths. The advantage persists at reduced precision and widens with cohort size. All 1.09 billion haplotype windows of the chromosome are scored in 6.4 minutes on two GPUs. Over 15 published convolutional and hybrid models, the gain against compiled baselines ranges from parity to 25x, with 1.7-7.9x for the hybrids Enformer, Borzoi and AlphaGenome.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37554v1</guid>
+      <category>cs.DC</category>
+      <category>q-bio.GN</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Taolue Yang, Youyuan Liu, Bo Jiang, Qi Chen, Miao Yin, Xinghua Mindy Shi, Sian Jin</dc:creator>
+    </item>
+  </channel>
+</rss>

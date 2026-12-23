@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.OS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.OS</link>
+    <description>cs.OS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.OS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 06:15:25 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>ModelOS: Elevating Large Models to First-Class OS Abstractions</title>
+      <link>https://arxiv.org/abs/2612.35986</link>
+      <description>arXiv:2612.35986v1 Announce Type: new 
+Abstract: Dedicated GPU hosts run large model serving as their primary workload, demanding low latency execution alongside rapid loading, parking, and multiplexing of multi gigabyte models. However, Linux and vendor GPU stacks add latency and interrupts, consume scarce GPU memory, delay cold starts and switches to tens of seconds, and stall multi model sharing beyond single GPU capacity. These penalties arise because general purpose OS abstractions split model semantics in user space frameworks from hardware control in blind kernels and proprietary GPU runtimes, a boundary neither serving engines nor specialized CPU OSes cross. We present ModelOS, a standalone Rust OS that replaces processes and static graphs with first-class model abstractions: Model Images, Model Instances, typed Model Objects, Steps, and Relocatable Canonical Programs. ModelOS unites workload semantics with direct GPU and I/O ownership inside a reusable ring 0 substrate, turning Relocatable Canonical Programs into millisecond model context switches and collapsing scheduling and tiering into pluggable stateless Step Policies. Against Linux serving engines and an identical 27B Model Image on Linux, ModelOS speeds up short requests 2.4x and oversubscribed sparse expert decoding 1.75x with zero interrupts, expands context 3.05x, accelerates cold starts up to 73.4x and park wake cycles 12.5x, and raises oversubscribed six model service target attainment 2.8-4.5x.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35986v1</guid>
+      <category>cs.OS</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yusheng Zheng, Yanpeng Hu, Tong Yu, Kexin Chu, Wei Zhang, Andi Quinn</dc:creator>
+    </item>
+    <item>
+      <title>Bare-Metal Unikraft on the Raspberry Pi 5: A Comparison with Linux and KVM</title>
+      <link>https://arxiv.org/abs/2612.36329</link>
+      <description>arXiv:2612.36329v1 Announce Type: new 
+Abstract: Unikernels on Arm are mostly evaluated inside a virtual machine, where a comparison with Linux mixes the effects of the unikernel with those of the virtual machine. We added a bare-metal platform for the Raspberry Pi 5 to Unikraft 0.21 and ran the same applications directly on the board's firmware, under KVM on the board's Linux, and as native Linux programs on the same board. The platform uses all four Cortex-A76 cores and 7 of the 8 GiB of RAM, and drives the Ethernet controller in the RP1 I/O chip with a driver of our own. With interrupt batching, packet-processing core, clocks and the client matched, seven network servers on bare metal answer 1.14-1.24x as many requests per second as native Linux on one connection and when reconnecting for every request, and 1.15-1.43x on eight connections; Unikraft under KVM reaches 0.37-0.75x. Two loads fall outside these ranges: Redis with 16-request pipelines (1.02x on bare metal, 0.51x under KVM) and HAProxy on eight connections, which its backend limits (0.99x and 0.98x). Reaching this comparison took five corrections: for Linux's default interrupt batching, a missing TCP PSH flag in lwIP's vectored writes, an Ethernet-controller state that makes native Linux slower after boot than after a bulk transmit, a dentry cache Unikraft lacks, and, for SQLite, the placement of memory in DRAM. With the heap spread over DRAM regions as Linux does, SQLite's speedtest1 is level with native Linux or slightly faster (0.981x the native time on bare metal, 0.993x under KVM). In our PSE51-oriented POSIX test, 39 of 60 items pass on bare metal after one fix to lib-musl, the same as under KVM; signal handlers, priority scheduling and priority-aware mutexes are missing.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.36329v1</guid>
+      <category>cs.OS</category>
+      <category>cs.PF</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yutaka Matsubara</dc:creator>
+    </item>
+    <item>
+      <title>Machine-Checked Security and Correctness Verification of the pKVM Hypervisor</title>
+      <link>https://arxiv.org/abs/2612.35739</link>
+      <description>arXiv:2612.35739v1 Announce Type: cross 
+Abstract: The protected KVM (pKVM) hypervisor in the Android Linux kernel protects security-critical workloads from a compromised host. Its guarantees rest on a lowvisor deployed on millions of devices but assured to date only through code review and testing. We present the first machine-checked verification of pKVM, proving both its security and its correctness. For security, we prove confidentiality and integrity of protected VM CPU and memory state against a malicious host. For correctness, we prove conditional virtualization equivalence, a reformulation of the classical Popek-Goldberg property that establishes lowvisor correctness without verifying the rest of KVM. To verify pKVM, we develop new techniques: (1) ownership-conditional rely-guarantee reasoning for objects whose lock changes; (2) a concurrent ideal/real paradigm for the security of non-atomic operations; (3) a virtualization-aware Arm machine model that compares virtualized and bare-metal executions, including SMMU-mediated DMA; (4) relaxed-memory verification conditions that keep sequentially consistent proofs valid on Arm despite changing page tables; (5) lens projections that verify pointer-based data structures in isolation; and (6) a multi-agent interactive proof harness that lets AI agents build and check Rocq proofs incrementally and in parallel. We mechanically translate pKVM's unmodified C code into Rocq specifications and use AI agents to generate higher-level abstractions and hundreds of thousands of lines of refinement, security and equivalence proofs, all checked independently by Rocq, requiring no trust in AI. Our verification uncovers over forty bugs, including security vulnerabilities, some exploitable through Iago attacks. These results show that new verification techniques and AI-assisted proof construction can make machine-checked security verification practical for complex, unmodified production systems.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.35739v1</guid>
+      <category>cs.CR</category>
+      <category>cs.LO</category>
+      <category>cs.OS</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Xuheng Li, Elaine Li, Jason Nieh</dc:creator>
+    </item>
+    <item>
+      <title>Dedicated Results Without Dedicated GPUs: Whole-GPU Sharing with Dresha</title>
+      <link>https://arxiv.org/abs/2612.37091</link>
+      <description>arXiv:2612.37091v1 Announce Type: cross 
+Abstract: The rise of large language models (LLMs) has made GPUs scarce. Two classes of workloads compete for them. Resident workloads include LLM inference and training, and burst tests include kernel tuning and smoke tests. Burst tests require accurate timing, correct results and fault isolation, so each test runs alone on a dedicated GPU. Tests must also start promptly, so teams reserve many GPUs, which remain mostly idle. To avoid this waste, tests could share GPUs with each other and with resident workloads, and even harvest their idle bubbles and unused memory. However, existing sharing mechanisms distort test results or severely slow down resident workloads. We present Dresha, a GPU-sharing layer between applications and the GPU driver that modifies neither. With stream-boundary switching, Dresha hands over the whole GPU between kernels or in idle bubbles without losing state, providing millisecond-scale exclusive windows with dedicated-GPU performance. An elastic isolation domain confines each test's faults to a private context and virtualizes reserved memory for on-demand, in-place reassignment. Finally, an SLO-aware co-scheduler budgets every window against each workload's target, keeping services within their SLOs. In our evaluation, test timings stay within 1% of dedicated GPUs at the median and resident workloads meet their targets.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37091v1</guid>
+      <category>cs.DC</category>
+      <category>cs.OS</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yicheng Xing, Dahu Feng, Luping Shi, Rong Zhao</dc:creator>
+    </item>
+  </channel>
+</rss>
