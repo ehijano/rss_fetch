@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.AR updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.AR</link>
+    <description>cs.AR updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.AR" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 05:41:36 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Saturday</day>
+      <day>Sunday</day>
+    </skipDays>
+    <item>
+      <title>Accurate Models of Intel XMX and Xeon AMX Floating-Point Matrix Multipliers</title>
+      <link>https://arxiv.org/abs/2612.37941</link>
+      <description>arXiv:2612.37941v1 Announce Type: new 
+Abstract: Bit-accurate models of NVIDIA tensor cores and AMD matrix cores, built by numerical feature testing, show that the numerics of these units differ between vendors and between generations. The Xe Matrix Extensions (XMX) cores of Intel GPUs are not documented. We apply feature-targeted test vectors to the XMX cores of the Intel Data Center GPU Max~1550 (used in Argonne National Lab's Aurora machine) and to the Advanced Matrix Extensions (AMX) of 4th- to 6th-generation Intel Xeon processors. With bf16 and fp16 inputs, the XMX cores accumulate pairs of products in two interleaved chains, keep four extra alignment bits, round each aligned term down, and join the chains with a correctly rounded addition. With tf32 inputs, they truncate the inputs and add one product per step. The AMX units accumulate even- and odd-indexed products in two chains of fp32 fused multiply-adds. We build bit-accurate models of both units and validate them on large random ensembles, using Bayesian bounds to quantify the probability of an undetected mismatch. Finally, using the models, we compare the XMX cores with NVIDIA and AMD matrix cores, in long dot products with non-negative terms.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37941v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Faizan A. Khattak, Mantas Mikaitis</dc:creator>
+    </item>
+    <item>
+      <title>AutoKernel: Crossing the Opaque Custom-Call Wall via HLO-Boundary-Aware Bi-Level Optimization on Cloud TPU v7x</title>
+      <link>https://arxiv.org/abs/2612.38023</link>
+      <description>arXiv:2612.38023v1 Announce Type: new 
+Abstract: Automated kernel synthesis optimizes tensor operators on isolated micro-benchmarks under the assumption that local speedups compose inside full models. Under whole-graph XLA compilation on Cloud TPUs, that assumption fails: registering a custom Pallas kernel inserts an opaque compiler barrier that severs matrix-unit epilogue fusions and introduces tensor tile-layout mismatches against surrounding compiled code. As a result, a Pallas RMSNorm kernel that runs 1.14x faster in isolation slows down compiled prefill by up to 9% on Cloud TPU v7x, while custom gated-MLP kernels either exhaust on-chip vector memory at compile time or substantially inflate HBM traffic. We formulate whole-model TPU optimization as a bi-level problem and build AutoKernel, a system that places graph-boundary selection above kernel synthesis. Given hardware profiling traces, an outer selector identifies and prunes net-negative custom-call boundaries, preserving fused matrix-unit epilogues and avoiding un-amortized HBM retiling, and routes surviving bottlenecks to the lowest-overhead remedy: graph-level dispatch repair, algebraic scan rewrites, or inner on-chip Pallas synthesis. Across three pretrained language model families (Gemma-4, Qwen3, and a held-out Llama-3.2 model) on Cloud TPU v7x, AutoKernel accelerates compiled autoregressive decode by 1.21x to 1.82x in counterbalanced trials (1.47x standalone and 1.60x co-activated zero-shot on Llama-3.2), reduces LoRA training peak memory by up to 3.0 GiB at step-time parity while outperforming OpenXLA Tokamax's cross-entropy kernel by 1.6x to 8.9x, and preserves validation perplexity and fine-tuning convergence.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38023v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Rabimba Karanjai</dc:creator>
+    </item>
+    <item>
+      <title>Adelia: A 4nm LLM Processing Unit with Streamlined Dataflow and Dual-Mode Parallelism for Maximizing Hardware Efficiency</title>
+      <link>https://arxiv.org/abs/2612.38093</link>
+      <description>arXiv:2612.38093v1 Announce Type: new 
+Abstract: The proliferation of large language models as cross-domain foundation models is fueled by aggressive scaling in both parameter counts and inference-time computation. The emergence of sophisticated reasoning models further accelerates this trend, demanding longer context windows and escalating the computational and memory burdens of inference. A fundamental challenge arises from the bimodal nature of large language model (LLM) inference, which consists of a compute-bound prefill phase and a memory-bound decode phase. This duality creates a significant performance bottleneck for conventional architectures like GPUs and NPUs, which are typically optimized for only one phase, leading to severe underutilization of resources in the other. This paper introduces Adelia, a novel LLM inference accelerator designed to resolve this challenge by co-optimizing for both memory and compute efficiency. Adelia features a streamlined dataflow that aligns sustained compute throughput with available external memory bandwidth, maximizing utilization across both inference phases. Its architecture features powerful matrix and vector execution engines fed by a systolic parameter path interconnect, which efficiently multicasts model parameters and key-value caches for spatial reuse, all orchestrated by a RISC control processor that provides dynamic instruction dispatch and enables dual-mode parallelism. By holistically addressing the bimodal bottleneck, Adelia demonstrates high performance and scalable efficiency during inference. Fabricated in Samsung's 4nm process, Adelia achieves a high throughput of 512.6 Tokens/s on Phi-3-mini with an end-to-end runtime of 5.993s, and 65.72 Tokens/s on LLaMA-30B with a runtime of 46.741s.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38093v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1109/JSSC.2026.3663603</arxiv:DOI>
+      <arxiv:journal_reference>IEEE Journal of Solid-State Circuits, vol. 61, no. 4, pp. 1513-1525, April 2026</arxiv:journal_reference>
+      <dc:creator>Sukbin Lim, Jung-Hoon Kim, Seungjae Moon, Junseo Cha, Dongjin Seo, Jongho Kim, Hunjong Lee, Jinwon Lee, Joo-Young Kim</dc:creator>
+    </item>
+    <item>
+      <title>Codelets: One Source for Device-Side Asynchronous Execution and Synchronous Fallback</title>
+      <link>https://arxiv.org/abs/2612.38223</link>
+      <description>arXiv:2612.38223v1 Announce Type: new 
+Abstract: CUDA-like languages make data-parallel kernels convenient, but their conventional asynchronous interface is host-driven: host code launches kernels and enqueues memory operations into streams, records events, and synchronizes at an appropriate boundary. When a device-resident controller discovers fine-grained work dynamically, conventional device-side control code is commonly synchronous; applications that need an asynchronous task model on the device typically introduce a custom task runtime and manage task descriptors and argument storage explicitly. This paper presents codelets, an extension to a CUDA-like heterogeneous C/C++ model that introduces an asynchronous __codelet__ function kind. A designated device-resident controller thread executing ordinary device control code dispatches codelets with explicit dependence handlers, constructing a device-resident dependency graph, and later joins it through ac_start, which completes the graph work required by its selected handler and reconnects codelet execution to the controller's synchronous control flow. Compiler-generated stubs marshal arguments from a synchronous activation record into a runtime-managed invocation context and reconstruct them at the codelet entry. The same source can also execute synchronously, subject to data-race and side-effect restrictions. We present the programming model, its argument transfer and control-flow correctness discipline, its extension to multiple controllers, and the implementation support needed to realize it.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38223v1</guid>
+      <category>cs.AR</category>
+      <category>cs.DC</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Jiangning Liu, Hao Liu</dc:creator>
+    </item>
+    <item>
+      <title>RESQALE: Reducing Bit Precision in Superconducting Qubit Readout</title>
+      <link>https://arxiv.org/abs/2612.38224</link>
+      <description>arXiv:2612.38224v1 Announce Type: new 
+Abstract: Frequency-division multiplexing lets superconducting qubits share a readout line. The controller must separate the qubit tones in every sample, yet it classifies each qubit only once per readout. In our five-qubit reference design, demodulation requires about 15$\times$ as many multiplications as the five neural networks combined for a 1000 ns readout. We ask, how many bits per sample does the controller need? Since the classifier draws evidence from an entire trace of noisy samples, readout is tolerant to small errors in individual samples. RESQALE exploits this property to reduce bit precision throughout the readout pipeline,from digitization and demodulation to filtering and classification.
+  Compared with 14-bit ADCs and floating-point processing, RESQALE uses 6-bit ADCs to cut the data rate by 57%, replaces general multiplications in digital demodulation with bit-wise operations, and reduces combined storage for filter coefficients and network weights by up to 73%. Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38224v1</guid>
+      <category>cs.AR</category>
+      <category>quant-ph</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Maxwell Phillips, Chaithanya Naik Mude, Swamit Tannu</dc:creator>
+    </item>
+    <item>
+      <title>DynAI: Coupled Dynamic Behavior Synthesis for Frontier LLM System Simulation</title>
+      <link>https://arxiv.org/abs/2612.38243</link>
+      <description>arXiv:2612.38243v1 Announce Type: new 
+Abstract: Frontier large language models (LLMs) rely on four coupled input- and state-dependent dynamic mechanisms: Mixture-of-Experts (MoE) routing, cross-request Prefix KV reuse, Dynamic Sparse Attention page selection, and Speculative Decoding (SpecDec) with uncertain draft acceptance. Existing system simulators either omit these behaviors via static uniform abstractions or model them as decoupled per-token histograms, causing severe inaccuracies in load balance, memory bandwidth, and tail latency that distort architectural decisions. Collecting hardware traces on datacenter GPU clusters is equally impractical: frontier models evolve rapidly, and hardware-bound traces cannot transfer to unbuilt hardware.
+  We present DynAI, a two-stage extract-then-synthesize framework that decouples hardware-independent model behavior from hardware-specific timing backends for end-to-end 4D dynamic simulation. Guided by an empirical study revealing sharp sensitivity asymmetries across quantization, on- vs. off-policy sampling, and rejected draft tokens, DynAI-Extract acquires compact coupled calibration pools from models up to 671B parameters on consumer 24 GB GPUs via $O(N)$ fused sparse-attention kernels and layer-streaming execution. DynAI-Synth then calibrates a lightweight, conditionally coupled generative model that synthesizes million-token traces on CPUs at up to 318K tok/s, driving a stack-configurable multi-GPU HBM and High-Bandwidth Flash (HBF) simulator through DynAI-Bridge without re-running the LLM. Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38243v1</guid>
+      <category>cs.AR</category>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <category>cs.PF</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zhuoyuan Yang, Zengshi Wang, Wenbin Liao, Jun Han</dc:creator>
+    </item>
+    <item>
+      <title>EvoFFT: Evolutionary Multi-Objective Design Space Exploration of Mixed-Precision FFT Architectures for RISC-V Systems</title>
+      <link>https://arxiv.org/abs/2612.38323</link>
+      <description>arXiv:2612.38323v1 Announce Type: new 
+Abstract: As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents a massive design space intractable for manual optimization. This paper presents EvoFFT, an automated system-level design space exploration (DSE) framework for mixed-precision Fast Fourier Transform (FFT) processors using the NSGA-II algorithm. We have developed a closed-loop pipeline comprising a parameterized hardware template compiler, an Icarus Verilog simulation wrapper for Signal-to-Quantization-Noise Ratio (SQNR) evaluation, and a dual physical synthesis chain (Yosys+OpenROAD and Xilinx Vivado) for precise area, power, and timing extraction. The template dynamically explores multi-stage precision scaling between FP4 (E2M1) and FP8 (E4M3) formats. Driven by multi-objective cost functions, EvoFFT autonomously converges upon a non-dominated front over the evaluated space of optimized cores across transform lengths. Its efficacy is shown by integrating a 256-point Pareto-optimal core into a RISC-V SoC. This work shifts from static design to automated hardware-software co-synthesis.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38323v1</guid>
+      <category>cs.AR</category>
+      <category>cs.NE</category>
+      <category>eess.SP</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Shaivi Nandi, H. Rohan Kamath, Madhav Rao</dc:creator>
+    </item>
+    <item>
+      <title>LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs</title>
+      <link>https://arxiv.org/abs/2612.38614</link>
+      <description>arXiv:2612.38614v1 Announce Type: new 
+Abstract: Deploying reasoning-capable large language models (LLMs) at the edge demands compact parameter counts. Looped LLMs reduce model size by reusing one shared block across 3-32 passes per token, with deeper loops scaling multi-step reasoning without adding weights. Because each pass applies the same weights to refine one token's hidden state, looped LLMs exhibit high weight reuse and cross-loop correlation suited to digital compute-in-memory (CIM) acceleration. On edge SRAM-CIM chips, however, on-chip storage cannot hold a 0.6B-3.5B shared block; during batch-1 decoding in this weight-streamed regime, intermediate projections evict one another, forcing off-chip DDR4 weight reads and 96 B macro reprogramming on every pass. We propose LoopSlice-CIM, an incremental streamed-CIM architecture that exploits cross-loop state evolution to combine column activation deltas and 4-bit low-bit response reuse on one W8 DDR4 layout and a shared front end. For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy. On shallow-loop models (Ouro, ARLoop, Huginn-M) with larger state jumps, the same hardware falls back to bit-exact column slicing with zero quantization error. In Nangate45 at 200 MHz, the shared front end cuts synthesis area by 43.7% and fits post-route within the original area budget. We further analyze how write-port expansion and 32-row page boundaries constrain streamed-CIM speedup, and show that a 512 KiB history buffer captures most full-history gains.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38614v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Junyi Chen</dc:creator>
+    </item>
+    <item>
+      <title>Pushing the Capacity-Throughput Frontier of High-bandwidth Flash via Sparse Attention in LLM</title>
+      <link>https://arxiv.org/abs/2612.38637</link>
+      <description>arXiv:2612.38637v1 Announce Type: new 
+Abstract: High-bandwidth flash (HBF) is a promising solution for large language model (LLM) inference serving because of its large capacity. However, its limited bandwidth relative to capacity constrains throughput gains. Sparse attention reduces key-value (KV) cache reads, but how plane-load imbalance affects its throughput benefits in batched serving remains unclear. In this work, we quantify these benefits for decode nodes by incorporating plane-load statistics from real requests into LLM inference. We also present a cluster-based sparse attention configuration tailored to HBF-based LLM serving architecture. Under a 100-ms TPOT SLO with 16 GPUs, our proposal improves long-context throughput by 3.33$\times$ for Llama 3.1 405B and 2.61$\times$ for Llama 4 Maverick on average across both 1- and 4-$\mu$s HBF page-read latency.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38637v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1109/LCA.2026.3765598</arxiv:DOI>
+      <dc:creator>Yongjoo Jang, Duhyeon Kim, Jaeha Kung</dc:creator>
+    </item>
+    <item>
+      <title>Front-End Dependence Chain Extraction for Runahead Execution</title>
+      <link>https://arxiv.org/abs/2612.38714</link>
+      <description>arXiv:2612.38714v1 Announce Type: new 
+Abstract: Advanced runahead execution variants improve processor performance by pre-executing the dependence chains of performance-critical delinquent instructions (either loads or branches) to issue precise prefetches or branch pre-computations. History-based approaches extract these chains from recent execution history, whose finite window captures neither unobserved control-flow paths nor producers lying beyond its reach, so pre-execution diverges when required instructions are missing. We propose a hardware-based extraction method that briefly borrows the front-end stages of the processor to collect the relevant code region---including paths absent from recent execution history---and constructs dependence chains from it. For delinquent loads, our method improves performance by up to 19.1% (6.0% on average) over an idealized baseline that restricts pre-execution to a 768-instruction history window and assumes zero extraction latency. It also outperforms Decoupled Vector Runahead (DVR) on six of eight benchmarks, whereas DVR performs better on the other two, where it achieves higher memory-level parallelism.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38714v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1109/LCA.2026.3766737</arxiv:DOI>
+      <arxiv:journal_reference>IEEE Computer Architecture Letters, Early Access, pp. 1-4, 2026</arxiv:journal_reference>
+      <dc:creator>Yanru Lin, Hiroshi Sasaki</dc:creator>
+    </item>
+    <item>
+      <title>Faithful Single-Precision Floating-Point Tangent for FPGAs</title>
+      <link>https://arxiv.org/abs/2612.39113</link>
+      <description>arXiv:2612.39113v1 Announce Type: new 
+Abstract: This paper presents an FPGA-specific implementation of the floating-point tangent function. The implementation inputs values in the interval $[-\pi/2, \pi/2]$, targets the IEEE-754 single-precision format and has an accuracy of 1$ulp$. The method presented in this paper uses an unconventional approach to calculate the tangent function. We first recursively expand the identity to create a seemingly much more complicated set of expressions, but on closer examination, many of the bits created fall outside the precision of the single precision floating point representation. Many of the operations can be removed or require only a subset of their outputs, greatly simplifying the calculation, even compared to the original identity. As a result, the floating point tangent can be calculated entirely using integer operations with modest precision, although a more direct (fewer individual operations) versions can be achieved using floating point operators.
+  We compare both integer and floating point versions, targeting the Altera Agilex 7 devices. Interestingly, although the hard floating-point version uses fewer logic resources, the separately rounded denominator product does not preserve the original accuracy bound.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39113v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Martin Langhammer, Bogdan Pasca</dc:creator>
+    </item>
+    <item>
+      <title>HBFound: Rebuilding the Foundations of HBF for Next-Generation AI Infrastructure</title>
+      <link>https://arxiv.org/abs/2612.39128</link>
+      <description>arXiv:2612.39128v1 Announce Type: new 
+Abstract: As large language models (LLMs) continue to scale, both memory capacity and bandwidth have become critical to efficient LLM serving. High Bandwidth Flash (HBF) bridges this gap by offering bandwidth approaching that of high-bandwidth memory with far higher capacity. However, existing HBF studies inherit the fixed page-read latency assumption of SSDs, which demands impractical plane parallelism while overlooking the state-dependent 3D NAND locality and shared-issue multi-plane dynamics exposed by the wide interface of HBF, thereby biasing both architectural conclusions and optimization directions for LLM serving. To address these challenges, we propose HBFound, a cross-layer framework that rebuilds the foundations of HBF from unique 3D NAND flash device characteristics up to the LLM serving system. HBFound captures geometry- and history-dependent 3D NAND read behaviors to build a silicon-grounded simulator (HSim), which models each read by the retained wordline and block state, while charging each parallel multi-plane read group by its slowest page. On top of HSim, HBFound co-designs an LLM-aware layout that keeps successive pages block-local within full read groups, together with device-aware locality scheduling (DALS) in the base die that charges each request flow by its marginal command latency and reorders reads only when doing so shortens the critical path. Evaluations on both model weights and KV caches from vLLM and SGLang demonstrate that access history alone shifts completion time by 5-8x under identical page balance, placement alone shifts bandwidth by up to 24x, and gated DALS in HBFound boosts HBF bandwidth by up to 2.72x over FIFO, establishing a rigorous foundation for HBF-based next-generation AI infrastructure.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39128v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Weikai Xu, Meng Li, Yuan Xie</dc:creator>
+    </item>
+    <item>
+      <title>CRAMER: Low-power CNN-based Hardware Design for Real-time EMG-based Hand Gesture Recognition</title>
+      <link>https://arxiv.org/abs/2612.39210</link>
+      <description>arXiv:2612.39210v1 Announce Type: new 
+Abstract: This work presents CRAMER, an energy-efficient Convolutional Neural Network (CNN)-based hardware accelerator for real-time hand gesture recognition using multi-channel sEMG signals on wearable edge devices. The proposed streaming 1D CNN architecture is optimized for low-power and resource-constrained environments. Implemented in TSMC 65nm technology, the accelerator achieves 95.49% classification accuracy while supporting scalable operation across different frequency ranges for energy-efficient deployment. Post-synthesis results demonstrate low-latency operation with milliwatt-level power consumption, enabling up to 542.82 hours of continuous operation on a 300 mAh battery. Compared with existing approaches, CRAMER provides a balanced trade-off between accuracy, latency, and energy efficiency, outperforming Spiking Neural Network(SNN) based designs and achieving comparable accuracy to Quantized Depthwise Separable Convolutional Neural Network (QDS-CNN) architectures with significantly lower power consumption.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39210v1</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Kamal Sai Malla, Pradhuman Singh, Madhuri Nissankararao,  Swarnima, Debayan Das</dc:creator>
+    </item>
+    <item>
+      <title>Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems</title>
+      <link>https://arxiv.org/abs/2612.39325</link>
+      <description>arXiv:2612.39325v1 Announce Type: new 
+Abstract: AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions to modeling fidelity? We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published measurements. Our results show modeling fidelity can fundamentally change architectural conclusions. The estimated same-generation advantage of the best heterogeneous configuration drops from 34% under a simplified evaluator to just 1.3% under the full model. Similarly, a previously reported 1.93x result decreases to 1.70x, below the 1.72x achieved by a homogeneous B200 platform. Benefits of heterogeneity are workload-dependent. Pairing an FP64 GPU solver with a wafer-scale surrogate accelerates coupled AI+HPC workloads by 1.5-2.8x, while combining GPU prefill with wafer-scale decoding improves LLM serving by 1-4%. In contrast, training and FP64-intensive kernels perform best on homogeneous systems using their most suitable accelerator. Sensitivity analysis identifies per-layer wafer-scale decoding latency as critical: large wafer-scale partitions can deliver 19% gain or incur 10% loss. Across 118 LLM agent runs and three stochastic baselines, strong planners identify configurations within 1% of the homogeneous optimum in fewer than 50 evaluations, matching Bayesian optimization, while weaker planners terminate prematurely. These findings highlight the importance of workload-aware, constraint-aware modeling for evaluating heterogeneous AI-HPC architectures.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39325v1</guid>
+      <category>cs.AR</category>
+      <category>cs.AI</category>
+      <category>cs.DC</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Kashyap Manjusha, Murali Emani</dc:creator>
+    </item>
+    <item>
+      <title>SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence</title>
+      <link>https://arxiv.org/abs/2612.37948</link>
+      <description>arXiv:2612.37948v1 Announce Type: cross 
+Abstract: Energy-harvesting sensor nodes need neural inference that is efficient and survives power failures. Embedded frameworks like TensorFlow Lite Micro (TFLM) run quantized models efficiently but cannot resume an interrupted inference. Existing intermittent frameworks often couple persistence with computation, increasing NVM traffic, energy overhead, and memory wear while limiting hardware portability. We observe that stop and recovery points need not coincide. We present SLICE, a portable inference framework that separates where computation can stop, what must be preserved there, and when the application preserves it. An efficient int8 engine with static model deployment and hardware-accelerated kernels executes a model in resumable work units behind an explicit cursor; a separate library saves only the live state at a unit boundary on demand and restores it after power returns; and a new platform needs only an NVM backend and, optionally, accelerated kernels. On an FRAM-based MSP430FR5994, SLICE runs 5.9-14.3x faster than a CPU-based TFLM port and 1.16-4.58x faster than Lupe's default checkpoint-enabled build, supports CNNs with up to 2.4x as many weights as evaluated intermittent frameworks and 11% more than TFLM, and accommodates ResNet-8, which none of the evaluated baselines can fit at -O2. On an MRAM-based Ambiq Apollo4, it runs 1.58x faster than TFLM with CMSIS-NN kernels. With SRAM activations under injected power failures (one checkpoint per inference), it writes 88-116x fewer NVM words than Lupe and 322-3,409x fewer than TAILS, HAWAII, and SONIC, and with failure warnings, writes stay proportional to failures with almost no repeated work. On the Apollo4, a SLICE-based camera pipeline preserves acquisition progress across two physical power failures and completes inference.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37948v1</guid>
+      <category>cs.LG</category>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>
+      <dc:creator>Bobby Labonite, Gonzalo Hartstein, Sepehr Tabrizchi, Arman Roohi</dc:creator>
+    </item>
+    <item>
+      <title>Crumple: Compact Radix Page Tables for Fast Address Translation</title>
+      <link>https://arxiv.org/abs/2612.38019</link>
+      <description>arXiv:2612.38019v1 Announce Type: cross 
+Abstract: Virtual memory translation is a critical component of modern systems but incurs significant overhead due to TLB misses and multi-level page-table walks. As memory capacities scale to terabytes and beyond, these overheads increasingly impact execution time. While prior work has focused on reducing page-table walk depth, we observe that latency is frequently dominated by fetching leaf-level page table entries (PTEs), which are numerous, poorly cached, and frequently accessed.
+  We present Crumple, a hardware-software co-designed page table architecture that reduces translation overhead by compressing PTEs rather than shortening walk depth. Crumple replaces conventional page frame numbers with compact encodings using tiny-pointer allocation, reducing PTE size by $4\times$, which significantly improves both Page Walk Cache (PWC) utilization and data cache locality across all page-table levels, including the leaf level. Crumple preserves standard radix-tree walk semantics while introducing mechanisms for efficient decoding, huge-page support and multi-process sharing.
+  We implement Crumple in Linux and evaluate it using full-system simulation. Across diverse memory-intensive workloads, Crumple achieves geometric mean page-walk and execution speedups of $1.58\times$ and $1.17\times$, respectively, while reducing user-space page table memory footprint by 74.8%. Our results demonstrate that compressing page table entries is an effective and complementary approach to accelerating address translation in modern systems.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38019v1</guid>
+      <category>cs.OS</category>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yuqi Mai, Xilin Tang, Simon Bertron, Linfeng He, Martin Farach-Colton, Sudarsun Kannan, Bill Kuszmaul, Alex Conway</dc:creator>
+    </item>
+    <item>
+      <title>Software-Defined Temporal Super-Resolution of GPU Power Sensing for LLM Inference</title>
+      <link>https://arxiv.org/abs/2612.38030</link>
+      <description>arXiv:2612.38030v1 Announce Type: cross 
+Abstract: GPUs dominate AI computation, and LLM workloads have become a major source of data centre load. Their power draw fluctuates at millisecond scale both during training and inference. In training, thousands of GPUs synchronously switch between computation and communication, while in inference, requests are batched and alternate between compute-bound prefill and memory-bound decode. At cluster scale, these swings stress power delivery and constrain provisioning. Managing this energy, from per-request attribution to power capping, requires high-frequency power visibility. Yet NVML, the on-board NVIDIA GPU sensor interface, reports windowed averages at intervals of up to one second, missing these dynamics. External instruments measure power rails directly at kilohertz rates, but require per-node installation and are impractical at scale in multi-tenant environments. We present a software-based temporal super-resolution approach that reconstructs high-frequency (up to 20 Hz) GPU power traces at runtime from NVML telemetry and vLLM request logs. A lightweight multilayer perceptron, trained offline against hardware measurements from an external sensor, fuses 1 Hz NVML readings with request-level metadata from the vLLM serving engine. On bursty workloads served by vLLM, it reduces power estimation error by 71% (MAE of 4.05 W vs. 13.79 W for raw NVML) and per-request energy attribution error by 89% (from 14.3% to 1.55%). We further evaluate the utility of super-resolution in a closed-loop use case: a DVFS-based GPU power-capping controller. In replay, the estimates detect 64% of cap violations versus 42% for raw NVML. Our results show that software-based super-resolution supports per-request energy attribution in vLLM serving and helps power management tools to accurately diagnose and take decisions.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38030v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AR</category>
+      <category>cs.PF</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Anastasios Sidiropoulos, Gon\c{c}alo Ferreira, Sangeeth Kochanthara, Bram Veenboer, Shashikant Ilager</dc:creator>
+    </item>
+    <item>
+      <title>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</title>
+      <link>https://arxiv.org/abs/2612.38109</link>
+      <description>arXiv:2612.38109v1 Announce Type: cross 
+Abstract: Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy. To this end, various static and dynamic analysis tools have been created. Existing approaches, however, face a fundamental tradeoff: static methods rely on abstract cache models that offer flexibility but often miss subtle microarchitectural effects, while dynamic, hardware-in-the-loop techniques provide higher fidelity but lack scalability and configurability across diverse or emerging architectures. To address this gap, we present a microarchitecture-aware binary analysis framework for accurate and flexible cache side-channel leakage detection. Our approach systematically explores program execution paths while interfacing with a detailed, parameterizable microarchitectural model to capture fine-grained cache behaviors. This enables precise leakage analysis without sacrificing the ability to study a wide range of architectural configurations. Our work makes two key contributions. First, we provide a systematic methodology to analyze how microarchitectural features, such as cache configurations and replacement policies, impact side-channel leakage. Second, we introduce the first framework that tightly integrates detailed microarchitectural modeling into binary analysis, bridging the gap between abstract static models and rigid hardware-driven approaches. We evaluate our framework on seven OpenSSL cryptographic implementations across 12 microarchitectural configurations, demonstrating its ability to uncover nuanced leakage patterns missed by prior methods. To facilitate future research, we release our tool as open source: https://github.com/ssysarch/CMACS.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38109v1</guid>
+      <category>cs.CR</category>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Dao Xian Ding, Christopher Ryu, Fatemeh Arkannezhad, Nader Sehatbakhsh</dc:creator>
+    </item>
+    <item>
+      <title>OpenPDK: Sharing Analog and Digital Circuit Designs in Commercial EDA Flows with an Open-Source PDK Development Kit</title>
+      <link>https://arxiv.org/abs/2612.38515</link>
+      <description>arXiv:2612.38515v1 Announce Type: cross 
+Abstract: Publishing analog circuits raises two concerns: redistribution rights and usability without the original process design kit (PDK). Removing a PDK can leave process-specific geometry and unresolved device references. This work introduces OpenPDK, an open-source SDK for building synthetic PDKs for public circuit releases. It covers the creation of OpenAccess libraries, parameterized layouts, models, verification decks and documentation, with a teaching kit plus six planar CMOS variants from 180 nm to 28 nm. All seven are validated in Virtuoso, Spectre and Calibre: 14 layouts pass checks, 63 operating conditions are matched, and the teaching-kit oscillator report is reproducible byte-for-byte from source.
+  The paper also demonstrates mixed-signal capability: the 28 nm kit yields 54 verified standard cells with Liberty timing models. An open-source RV32I core completes synthesis, place-and-route, timing analysis, gate-level simulation and physical verification with no design-rule errors and correct transistor-level comparison. These results prove one synthetic process definition can support both custom analog and automated digital design flows. The synthetic kits support public research subject to IP and tool licenses and do not represent actual foundry processes.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38515v1</guid>
+      <category>cs.ET</category>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zuochang Ye</dc:creator>
+    </item>
+    <item>
+      <title>AnaGlyph: Contrastive Representation Learning for a Topology-Aware LLM on Analog Circuit Netlists</title>
+      <link>https://arxiv.org/abs/2612.38761</link>
+      <description>arXiv:2612.38761v1 Announce Type: cross 
+Abstract: LLM-based analog EDA can support many tasks, such as netlist generation, documentation, retrieval, correction, and sizing-oriented design support, but it is blocked by a representation mismatch: the functional meaning of a SPICE-native netlist is carried by topology and device roles, whereas a generic language model represents the netlist primarily as a token sequence. This problem is aggravated by scarce, often proprietary, and weakly standardized analog netlist data across SPICE dialects and tool flows. Benign edits such as renaming devices or shuffling lines can radically change the surface text while preserving the underlying circuit, whereas small local edits such as opens, shorts, polarized pin swaps, or device mutations can preserve textual similarity yet destroy connectivity. AnaGlyph adapts a Qwen3-14B decoder operating on native SPICE netlists using topology contrastive learning, netlist-text alignment, and response-only language modeling. Contrastive training brings topology-preserving views together and separates unrelated circuits and topology-breaking variants. The corpus expands 1,045 circuit records into about 58k contrastive views and 8k text artifacts. Under a common evaluation protocol, AnaGlyph improves topology-equivalence F1 from 10.8% to 62.9%, intent-retrieval R@1 from 12.4% to 35.8%, and NetlistQA reliable accuracy from 65.9% to 83.7% relative to response-only supervised fine-tuning (SFT). Under matched verification on sixteen circuit families represented in the training data, generation pass@1 increases from 40.3% for SFT to 57.8% for AnaGlyph. A focused evaluation of legal functional changes achieves 21/24 correct pair rankings, while independently authored questions yield 79.2% reliable accuracy versus 64.6% for SFT. These results demonstrate the benefits of topology-aware supervision within the evaluated backbone and circuit distribution.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38761v1</guid>
+      <category>cs.LG</category>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1109/TCAD.2026.3765885</arxiv:DOI>
+      <dc:creator>Mohsen Ahmadzadeh, Jiaqi Wang, Georges Gielen</dc:creator>
+    </item>
+    <item>
+      <title>SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution</title>
+      <link>https://arxiv.org/abs/2612.38845</link>
+      <description>arXiv:2612.38845v1 Announce Type: cross 
+Abstract: Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\mathbb{E}[\gamma_{\mathrm{eff}}^2]\equiv 1$) paired with continuous $2\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\times$ at 4K) on RTX 5090.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38845v1</guid>
+      <category>cs.CL</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ting Liu</dc:creator>
+    </item>
+    <item>
+      <title>Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace</title>
+      <link>https://arxiv.org/abs/2612.39342</link>
+      <description>arXiv:2612.39342v1 Announce Type: cross 
+Abstract: The NVIDIA Grace CPU Superchip brings a high memory bandwidth and a low power draw to Arm-based supercomputers. Whether they lower the time and energy to solution of scientific applications at scale is still open, since published studies of Grace run on a single node or do not measure energy. MareNostrum 5 allows a direct comparison, because it hosts a Grace partition (NGP) next to an Intel Sapphire Rapids partition (GPP) with the same energy monitoring framework. We characterize both nodes with micro-benchmarks and run four scientific applications, Alya, GROMACS, OpenFOAM and Quantum ESPRESSO, on up to 32 nodes, measuring the energy of every run. A Grace node sustains 2.2 times the memory bandwidth of a Sapphire Rapids node, while its measured power in the applications is 330 to 590 W, against 690 to 940 W. NGP runs three of the four applications faster on few nodes but scales worse, a gap that the parallel efficiency metrics attribute mainly to communication. On 32 nodes, GPP is faster for all four applications. NGP needs less energy on up to 16 nodes, while GROMACS on 21 to 32 nodes and OpenFOAM on 32 nodes need a comparable energy on both partitions. The advantages of Grace thus translate into time savings on few nodes and into energy savings that shrink as the number of nodes grows. We also examine the effect of the CPU frequency and of the compiler.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39342v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AR</category>
+      <category>cs.PF</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Majesa Trimmel, Fabio Banchelli, David Vicente, Bibek Chapagain, Filippo Spiga, Filippo Mantovani, Marta Garcia-Gasulla</dc:creator>
+    </item>
+    <item>
+      <title>Characterizing and Optimizing LLM Serving on Chiplet GPUs</title>
+      <link>https://arxiv.org/abs/2612.39729</link>
+      <description>arXiv:2612.39729v1 Announce Type: cross 
+Abstract: The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging because interference spans chiplet boundaries and depends on transfer direction, concurrency, synchronization, and placement. Existing solutions lack visibility into cross-chiplet interactions, overlook physical resource boundaries, or fail to isolate shared resources.
+  In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical link asymmetry, and insufficient die-level isolation. Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server. Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39729v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <category>cs.OS</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Chihan Cui, Yang Zhou, Ming Liu</dc:creator>
+    </item>
+    <item>
+      <title>ResBench: A Resource-Aware Benchmark for LLM-Generated FPGA Designs</title>
+      <link>https://arxiv.org/abs/2503.08823</link>
+      <description>arXiv:2503.08823v4 Announce Type: replace 
+Abstract: Field-Programmable Gate Arrays (FPGAs) are widely used in modern hardware design, yet writing Hardware Description Language (HDL) code for FPGA implementation remains a complex and time-consuming task. Large Language Models (LLMs) have emerged as a promising tool for HDL generation, but existing benchmarks for LLM-based code generation primarily focus on functional correctness while overlooking hardware resource usage. Furthermore, current benchmarks offer limited diversity and do not fully represent the wide range of real-world FPGA applications. To address these shortcomings, we introduce ResBench, the first resource-focused benchmark explicitly designed to distinguish between resource-optimized and inefficient LLM-generated HDL code. ResBench consists of 56 problems across 12 categories, covering applications from finite state machines to financial computing. Our open-source evaluation framework automatically tests LLMs by generating Verilog code, verifying correctness, and measuring resource usage. The experiments, which primarily analyze Lookup Table (LUT) usage, reveal significant differences among LLMs, demonstrating ResBench's capability to identify models that generate more resource-optimized FPGA designs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2503.08823v4</guid>
+      <category>cs.AR</category>
+      <category>cs.AI</category>
+      <category>cs.CL</category>
+      <category>cs.ET</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Ce Guo, Tong Zhao</dc:creator>
+    </item>
+    <item>
+      <title>Exhaustive Evaluation of Fixed-Point Reciprocal Architectures for FPGAs</title>
+      <link>https://arxiv.org/abs/2611.19944</link>
+      <description>arXiv:2611.19944v2 Announce Type: replace 
+Abstract: Fixed-point reciprocals are used in normalization and division on field-programmable gate arrays (FPGAs). Designs that share an output format can differ in worst-case error and in their need for memory and multipliers. The effect of table width, internal precision and refinement was evaluated for reciprocal computation in the Q16.16 and Q8.24 formats. Every representable input in the interval from 0.5 to 2.5 was tested against an exact integer reference. Five arithmetic paths were reconstructed from register-transfer-level source. Guarded interpolation, Newton-Raphson refinement and residual correction were then evaluated alongside polynomial and digit-recurrence baselines. Correct rounding was verified for all 131,073 Q16.16 and 33,554,433 Q8.24 inputs by adding one residual check to a guarded interpolated seed and one refinement step. An implementation with product reuse was verified at one input per cycle with a latency of 10 cycles in both formats. The Q8.24 implementation used nine digital signal processing slices in 7 series synthesis. The exact radix-2 control used no such slices and had a latency of 28 cycles. The reconstructed refined paths reduced the maximum relative error by factors of 205 to 223 when eight fractional bits were added. The evaluated designs provide reproducible choices for fixed accuracy budgets. In particular, correct rounding can be obtained on the tested interval by using a compact seed and checking the integer residual before the result is returned.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.19944v2</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Navaneeth Kutty, Anish Murali, Iacovos Ioannou, Priyan Mariappan, Prabagarane Nagaradjane</dc:creator>
+    </item>
+    <item>
+      <title>Gannet: Energy Efficient Full-Batch GCN Training on Multi-SLR FPGAs</title>
+      <link>https://arxiv.org/abs/2612.12701</link>
+      <description>arXiv:2612.12701v2 Announce Type: replace 
+Abstract: Graph Neural Networks (GNNs) have been immensely successful in social network analytics, molecular property prediction, etc. However, GNN processing inherits the sparse, irregular memory access patterns that have affected graph analytics while interleaving dense neural network operations. Full-batch training uses the entire graph in every epoch, but is confronted by a large working set, graph irregularity, and off-chip memory traffic. To avoid the associated memory bandwidth wall, previous FPGA-based GNN training efforts resorted to sampling-based methods with carefully chosen hyper-parameters for algorithm-architecture co-optimizations, to obtain scalability at the cost of stochastic approximation. Gannet is an energy-efficient multi-SLR FPGA-based accelerator for full-batch training for Graph Convolutional Networks (GCN), a popular GNN model. To overcome the above mentioned challenges of full-batch GNN training, we developed efficient modular dataflow and memory subsystem techniques to (1) encourage on-chip data reuse of feature vectors during memory-bound neighbourhood aggregations, (2) enable simultaneous computation of various GNN message-passing steps, and (3) keep several requests in-flight in the memory subsystem. These optimizations mitigate the memory bandwidth related latencies by overlapping them with GNN computation, and are incorporated into deep dataflow-based pipelined architecture of Gannet. Gannet achieves up to $16.74\times$ lower energy consumption per epoch relative to our 32-thread CPU baseline, and up to $2.8\times$ lower energy per epoch relative to the GPU baseline. Our GCN training accelerator outperforms our CPU baseline up to $1.6\times$ in per-epoch running time.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.12701v2</guid>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Kevin Jude Concessao, Unnikrishnan Cheramangalath</dc:creator>
+    </item>
+    <item>
+      <title>INT4 Is All You Need: A Unified Theory of Computing</title>
+      <link>https://arxiv.org/abs/2612.34098</link>
+      <description>arXiv:2612.34098v3 Announce Type: replace 
+Abstract: Modern computing hardware pays a compounding precision-heterogeneity tax across rigid IEEE-754 floating-point islands (FP64, FP32, TF32, FP16, BF16, FP8, FP4) while leaving intermediate precisions unaddressable and inheriting non-associative floating-point drift. Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent. We separate formal theorems with complete proofs and explicit validity boundaries from hardware measurements on NVIDIA H20, Kunlunxin P800, x86_64 AVX-512, and Apple Silicon. Open-source reproduction code and an interactive demonstration are available at https://github.com/z2512690268/allint4_kit and archived at Zenodo DOI 10.5281/zenodo.25429718.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.34098v3</guid>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Keyao Zhang</dc:creator>
+    </item>
+    <item>
+      <title>TSLA: A Task-Specific Learning Adaptation for Semantic Segmentation on Autonomous Vehicles Platform</title>
+      <link>https://arxiv.org/abs/2508.12279</link>
+      <description>arXiv:2508.12279v3 Announce Type: replace-cross 
+Abstract: Autonomous driving platforms encounter diverse driving scenarios, each with varying hardware resources and precision requirements. Given the computational limitations of embedded devices, it is crucial to consider computing costs when deploying on target platforms like the NVIDIA\textsuperscript{\textregistered} DRIVE PX 2. Our objective is to customize the semantic segmentation network according to the computing power and specific scenarios of autonomous driving hardware. We implement dynamic adaptability through a three-tier control mechanism -- width multiplier, classifier depth, and classifier kernel -- allowing fine-grained control over model components based on hardware constraints and task requirements. This adaptability facilitates broad model scaling, targeted refinement of the final layers, and scenario-specific optimization of kernel sizes, leading to improved resource allocation and performance.
+  Additionally, we leverage Bayesian Optimization with surrogate modeling to efficiently explore hyperparameter spaces under tight computational budgets. Our approach addresses scenario-specific and task-specific requirements through automatic parameter search, accommodating the unique computational complexity and accuracy needs of autonomous driving. It scales its Multiply-Accumulate Operations (MACs) for Task-Specific Learning Adaptation (TSLA), resulting in alternative configurations tailored to diverse self-driving tasks. These TSLA customizations maximize computational capacity and model accuracy, optimizing hardware utilization.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2508.12279v3</guid>
+      <category>cs.CV</category>
+      <category>cs.AI</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.1109/TCAD.2024.3491015</arxiv:DOI>
+      <arxiv:journal_reference>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 44, no. 4, pp. 1406-1419, April 2025</arxiv:journal_reference>
+      <dc:creator>Jun Liu, Zhenglun Kong, Pu Zhao, Weihao Zeng, Hao Tang, Xuan Shen, Changdi Yang, Wenbin Zhang, Geng Yuan, Wei Niu, Xue Lin, Yanzhi Wang</dc:creator>
+    </item>
+  </channel>
+</rss>

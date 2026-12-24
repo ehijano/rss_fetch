@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.DB updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.DB</link>
+    <description>cs.DB updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.DB" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 05:41:41 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Saturday</day>
+      <day>Sunday</day>
+    </skipDays>
+    <item>
+      <title>JITHub: An Adaptive, Low-Latency, and Portable Query Compilation Framework</title>
+      <link>https://arxiv.org/abs/2612.37907</link>
+      <description>arXiv:2612.37907v1 Announce Type: new 
+Abstract: Compiling database queries into compact and efficient machine code yields excellent performance. However, query compilation still suffers from three limitations: (1) machine code is specialized to a static plan with inaccurate cardinality estimation, (2) heavy query compilation overhead often exceeds the query execution time and hinders opportunities for dynamic plan adjustments during runtime, and (3) query compilers are tightly coupled to their host engine, causing significant system complexity in implementing them for different DBMSs. To address these challenges, we propose JITHub, a portable framework that uses runtime statistics to optimize query compilation adaptively while reducing compilation latency. To demonstrate portability, we integrate JITHub with two widely used DBMS engines, DuckDB and PostgreSQL, and evaluate it on the Join Order Benchmark (JOB) and the Decision Support Benchmark (DSB). JITHub speeds up PostgreSQL by 3.05x on JOB and 1.65x on DSB, and DuckDB by 2.0x on JOB and 1.08x on DSB, demonstrating the effectiveness of JITHub in accelerating query execution while amortizing the compilation overhead.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37907v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Pei Mu, Bita Asoodeh, Antonio Barbalace, Anderson Chaves Carniel, Amir Shaikhha</dc:creator>
+    </item>
+    <item>
+      <title>IntentGuard: SQL Recovery When the Initial Query Is Wrong</title>
+      <link>https://arxiv.org/abs/2612.38209</link>
+      <description>arXiv:2612.38209v1 Announce Type: new 
+Abstract: When SQL synthesized from natural language times out, preserving equivalence to the failed query can silently reproduce temporal-boundary or join-fanout errors. We present IntentGuard, a pre-execution verifier that compiles a compact structural contract from the user's question and schema DDL, then symbolically screens candidate rewrites via SQL abstract syntax tree analysis before database execution (1.41 ms median, 3.88 ms P99). We formalize a checked relational fragment and prove soundness properties for precision-aware temporal normalization and bottom-up superkey and multiplicity propagation across non-recursive CTEs, subqueries, and scoped outer joins. On ContractSemantics-112, IntentGuard achieves 104/104 correct in-scope verdicts, compared with 55/104 for an unhardened outer-block checker. We evaluate seven PostgreSQL 16 cohorts covering 11.62 million distinct rows, including four prospective cohorts with a frozen verifier, a three-call LLM budget, and a 15-second recovery deadline. On natural timeouts, IntentGuard achieves 59/59 correct recoveries on GPT-4.1 and 38/42 on GPT-4.1-mini, with no silent wrong answers, outperforming prompt-only contracts (25/59 and 11/42) and an LLM contract critic (24/59 and 11/42). On held-out warehouses, it achieves 29/30 correct recoveries without fabricating answers to six ambiguous questions. Under consistent timeout conditions, symbolic screening improves accuracy from 71/96 to 86/96 (p = 0.000061) and reduces silent errors from 17 to 1. We also identify limitations from contract compiler over-abstention and physical scan latency, observing parity with prompt-only recovery (32/60) on a timestamp-free workload derived from BIRD-Dev.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38209v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/publicdomain/zero/1.0/</dc:rights>
+      <dc:creator>Jiaheng Huang, Dingfeng Wang, Huck Boon Soon</dc:creator>
+    </item>
+    <item>
+      <title>Farsight: A Database-Native Framework for LLM-Backed Query Processing</title>
+      <link>https://arxiv.org/abs/2612.38503</link>
+      <description>arXiv:2612.38503v1 Announce Type: new 
+Abstract: Large language and vision models now let analysts pose cross-media queries over relational data such as "list the distinct outcomes across a corpus of dialogues", "join reviews of opposite sentiment", or "flag pricey products whose photo shows a defect". Existing systems contribute two things at once: a language of semantic operators (sem_filter, sem_map, sem_join) for asking such questions, and a custom engine that runs them cheaply. We keep the operators but change the engine. Each operator's output becomes a virtual column, declared in one statement with a domain and an enrichment function; its entries, or cells, are filled on demand by an LLM, an ML model, or an external API, and the analyst's query is plain SQL. Farsight realizes this as middleware over an unmodified SQL engine. For every virtual column a query references, it synthesizes a probe query, ordinary SQL that the database's own optimizer plans and runs, returning the cells whose value can still change the answer; it enriches them in an iterative loop and re-probes until none remain. Relational structure often settles an answer while leaving most cells uncomputed, e.g., a DISTINCT over 361,822 dialogues resolves in 192 model calls. Farsight is lossless: as long as every model output lies in its column's declared domain, the answer is identical to running the model on every cell the query touches, at a fraction of the calls. Enriched cells persist as ordinary data, so later queries reuse them.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38503v1</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra</dc:creator>
+    </item>
+    <item>
+      <title>PRISM: Dynamic Pricing System for Vector Retrieval Services</title>
+      <link>https://arxiv.org/abs/2612.38609</link>
+      <description>arXiv:2612.38609v1 Announce Type: new 
+Abstract: Dynamic pricing can improve the reward of vector retrieval services by balancing retrieval quality, computational cost, and buyer demand. This presents two main challenges: (1) selecting an appropriate retrieval configuration for each query with low online overhead, and (2) accurately and interpretably learning marketplace demand, including buyers' willingness to pay and their sensitivity to retrieval quality and latency. However, existing state-of-the-art methods fall into two extremes. Static methods avoid online exploration but cannot adapt to constantly changing marketplace demand. Online methods adopt black-box multi-armed bandits to explore retrieval configurations and prices, resulting in cold-start inefficiency and poor interpretability. To address these challenges, we propose PRISM, a dynamic pricing system that separates offline-profileable system information from unobservable marketplace demand learned online and integrates both to jointly optimize retrieval configurations and prices for each query. PRISM profiles retrieval configurations offline, enabling low-cost evaluation of candidate configurations for each query while executing only the final selected one. To learn marketplace demand, PRISM uses a two-dimensional probit model to estimate buyers' willingness to pay from acceptance feedback. It further uses a three-dimensional residual logit model to estimate market sensitivity to retrieval quality and latency from post-retrieval satisfaction feedback. By considering both buyer acceptance and satisfaction, PRISM estimates the expected reward of each retrieval configuration-price plan and selects the best one. Extensive experiments show that PRISM consistently outperforms baselines, improving average reward by 32.45%-94.56%, reducing cumulative regret by 72.69%-83.16%, and decreasing end-to-end pricing latency by 26.53%-42.42% compared with the state-of-the-art VTHB.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38609v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Xueya Zhang, Guoxin Kang, Lei Wang, Wanling Gao, Zhouning Tan, Jianfeng Zhan</dc:creator>
+    </item>
+    <item>
+      <title>The INTENT Ontology: An Ontology for Intent-based Data Operation in the Computing Continuum</title>
+      <link>https://arxiv.org/abs/2612.38793</link>
+      <description>arXiv:2612.38793v1 Announce Type: new 
+Abstract: The computing continuum, including cloud, edge, and Internet of Things (IoT) domains, offers opportunities for scalable, energy efficient, and real-time data processing. However, interoperability remains a major issue in bridging people's intentions and resources, due to their dynamic, distributed and heterogeneous nature. Managing operations across the computing continuum remains challenging. This paper introduces a new ontology for intent-based data operations in the computing continuum. Our ontology is developed as part of the INTEND research project and provides a standardized, machine-readable framework to express high-level intents that may include multiple goals and requests, such as data storage, processing, or transfer, while abstracting the underlying infrastructure and technologies. The INTENT ontology connects, in a single model, the different domains involved in turning a user request into the deployment of applications: users understood as natural persons, intents initially expressed in natural language, business and user resources, applications that can be deployed, and the workflow aimed at managing and organizing these domains. It explicitly models key components of the intent lifecycle, including intent managers and intent reports, supporting transparency, traceability, and interoperability. The INTENT ontology is built upon the TM Forum, W3C, PROV-O, FOAF, ORG, SOSA ontologies. We validate the ontology on an industrial use case from FILL GmbH, a machine-tool manufacturer and partner of the INTEND project, using 53 natural-language intents. The novelty of the INTENT ontology lies in enabling intent-based interactions through structured representation of user high-level goals, such as the deployment of applications in the computing continuum with latency constraints, while supporting their translation into executable actions and the reporting on their fulfillment.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38793v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Lorenzo Balzotti, Donatella Firmani, Francesco Leotta, Andrea Piermartini, Jacopo Rossi, Verena Pietsch, Valerio Frascolla, Hui Song, Dumitru Roman, Rustem Dautov, Ioan Toma, Hyunwhan Joe, Hong-Gee Kim, Alexandre Ulisses, Ahmed Khalid</dc:creator>
+    </item>
+    <item>
+      <title>PBench - Benchmarking Relational Provenance Systems (Extended Version)</title>
+      <link>https://arxiv.org/abs/2612.39600</link>
+      <description>arXiv:2612.39600v1 Announce Type: new 
+Abstract: Data provenance is fundamental to establishing trust in data, debugging complex computations, explaining query outcomes, and supporting auditing and compliance. Over the past two decades, several relational provenance systems have been proposed, but comparing them remains difficult because they differ not only in runtime, but also in the provenance models they support, the SQL features they handle, the representation they produce, and the extent to which captured provenance can support downstream tasks. Existing evaluations typically focus on a subset of these dimensions, making it difficult to understand the practical trade-offs among competing designs. We present PBench, the first benchmark for relational provenance systems that evaluates these dimensions jointly. Using PBench, we compare four representative provenance systems - GProM, ProvSQL, SQLProv, and SmokedDuck. Our results reveal clear trade-offs between capture cost, storage overhead, provenance expressiveness, and downstream utility.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39600v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Pengyuan Li, Davood Rafiei, Boris Glavic</dc:creator>
+    </item>
+    <item>
+      <title>From Open-World Ontologies to Runtime Assurance Contracts: An Event-Sourced Knowledge Graph Architecture</title>
+      <link>https://arxiv.org/abs/2612.37956</link>
+      <description>arXiv:2612.37956v1 Announce Type: cross 
+Abstract: Moving from file exchange at BIM Stage 2 to Digital Twin Construction at ISO 19650 Stage 3 requires machine-interpretable schemas and enforceable decision rules. Modular construction ontologies rarely reach live site control due to four mismatches: monolithic ifcOWL reasoning latency; OWL's Open-World Assumption (OWA), which treats missing BIM properties and uninspected hidden works as non-violations; in-place updates that erase 4D history and push payment trust toward blockchains; and missing version-bound revocation after engineering design changes. We pair the four-layer TRACE framework with three-valued Runtime Assurance Contracts (RAC) in an event-sourced architecture, TRACE-aec-kg. A single Competency-Question-driven schema aligned with BOT, DiCon, QUDT, PROV-O, and a federated procurement namespace (pkg:) compiles into an operational property graph, an ISO 19650 Stage 3 OWL/SHACL/SKOS bundle, and an Apache Ossie OLAP model. Six non-compensatory gates evaluate requests over {PASS, VIOLATION, UNDETERMINED}, blocking silent pass-through and expiring approvals across bounded topological DesignChange cascades. Across 20 probes on an IFC4 facility (Site Alpha), executed baselines authorize 10/14 unsafe or incomplete cases under OWL OWA, 12/14 under weighted scoring, 14/14 under structural SHACL shapes alone, and 6/14 under unversioned binary SHACL with 15 SPARQL rules; RAC authorizes none, matches 19/20 target verdicts (ETC_REPLAY = 1.000), and limits DC-2026-01 to 4/11 elements (held-out IfcEditBench: recall 0.693, precision 0.428, median 18). On a fixed-horizon (H = 365 days) Prozorro benchmark (n = 3,095, sealed test n = 831, 4.45% positives), an auxiliary zero-token score (L2a) can prioritize human review but feeds no gate; its ranking (ROC-AUC = 0.921) is comparable to budget alone (0.918). Entity resolution makes 0/344 false contractor merges on the federated n = 179 slice.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.37956v1</guid>
+      <category>cs.AI</category>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Serhii Zabolotnii</dc:creator>
+    </item>
+    <item>
+      <title>PUCS MinHash: Product-Union Consistent Sampling for Product Jaccard Similarity Estimation</title>
+      <link>https://arxiv.org/abs/2612.38366</link>
+      <description>arXiv:2612.38366v1 Announce Type: cross 
+Abstract: Jaccard similarity underpins large-scale similarity search, and MinHash is its canonical locality-sensitive hashing (LSH) family. For real-valued vectors, existing MinHash methods target the weighted Jaccard similarity ($J_{wt}$), which uses element-wise minimum and maximum. We study a different measure, the Product Jaccard index ($J_{prod}$), which replaces the minimum with a product and the maximum with a probabilistic sum. $J_{prod}$ arises wherever fractional values behave as independent occurrence probabilities: it is the ratio of the expected intersection to the expected union of independently sampled realizations, the expected overlap of rasterized shapes placed at random within grid cells, and the coefficient underlying the soft Jaccard objective used in image segmentation. Yet no MinHash scheme estimates $J_{prod}$: standard weighted MinHash converges to $J_{wt}$, not $J_{prod}$. We introduce Product-Union Consistent Sampling (PUCS), the first MinHash-style sketch for $J_{prod}$. PUCS models each vector element as an independent Poisson race whose arrivals are thinned by the element's magnitude, so that two objects collide exactly when their earliest retained arrival coincides. We prove that PUCS satisfies the exact collision identity $\Pr[h(A)=h(B)] = J_{prod}(A,B)$ for all distinct $A, B \in [0,1]^d$, while identical inputs always collide. PUCS recovers classical MinHash on binary inputs, and we show that $1 - J_{prod}$ satisfies the triangle inequality. Across geospatial polygon vectors and cheminformatics fingerprints, PUCS yields low-error estimates of $J_{prod}$. For geospatial vectors, it attains a target accuracy at shorter signature lengths than existing weighted MinHash baselines. Integrated into a filter-and-refine LSH system, PUCS enables accurate, scalable approximate nearest-neighbor search, with higher recall than FAISS-LSH on shape-similarity queries.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38366v1</guid>
+      <category>cs.DS</category>
+      <category>cs.DB</category>
+      <category>cs.IR</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Raja Sunkara, Alima Subedi, Sankalpa Pokharel, Sai Yashwanth Rohith Sathinapalli, Oluwadamilola Durowoju, Satish Puri</dc:creator>
+    </item>
+    <item>
+      <title>Missing Value Replacement in Strings and Applications</title>
+      <link>https://arxiv.org/abs/2612.39154</link>
+      <description>arXiv:2612.39154v1 Announce Type: cross 
+Abstract: Missing values arise routinely in real-world sequential (string) datasets due to: (1) imprecise data measurements; (2) flexible sequence modeling, such as binding profiles of molecular sequences; or (3) the existence of confidential information in a dataset which has been deleted deliberately for privacy protection. In order to analyze such datasets, it is often important to replace each missing value, with one or more valid letters, in an efficient and effective way. Here we formalize this task as a combinatorial optimization problem: the set of constraints includes the context of the missing value (i.e., its vicinity) as well as a finite set of user-defined forbidden patterns, modeling, for instance, implausible or confidential patterns; and the objective function seeks to minimize the number of new letters we introduce. Algorithmically, our problem translates to finding shortest paths in special graphs that contain forbidden edges representing the forbidden patterns. Our work makes the following contributions: (1) we design a linear-time algorithm to solve this problem for strings over constant-sized alphabets; (2) we show how our algorithm can be effortlessly applied to fully sanitize a private string in the presence of a set of fixed-length forbidden patterns [Bernardini et al., ACM TKDD 2021]; (3) we propose a methodology for sanitizing and clustering a collection of private strings that utilizes our algorithm and an effective and efficiently computable distance measure; and (4) we present extensive experimental results showing that our methodology can efficiently sanitize a collection of private strings while preserving clustering quality, outperforming the state of the art and baselines. To arrive at our theoretical results, we employ techniques from formal languages and combinatorial pattern matching.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39154v1</guid>
+      <category>cs.DS</category>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1007/s10618-024-01074-3</arxiv:DOI>
+      <arxiv:journal_reference>Data Mining and Knowledge Discovery 39(2):12, 2025</arxiv:journal_reference>
+      <dc:creator>Giulia Bernardini, Chang Liu, Grigorios Loukides, Alberto Marchetti-Spaccamela, Solon P. Pissis, Leen Stougie, Michelle Sweering</dc:creator>
+    </item>
+    <item>
+      <title>PRICE: A Pretrained Model for Cross-Database Cardinality Estimation</title>
+      <link>https://arxiv.org/abs/2406.01027</link>
+      <description>arXiv:2406.01027v2 Announce Type: replace 
+Abstract: Cardinality estimation (CardEst) is essential for optimizing query execution plans. Recent ML-based CardEst methods achieve high accuracy but face deployment challenges due to high preparation costs and lack of transferability across databases. In this paper, we propose PRICE, a PRetrained multI-table CardEst model, which addresses these limitations. PRICE takes low-level but transferable features w.r.t. data distributions and query information and elegantly applies self-attention models to learn meta-knowledge to compute cardinality in any database. It is generally applicable to any unseen new database to attain high estimation accuracy, while its preparation cost is as little as the basic one-dimensional histogram-based CardEst methods. Moreover, PRICE can be finetuned to further enhance its performance on any specific database.
+  We pretrained PRICE using 30 diverse datasets, completing the process in about 5 hours with a resulting model size of only about 40MB. Evaluations show that PRICE consistently outperforms existing methods, achieving the highest estimation accuracy on several unseen databases and generating faster execution plans with lower overhead. After finetuning with a small volume of databasespecific queries, PRICE could even find plans very close to the optimal ones. Meanwhile, PRICE is generally applicable to different settings such as data updates, data scaling, and query workload shifts. We have made all of our data and codes publicly available at https://github.com/StCarmen/PRICE.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2406.01027v2</guid>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.14778/3712221.3712231</arxiv:DOI>
+      <dc:creator>Tianjing Zeng, Junwei Lan, Jiahong Ma, Wenqing Wei, Rong Zhu, Pengfei Li, Bolin Ding, Defu Lian, Zhewei Wei, Jingren Zhou</dc:creator>
+    </item>
+    <item>
+      <title>The Climate Change Knowledge Graph: Linking Climate Models, Simulations, and Projections for Climate Services</title>
+      <link>https://arxiv.org/abs/2602.19786</link>
+      <description>arXiv:2602.19786v2 Announce Type: replace 
+Abstract: Climate services rely on model-based climate projections, produced by many climate models under several emissions scenarios and published as a large number of datasets by international and national projects. Finding the relevant datasets and understanding how they relate to each other requires piecing together the search interfaces of data portals, their metadata, and community vocabularies. The Climate Change Knowledge Graph (CCKG) integrates these sources in a single graph. It describes about 616,000 datasets and over 2,800 simulations of three related projects: CMIP5, its regional downscaling in CORDEX, and the UK national projections UKCP18. Each model, simulation, and variable has one identity across the projects, the derivations from global simulations to national products are explicit, and climate hazards are linked to the indices and variables that quantify them. Developed with climate service experts, the knowledge graph is openly available under a CC BY 4.0 licence through a SPARQL endpoint, dereferenceable identifiers, and archived dumps, and can be rebuilt from its sources with a published workflow.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2602.19786v2</guid>
+      <category>cs.DB</category>
+      <category>cs.AI</category>
+      <category>cs.CY</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Miguel Ceriani, Fiorela Ciroku, Alessandro Russo, Massimiliano Schembri, Anrijs Abele, Fai Fung, Neha Mittal, Vito Trianni, Andrea Giovanni Nuzzolese</dc:creator>
+    </item>
+    <item>
+      <title>A benchmark suite of intracellular Boolean model variants and multiscale simulations for computational biology</title>
+      <link>https://arxiv.org/abs/2606.18215</link>
+      <description>arXiv:2606.18215v2 Announce Type: replace 
+Abstract: We present PhysiBench, an open resource for developing and evaluating computational methods in systems biology, comprising a benchmark suite of 1,995 executable intracellular Boolean regulatory network variants and a dataset of 1,800,000 time-resolved multiscale stochastic simulations. The benchmark models are derived from seven published Boolean networks spanning cell-cycle control, developmental patterning, cancer signaling, immune response, and cell-fate decisions, and are executable in the PhysiBoSS/PhysiCell multiscale simulation framework. Model variants are generated through mutation-based model construction, online behavioral selection, and offline sensitivity screening. The trajectory dataset is produced from 60 selected models under systematically sampled stimulation protocols and five initial cell-population configurations shared by all selected models. Each trajectory is linked to its model identifier, input-parameter file, stochastic seed, and cell-level output file. PhysiBench supports direct simulation, surrogate modeling, data-driven inference, simulation-based optimization, and comparative benchmarking. Technical validation includes file-integrity and executability checks, graph-based structural diversity analyses, and behavioral heterogeneity assessment from multiscale simulation outputs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2606.18215v2</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+      <dc:creator>Riccardo Smeriglio, Marco Masera, Roberta Bardini, Alessandro Savino, Stefano Di Carlo</dc:creator>
+    </item>
+    <item>
+      <title>MESSY DATETIMES: A Benchmark for Real-World Datetime Normalization</title>
+      <link>https://arxiv.org/abs/2612.09501</link>
+      <description>arXiv:2612.09501v2 Announce Type: replace 
+Abstract: We introduce MESSY DATETIMES, a benchmark for evaluating datetime normalization on real-world datetimes in the context of ETL. Unlike datasets that present datetimes in a few standard forms, rewrite dates into other forms, or generate datetimes synthetically, MESSY DATETIMES comprises verbatim values as published on the web, in over 13k distinct patterns, with month and weekday names in many languages and scripts, day-first and month-first orders, 12-hour clocks, time zones, and values that do not hold a complete date. The benchmark is derived from the 136.8 billion records of the 2024-12 Web Data Commons corpus and contains 2.5 million distinct non-canonical datetime values in three quality tiers. In an ETL pipeline, a record whose datetime is not parsed correctly either fails to load with an exception, requiring manual intervention, or, worse, loads silently with a NULL or with a wrong datetime. The benchmark has two tasks: parsing, converting a value that holds a complete date to ISO 8601, and abstention, declining a value that is not a complete date. The evaluation covers 171 configurations of rule-based parsers and language models. No rule-based configuration achieves more than 91.4% accuracy over both tasks. The best language model, a proprietary one, reaches 99.3%, but requires external API calls and incurs latency and cost; the best local model reaches 97.9%. Silent errors are common: 16 of the 27 rule-based configurations return a wrong or made-up datetime for more than 5% of the records. The results show three options for practitioners: enable the strict setting of a rule-based parser, which removes most of its silent errors; place a strict rule-based parser in front of a language model; and, for single-format columns, use a parser written by a language model per column. The second and third recover most of the accuracy gap at a fraction of the latency.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.09501v2</guid>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Edward Gaere, Florian von Wangenheim</dc:creator>
+    </item>
+    <item>
+      <title>Two Missing Facts: Knowledge-Equal Evaluation of a Context Layer on Two Benchmarks</title>
+      <link>https://arxiv.org/abs/2609.22259</link>
+      <description>arXiv:2609.22259v2 Announce Type: replace-cross 
+Abstract: Data agents are increasingly given a context layer, such as a semantic layer or a data contract, and its value is measured by running the agent with and without it. That comparison mixes two effects: the knowledge the layer adds and the tools that deliver it. The difference matters, because knowledge can often be written into documentation a team already has. We separate the two for one layer, a data contract that agents query through lookup tools. On the hard tasks of the DABStep benchmark, three models are 20 to 41 percentage points more accurate with the contract than with the benchmark's own manual. The tools alone do not produce this gain: emptied of its knowledge, the contract did not reproduce it on any of seven models. Stating two missing facts is enough to close most of it. The manual never says that an empty list in a fee rule means "all", or that the fees of all matching rules add up. Six added sentences saying so close 90% of the gap on one model and all of it on the other two; a placebo note, tested on the first model, made no difference. Once the contract and the prompt state the same facts equally plainly, we detect no accuracy advantage for looking them up over pasting them in, on DABStep, on LiveSQLBench or on two sets of questions we constructed. Lookup does become cheaper as the contract grows: at four databases, pasting costs 1.7 to 2.4 times as much. Two facts will not always be enough. LiveSQLBench's documentation leaves the answer open on 132 of 302 tasks, by two model raters' judgment, but the gaps seem specific to each task. We conclude that a context layer should be compared with a baseline that holds the same knowledge; otherwise the comparison may credit the layer for what the documentation left out.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2609.22259v2</guid>
+      <category>cs.CL</category>
+      <category>cs.AI</category>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Qing Ye</dc:creator>
+    </item>
+    <item>
+      <title>EnvLunch: The Environment as a Free Lunch for Learning to Interact</title>
+      <link>https://arxiv.org/abs/2610.33817</link>
+      <description>arXiv:2610.33817v2 Announce Type: replace-cross 
+Abstract: For agentic data analysis, language-model agents often require a large number of annotated tasks to learn how to interact effectively with executable environments (i.e., databases). While high-quality annotated tasks require heavy manual effort, an executable environment already provides rich interaction structure and verifiable outcomes. In this sense, the environment itself offers a free lunch, an additional set of verifiable tasks that require no human annotation. We propose EnvLunch, a warm-up stage that turns this environmental signal into agent training without human-written or model-generated task descriptions, before downstream agentic reinforcement learning. EnvLunch samples valid action trajectories, executes them to obtain final observations, and trains an agent to recover a functionally equivalent trajectory given only its final observation. This label-free warm-up enables the model to outperform the baseline by over 9 points on average across all downstream training budgets, and with few labels, the baseline needs 8 to 32 times as many annotated examples to match the accuracy that the EnvLunch model reaches at its smallest training budget. Letting the environment alone define the task yields a larger gain than having the model write its own tasks over the same environments, and this warm-up also improves fine-tuning on benchmarks beyond data analysis. EnvLunch therefore saves annotated tasks and provides a better starting point for fine-tuning agentic models when such tasks are limited.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2610.33817v2</guid>
+      <category>cs.AI</category>
+      <category>cs.CL</category>
+      <category>cs.DB</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Wei Liu, Min Gao, Yali Du, Yulan He</dc:creator>
+    </item>
+  </channel>
+</rss>

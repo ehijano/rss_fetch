@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.OS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.OS</link>
+    <description>cs.OS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.OS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 05:42:03 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Saturday</day>
+      <day>Sunday</day>
+    </skipDays>
+    <item>
+      <title>Crumple: Compact Radix Page Tables for Fast Address Translation</title>
+      <link>https://arxiv.org/abs/2612.38019</link>
+      <description>arXiv:2612.38019v1 Announce Type: new 
+Abstract: Virtual memory translation is a critical component of modern systems but incurs significant overhead due to TLB misses and multi-level page-table walks. As memory capacities scale to terabytes and beyond, these overheads increasingly impact execution time. While prior work has focused on reducing page-table walk depth, we observe that latency is frequently dominated by fetching leaf-level page table entries (PTEs), which are numerous, poorly cached, and frequently accessed.
+  We present Crumple, a hardware-software co-designed page table architecture that reduces translation overhead by compressing PTEs rather than shortening walk depth. Crumple replaces conventional page frame numbers with compact encodings using tiny-pointer allocation, reducing PTE size by $4\times$, which significantly improves both Page Walk Cache (PWC) utilization and data cache locality across all page-table levels, including the leaf level. Crumple preserves standard radix-tree walk semantics while introducing mechanisms for efficient decoding, huge-page support and multi-process sharing.
+  We implement Crumple in Linux and evaluate it using full-system simulation. Across diverse memory-intensive workloads, Crumple achieves geometric mean page-walk and execution speedups of $1.58\times$ and $1.17\times$, respectively, while reducing user-space page table memory footprint by 74.8%. Our results demonstrate that compressing page table entries is an effective and complementary approach to accelerating address translation in modern systems.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38019v1</guid>
+      <category>cs.OS</category>
+      <category>cs.AR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yuqi Mai, Xilin Tang, Simon Bertron, Linfeng He, Martin Farach-Colton, Sudarsun Kannan, Bill Kuszmaul, Alex Conway</dc:creator>
+    </item>
+    <item>
+      <title>SBox: System Call Interposition for User-Space Sandboxing</title>
+      <link>https://arxiv.org/abs/2612.39046</link>
+      <description>arXiv:2612.39046v1 Announce Type: new 
+Abstract: User-space sandboxes such as gVisor isolate untrusted code in multi-tenant clouds to support workloads from serverless functions to AI agents. Sandboxes rely on a system call interception layer which must be fast, secure, and support a wide range of unmodified applications. Yet, existing interception mechanisms face a fundamental trade-off between security and performance, while recent efforts to achieve both fall short of application support, precluding applications written in languages such as Go and JavaScript. We present SBox, the first system call interception mechanism that provides all three. SBox routes system calls through a user-space call gate that attaches a secret token to each system call. An in-kernel BPF validator authenticates system call requests and rejects the ones without a valid token. We demonstrate how a single CPU register holding the secret token is enough to root the security properties of the system call interposition layer. As a result, SBox requires no kernel modifications, MPK, or SUD, and supports unmodified binaries, JIT-compiled code, and the full Linux system call interface. We use SBox to sandbox FaaS workloads and integrate it into three user-space sandboxes: PKRU-Safe, mbox, and gVisor. Results show that SBox outperforms the best existing secure system call interception mechanism by up to 1.63x in FaaS, 2.12x in mbox, 3.65x in gVisor, and 4.41x in PKRU-Safe.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39046v1</guid>
+      <category>cs.OS</category>
+      <category>cs.CR</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Miguel Louren\c{c}o, Rudi Horn, Matthias Neugschwandtner, Nuno Santos, Rodrigo Bruno</dc:creator>
+    </item>
+    <item>
+      <title>Dusa: A Residency-Driven File System for CXL-SSDs</title>
+      <link>https://arxiv.org/abs/2612.39618</link>
+      <description>arXiv:2612.39618v1 Announce Type: new 
+Abstract: CXL-based solid-state drives (CXL-SSDs) promise memory-speed persistence at SSD capacity by exposing NAND flash through a persistent DRAM cache. Realizing this promise requires avoiding expensive cache misses and moving data between DRAM and NAND in bulk. Simply adding prefetching to existing file systems is insufficient, even when it achieves near-perfect cache hit rates.
+  We present Dusa, a file system for unmodified CXL-SSDs built around a key insight: residency, rather than sequentiality, should drive write placement. Dusa uses resident segments as a persistent write buffer, replenishing their free space by swapping segments between DRAM and NAND in bulk without relocating live file data. Dusa organizes metadata updates to avoid cache misses and packs them into shared pages to reduce write amplification. We also develop Fidi, a software-based residency manager that tracks cache contents and controls which pages are evicted without modifying device firmware.
+  On Samsung's CMM-H, Dusa achieves a geometric-mean speedup of 2.6$\times$ over the fastest of four existing file systems on Filebench workloads, and outperforms F2FS enhanced with prefetching by 1.2-3.8$\times$. Dusa reduces synchronous append latency by 66-95% and sustains write throughput near the device's bulk page-replacement bandwidth. Even without Fidi or vendor cache-control commands, Dusa outperforms the fastest baseline by 2.1$\times$ (geometric mean).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39618v1</guid>
+      <category>cs.OS</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Yibo Huang, Qirong Xia, Nam Sung Kim, Vijay Chidambaram, Dixin Tang, Emmett Witchel</dc:creator>
+    </item>
+    <item>
+      <title>Securing Agentic AI with OS-Level Intent-Driven Capabilities</title>
+      <link>https://arxiv.org/abs/2612.38895</link>
+      <description>arXiv:2612.38895v1 Announce Type: cross 
+Abstract: AI agents are increasingly deployed to perform complex real-world tasks, enabling unprecedented levels of automation and flexibility. However, this emerging paradigm challenges existing system-level security models, which were designed around static and identity-based authorization. Such authorization mechanisms are poorly suited to AI agents, whose resource needs can vary substantially depending on the agent's task and external environment. This mismatch has introduced a new class of security vulnerabilities, including indirect prompt injection and poisoned agent skills, which can lead to unauthorized actions such as data exfiltration and remote code execution. In this vision paper, we argue that securing agentic AI systems requires rethinking authorization at the operating-system boundary. We propose "intent-driven capabilities", a new authorization abstraction that dynamically derives task-specific resource bounds from the user's prompt and enforces least-privilege access. This approach provides a natural security foundation for next-generation agentic sandboxes.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.38895v1</guid>
+      <category>cs.AI</category>
+      <category>cs.OS</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by-sa/4.0/</dc:rights>
+      <dc:creator>Miguel Louren\c{c}o, Matthias Neugschwandtner, Nuno Santos, Rodrigo Bruno</dc:creator>
+    </item>
+    <item>
+      <title>Characterizing and Optimizing LLM Serving on Chiplet GPUs</title>
+      <link>https://arxiv.org/abs/2612.39729</link>
+      <description>arXiv:2612.39729v1 Announce Type: cross 
+Abstract: The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging because interference spans chiplet boundaries and depends on transfer direction, concurrency, synchronization, and placement. Existing solutions lack visibility into cross-chiplet interactions, overlook physical resource boundaries, or fail to isolate shared resources.
+  In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical link asymmetry, and insufficient die-level isolation. Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server. Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.39729v1</guid>
+      <category>cs.DC</category>
+      <category>cs.AR</category>
+      <category>cs.LG</category>
+      <category>cs.OS</category>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Chihan Cui, Yang Zhou, Ming Liu</dc:creator>
+    </item>
+  </channel>
+</rss>
