@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.OS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.OS</link>
+    <description>cs.OS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.OS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 25 Dec 2026 05:15:55 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Rill: Reclaiming Memory from Live Agent MicroVMs</title>
+      <link>https://arxiv.org/abs/2612.40713</link>
+      <description>arXiv:2612.40713v1 Announce Type: new 
+Abstract: Interactive AI agents frequently leave microVMs idle for seconds while waiting for a language model to choose the next action. At hundreds of concurrent microVMs per host, reclaiming memory during these waits without penalizing the next tool call is difficult: a tool boundary does not authorize discarding persistent desktop or browser state, and evicting a 2 MiB huge page does not mean the next call will need all 512 subpages. We present Rill, a Linux host and guest-host memory manager for live agent microVMs. On the host, Rill combines per-VM tool activity with MGLRU page generations, maps verified zero snapshot extents for huge-page allocation, evicts intact huge pages with batchedArm TLB invalidations, packs cold compressed objects into256 KiB sequential SSD writes via compressed log write-back (CLW), and restores single 4KiB pages on demand under a unified pressure controller. Across the guest-host boundary, Rill's layout-aware, no-split handoff groups per-invocation allocations to coalesce intact 2 MiB blocks for native reporting and returns verified free subpages only in already-fragmented blocks. On a 384-CPU, 1 TiB Arm server, Rill completed 720/768 OSWorld desktop trajectories without a failed step (vs. 0/768 on stock openEuler Linux6.6; memory PSI 0.48% vs. 45.2%, zero stalls vs. 4.1 M) and751/768 WebArena browser trajectories (vs. 698/768; PSI0.68% vs. 29.0%, shell p99 78.9s Vs. 171.0s, zero timeouts or502/504 errors). In controlled replays, guest handoff caused zero THP splits (94.6% vs. 9.9% WebArena THP under legacy ballooning) and cut tool time by 18.2% on OS World and 25.1% on WebArena; at 768 VMs, it lowered OSWorld waiting RSS by 3.3% and CLW writes by 22.7% while raising successor p99 (12.94 to 14.23 s), whereas WebArena showed no handoff gain.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.40713v1</guid>
+      <category>cs.OS</category>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Xinkui Zhao, Yifan Zhang, Ruixin Huang</dc:creator>
+    </item>
+    <item>
+      <title>REFORGE: \underline{Re}thinking KV Management \underline{for} Efficient \underline{Ge}nerative Recommendation Serving</title>
+      <link>https://arxiv.org/abs/2612.40988</link>
+      <description>arXiv:2612.40988v1 Announce Type: new 
+Abstract: Generative recommendation (GR) has emerged as a promising paradigm for ranking over long user interaction histories, but efficient serving still remains challenging. Existing systems mainly follow two paradigms: full recomputation incurs excessive online NPU computation, while full KV caching reduces computation at the cost of a prohibitive cache footprint and expensive remote KV accesses. Moreover, KV cache optimizations from LLM serving rely on shared or similar content across requests and do not capture the heterogeneous structure of the GR history KV cache.
+  To enable efficient long-history GR serving, we present REFORGE, a system that jointly optimizes KV management and NPU configuration. Our key insight is to manage action-KV and item-KV differently: the small action space enables intra-user reuse, while the large item space calls for hybrid caching and recomputation. Based on this insight, REFORGE makes three contributions. First, it reuses highly similar action-KV within local history windows, reducing redundant storage and memory accesses while preserving recommendation quality. Second, it combines user-activity-aware KV placement with cost-guided selective item-KV recomputation, balancing remote KV access and NPU computation. Third, it introduces an area-normalized Cube/Vector cycle metric and searches area- and power-constrained NPU configurations that better match GR execution. Evaluations on real-world recommendation datasets show that REFORGE improves serving throughput by an average of $3.035\times$ over full KV caching with negligible accuracy loss.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.40988v1</guid>
+      <category>cs.OS</category>
+      <category>cs.AR</category>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Ruiyang Chen, Pingyi Huo, Zhuoran Song, Yihan Lu, Xiaolong Lin, Haozhe Jiang, Baolong Cui, Tingkai Wang, Xiaoyao Liang, Yunfei Du, Haibing Guan</dc:creator>
+    </item>
+    <item>
+      <title>Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed</title>
+      <link>https://arxiv.org/abs/2612.40458</link>
+      <description>arXiv:2612.40458v1 Announce Type: cross 
+Abstract: We present Rivus, a distributed KV caching framework that serves remote CPU KV cache at near-GPU speed. Rivus achieves this through a sophisticated data plane with three key capabilities: (1) eliminating RDMA transfer fragmentation caused by PagedAttention, (2) overlapping layer-wise remote transfers with prefill computation, and (3) minimizing interference with GPU forward execution. Consequently, when the entire KV cache resides in remote CPU memory instead of local GPU HBM, Rivus achieves 95.4-99.7% of local-GPU performance across 16K-128K prefixes and 2K-8K extends (66.7-98.5% cache hit rate). To sustain this data plane across a cluster, where a single node can handle many concurrent transfers (KV load/offload, prefill-to-decode), Rivus schedules them within the compute overlap window at the minimum bandwidth required to complete on time, and adapts the control plane to support such transfers. Evaluated across frontier models (GLM-5.3, DeepSeek-V4-Pro, Llama 4 Maverick) and representative workloads, Rivus achieves up to 19.9x lower time-to-first-token (TTFT) and up to 3.13x higher prefill-heavy throughput at matched TTFT than three baselines (Mooncake, LMCache, FlexKV).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.40458v1</guid>
+      <category>cs.DC</category>
+      <category>cs.LG</category>
+      <category>cs.OS</category>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zhuoran Zhu, Hao Lin, Yida Wang, Yiming Zhou, Quanlu Zhang, Xiuhong Li, Zhenhua Li, Kangdi Chen, Jinming Ma, Chenghao Zhou, Xu Fu, Jialing Zhang, Ke Hong, Chao Yu, Boxun Li, Guohao Dai, Yu Wang</dc:creator>
+    </item>
+  </channel>
+</rss>
