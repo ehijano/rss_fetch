@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.PL updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.PL</link>
+    <description>cs.PL updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.PL" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 31 Dec 2026 05:31:33 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Compositional Semantics and Verified Compilation for Finite-Buffer Dynamic Dataflow Hardware</title>
+      <link>https://arxiv.org/abs/2612.48525</link>
+      <description>arXiv:2612.48525v1 Announce Type: new 
+Abstract: Accelerators from dynamically scheduled high-level synthesis (HLS) and dataflow arrays execute control- and memory-intensive code efficiently by firing processing elements (PEs) asynchronously. Compiling C to such hardware uses multi-pass graph rewrites, where any pass bug risks wrong results, memory races, or deadlocks. Modular verification needs isolated subcircuit semantics, yet finite-FIFO back-pressure, stateful control gates, and banked memory tie subcircuits to external buffers and firing orders. Operational proofs thus lack local substitution, Kahn streams assume unbounded queues, and putting concurrency in one denotation re-couples subcircuits globally. Since dataflow hardware runs each kernel from empty buffers to a clean reset, we evaluate behavior along a structured serial schedule and lift to asynchronous firing orders separately. At FIFO capacity two or more, our semantics drops queues and PE states with exact bidirectional adequacy to finite-FIFO serial runs, modeling subcircuits as partial functions on boundary ports and memory for local substitution. Under clean reset, finite capacity excludes cyclic loop dependencies, so any connected, normally wired unscheduled graph admits a covering schedule if and only if it avoids three local controller anomalies. In Rocq 9.1 without admitted proofs or custom axioms, we verify a four-pass C compiler: port-renaming transport and computed-address logs verify multi-bank lowering, copy elimination, and constant folding, and trace projection verifies dead-PE pruning. Terminating runs accessing their declared banks finish without deadlock or races, preserving memory and outputs across all asynchronous firing orders. On 13 C kernels across FPGA synthesis and a dataflow simulator, our passes cut lowered PEs by 49.3% and average within 4% of an unverified LLVM compiler's LUT area.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.48525v1</guid>
+      <category>cs.PL</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yi Huang, Xiangyu Kong, Min Zhou, Yangdong Deng, Jianfeng Zhu, Aoyang Zhang, Leibo Liu</dc:creator>
+    </item>
+    <item>
+      <title>SNLIR: Can Repair Dependencies Guide Schedule Search in LLM-Assisted GPU Programming?</title>
+      <link>https://arxiv.org/abs/2612.48983</link>
+      <description>arXiv:2612.48983v1 Announce Type: new 
+Abstract: Changing a GPU schedule can invalidate several kernels at once. A generator that tracks those dependencies knows what it must repair. Can it also use them to decide which schedule to try next? We present SNLIR, a structured natural language intermediate representation that separates a trial assignment from a lasting commitment. Plugins reopen choices in response to evidence and propagate changes to their users. In controlled repairs, changing two of 32 modules saved 93% of source emission. In graph attention, however, SNLIR trailed a source generator with the same plugins by 4.03 percentage points after ten proposals. We trace 2.49 points to the schedules visited and 1.54 to selection among them. Across 41,088 directed revisions of 896 GPU schedules, the affected set added little predictive power beyond the fields being edited. We test this distinction with a controller that ranks expected improvement per unit of revision work. It reached the best measured rendering schedule from all 64 starts, yet a permuted dependency map did too. On graph attention, unrestricted expected improvement reduced the mean gap from 6.28% to 3.78% on 50 paired starts. These results separate the dependencies needed to repair a program from the evidence needed to spend a GPU evaluation.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.48983v1</guid>
+      <category>cs.PL</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Hailong Jiang, Jianfeng Zhu, Feng Yu, Siddharth Swain</dc:creator>
+    </item>
+    <item>
+      <title>A Shared-Memory Programming Model for Distributed Quantum Computing</title>
+      <link>https://arxiv.org/abs/2612.47306</link>
+      <description>arXiv:2612.47306v1 Announce Type: cross 
+Abstract: Distributed quantum computing (DQC) is essential for scaling quantum programs beyond the capacity of a single QPU, and communication between QPUs dominates its cost. Most existing DQC compilers fix placement and communication plans before execution, even though entanglement generation is probabilistic and available resources change as programs arrive and finish. DQC lacks a programming model in which programs name quantum objects and the system decides where each object lives and how each remote access is served.
+  In this work, we present Quantum Shared Memory (QSM), a shared-memory programming model that gives a program one logical quantum memory across all QPUs. This programming model leaves every communication decision to the runtime, which decides object placement, communication protocols, and auxiliary reuse online from current resources. To keep these decisions correct, QSM classifies every access to a quantum object as read-like or write-like, just like a shared memory distinguishes reads from writes. Read-like accesses preserve an object's computational-basis values and can reuse entangled auxiliaries across compatible operations. Write-like accesses require exclusive use and must follow program order relative to conflicting accesses. We prove that every completed execution the runtime selects yields the same result as the sequential program.
+  We evaluate QSM against three static DQC compilers on six quantum benchmarks. Under a real trapped-ion setting QSM reduces completion time by 56.8% on average compared with QuComm, with speedups of up to 9.39x. QSM also reduces completion time by 56.1% on average compared with IRIS and by 66.6% compared with the DQC stack of Andreesen et al. QSM uses fewer entangled pairs than all three systems on nearly every benchmark. When three programs share two QPUs, placement decided at run time frees two of them from remote communication.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.47306v1</guid>
+      <category>quant-ph</category>
+      <category>cs.PL</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Le Chang, Runzhou Tao</dc:creator>
+    </item>
+    <item>
+      <title>SwizzleFFT: Reusable HLS Memory-Partitioning Library for Butterfly Transforms with Linear Layouts</title>
+      <link>https://arxiv.org/abs/2612.48024</link>
+      <description>arXiv:2612.48024v1 Announce Type: cross 
+Abstract: Butterfly transforms share regular operand-access patterns across signal processing, machine learning, and cryptography. In high-level synthesis (HLS), however, parallel stages often require custom memory partitions and selection logic because consecutive writes and strided butterfly reads conflict under fixed bank assignments. While GPU kernels avoid similar conflicts with XOR-swizzled layouts on fixed shared memory, HLS must also instantiate memory banks and routing logic, where runtime bank indices can prevent the scheduler from recognizing conflict-free accesses.
+  We apply linear layouts to butterfly transforms and implement them in SwizzleFFT, a reusable HLS library. Compile-time rank checks verify that both read and write patterns use distinct banks. For pairs of patterns that vary selected index bits, we prove a minimum two-input XOR count for bank addresses and attain it with pairwise XOR maps. Constant bank indices and conditional lane swaps expose parallel accesses to HLS while separating memory components from butterfly arithmetic.
+  We demonstrate the library's generality using the fast Fourier transform (FFT), fast Hadamard transform (FHT), and number-theoretic transform (NTT). Against expert HLS baselines on an Alveo U280, FFT achieves up to $7.64\times$ higher throughput and $4.06\times$ lower latency. Iterative FHT provides up to $2.78\times$ higher throughput with the same DSP count and up to 28.9% fewer BRAMs. For 1,024-point NTTs, streaming achieves up to $1.20\times$ higher throughput and up to 40.2% fewer LUTs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.48024v1</guid>
+      <category>cs.AR</category>
+      <category>cs.PL</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.1145/3831584.3874736</arxiv:DOI>
+      <dc:creator>Hongzheng Chen, Niansong Zhang, Zhiru Zhang</dc:creator>
+    </item>
+    <item>
+      <title>Model Checking Probabilistic Multiparty Session Types</title>
+      <link>https://arxiv.org/abs/2611.14795</link>
+      <description>arXiv:2611.14795v3 Announce Type: replace 
+Abstract: Distributed systems increasingly rely on randomisation; yet, verification techniques for such systems remain separate from the programming abstractions used to build them. This paper proposes the first probabilistic extension of general multiparty session types - typing sessions bottom-up, with no global specification - deriving quantitative properties of a multiparty session from its session types alone. Our types combine probabilistic choice with nondeterministic choice that abstracts data-dependent control, and allow separated choices, where each branch of a selection or branching may involve a different participant - a combination beyond previous probabilistic multiparty session type systems. To achieve this, we develop a novel probabilistic subtyping relation and merge operator, using which we prove type soundness and session fidelity. The semantics of typing contexts separates nondeterministic resolution, probabilistic choice, and synchronisation, so that every typing context induces a finite Markov decision process. On it, we derive sound lower bounds, holding under every fair adversarial scheduler, on the probability that a session is deadlock-free and live - the first behavioural property guarantees, partial or otherwise, for a probabilistic session calculus. To connect session types with probabilistic model checking, we introduce the first translation from session types into the PRISM modelling language, and prove it sound and complete with respect to our operational semantics. We implement the framework in the toolchain Prose, which translates probabilistic multiparty session typing contexts into PRISM and checks safety, deadlock-freedom, and liveness.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.14795v3</guid>
+      <category>cs.PL</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Aleksander Junge, Leo Seojun Lee, Joseph Paulus, Nobuko Yoshida, David Parker</dc:creator>
+    </item>
+    <item>
+      <title>CIRT: Calculus of Inductive Refinement Types</title>
+      <link>https://arxiv.org/abs/2611.20867</link>
+      <description>arXiv:2611.20867v2 Announce Type: replace 
+Abstract: Refinement types are a powerful mechanism for statically verifying properties of programs. They have been successfully integrated into practical languages such as Haskell, Scala, and Rust. However, their metatheory is not yet fully understood. In this paper we present the first semantic model for a refinement type system that supports the full feature combination of subtyping, SMT-style equality, impredicative polymorphism, and (positive and stratified) inductive types. Interactions between these features have led to inconsistencies in the past, and existing formalizations of refinement type systems omit at least one of them. We present a realizability model, based on partial equivalence relations (PERs) over a directed-complete partial order, which accommodates all of them. We use our model to prove the consistency of a core refinement type system and to give a semantic account of the annotation-independence property of refinement types. Our semantics uses two interpretations: a refined one, which interprets types and their refinements as PERs; and an unrefined one, consisting of complete uniform PERs with a bottom element (CUPERs), which models computational behaviour independently of refinements. We extend the model to positive and stratified inductive types, showing that both are consistent in the presence of impredicativity.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.20867v2</guid>
+      <category>cs.PL</category>
+      <category>cs.LO</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <arxiv:DOI>10.1145/3871712</arxiv:DOI>
+      <dc:creator>Alessio Ferrarini, Niki Vazou, G. A. Kavvos</dc:creator>
+    </item>
+    <item>
+      <title>SEVerA: Verified Synthesis of Self-Evolving Agents</title>
+      <link>https://arxiv.org/abs/2603.25111</link>
+      <description>arXiv:2603.25111v4 Announce Type: replace-cross 
+Abstract: Self-improving LLM agents, in which a planner LLM continuously synthesizes and fine-tunes agent programs that combine tool calls with parametric components such as LLMs, have proven effective on tasks like program repair and scientific discovery. However, such frameworks can exhibit undesirable behavior on unseen inputs, and since synthesized programs often run autonomously, the lack of formal guarantees raises serious reliability and security concerns. We introduce specification-driven self-improving agent synthesis, which combines formal behavioral specifications that agents must satisfy on all inputs with best-effort soft objectives capturing task utility. We characterize the building blocks of such programs: the Guarded Generative Unit, a parametric program that satisfies a Hoare triple $[P]\, G\, [Q]$ irrespective of its parameter values, decoupling correctness from parameters and allowing unconstrained parameter search. We propose Formally Guarded Generative Models (FGGM), a practical realization that wraps a parametric generative model in a stateful rejection sampler and a verified fallback. Building on FGGM, we present SEVerA, a three-stage algorithm: Ideation identifies task-specific generative units by constructing FGGMs; Search-Verify finds parametric programs of FGGM components that satisfy the hard constraints for all parameter values; and Learning optimizes the soft objective via scalable gradient-based methods, including GRPO-style fine-tuning for LLMs. On Dafny program verification, GSM-Symbolic, and policy-compliant agentic tool use ($\tau^2$-bench), SEVerA achieves zero constraint violations while improving task performance over state-of-the-art baselines, showing that behavioral specifications not only ensure safety but also guide synthesis toward higher-quality agents.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2603.25111v4</guid>
+      <category>cs.LG</category>
+      <category>cs.PL</category>
+      <category>cs.SE</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Debangshu Banerjee, Changming Xu, Eugene Ie, Ming Zhang, Daiyi Peng, Chu-Cheng Lin, Tarun Suresh, Gagandeep Singh</dc:creator>
+    </item>
+    <item>
+      <title>DGPType: A Lean-Verified Assumption Checker for Statistical Data-Generating Processes</title>
+      <link>https://arxiv.org/abs/2612.06863</link>
+      <description>arXiv:2612.06863v3 Announce Type: replace-cross 
+Abstract: The guarantees of a statistical procedure hold only under assumptions on the data-generating process (DGP): finite moments, overlap of propensity scores, independent clusters, or a well-defined target parameter. Simulation studies routinely compose DGPs whose assumptions nobody checks. We present DGPType, a static checker for compositional DGPs written in Python. Given a DGP and a contract, a checker written in Lean 4 returns CERTIFIED, REFUTED, UNKNOWN, or INVALID for a malformed AST. Assumption contracts state what a method's theorem requires of the DGP: support and overlap, moment and tail bounds, (conditional) independence, exchangeability and cluster structure, distributional laws, and regularity conditions. Target contracts state which population quantity an estimator aims at: a regression coefficient vector, an average treatment effect, or a policy value. We prove in Lean, against a measure-theoretic semantics built in Mathlib, that CERTIFIED implies the contract and REFUTED implies its negation; the theorems assume only the verdict and depend only on Lean's standard axioms. For eight row designs, we compile finite sampling plans and prove in Lean that their ideal execution preserves the joint law of all rows. On a 390-specification benchmark labelled independently of the checker, DGPType decides 260 of the 354 well-formed queries, answers UNKNOWN on the other 94, rejects all 36 malformed inputs, and makes no unsound verdict. A sound per-primitive baseline certifies 26 of the 194 valid specifications, against its 157; an unsound one makes 40 wrong verdicts. On eleven designs from ten published simulation studies (20 checks), it certifies 15 and refutes 5, with no unsound verdict. We also encode two designs from public software, a Cox design whose hazards need not be proportional and a regression whose declared effect is not identified; the checker flags both.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.06863v3</guid>
+      <category>stat.ME</category>
+      <category>cs.LO</category>
+      <category>cs.PL</category>
+      <category>stat.CO</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Lei Yang, Fei Jiang, Tianyu Ding, Yi Wang</dc:creator>
+    </item>
+  </channel>
+</rss>
