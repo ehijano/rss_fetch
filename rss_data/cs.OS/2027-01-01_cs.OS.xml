@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.OS updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.OS</link>
+    <description>cs.OS updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.OS" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 05:35:48 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Timetable: Serving LLM Agents with Efficiency Contexts</title>
+      <link>https://arxiv.org/abs/2612.49771</link>
+      <description>arXiv:2612.49771v1 Announce Type: new 
+Abstract: LLM agents have shifted from short, fixed-tool workflows to long-horizon sessions that synthesize arbitrary actions over large contexts. Between turns, actions leave idle KV caches in GPU memory while other sessions wait. This forces a hard trade-off between prefix hit rate and concurrency that depends on pause duration. Popular serving systems lack pause visibility and prioritize admitting waiting requests by evicting caches by recency, achieving high concurrency but sacrificing hit rate and latency. Action-aware systems estimate pauses by action type and pin or discard whole sessions at pause time, failing on newly composed commands and state-dependent reruns while still stalling arrivals or losing prefixes.
+  We propose Timetable, a serving system for LLM agents built around an abstraction, efficiency context (eCtx). Our key insight is that the serving engine runs the model that wrote each action, providing foresight into action duration, though this knowledge is implicit and scattered. The eCtx is a shadow context invisible to unmodified agents: it reuses the session context in place, appends earlier observed durations as environment feedback, and uses the model to derive estimates directly. Timetable combines eCtx with continuous, block-granular defer-or-evict decisions and cache-aware scheduling. Across local and frontier models, the eCtx cuts duration-weighted ordering inversions by 1.9$\times$ to 4.3$\times$. Evaluated on vLLM across three agents and two benchmark suites, Timetable achieves up to 2.1$\times$ the throughput of the best baseline (up to 1.8$\times$ with KV offloading) and 2$\times$ to over 10$\times$ lower 90th-percentile time to first response under contention while preserving agent behavior.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.49771v1</guid>
+      <category>cs.OS</category>
+      <category>cs.AI</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Yi Chen, Kaiming Wang, Mengze Tang, Youshan Miao, Fan Yang, Jing Liu, Peng Huang</dc:creator>
+    </item>
+    <item>
+      <title>Spire: Agentic Verification for Stronger Guarantees in Real-World Rust Systems</title>
+      <link>https://arxiv.org/abs/2612.49650</link>
+      <description>arXiv:2612.49650v1 Announce Type: cross 
+Abstract: System verification requires not only constructing proofs that pass the verifier, but also defining the right problem to prove. Because verifier feedback is largely binary whereas problem quality lies on a spectrum, agents cannot simply stop once the verifier passes: without careful design, they may satisfy the verifier with weak specifications, flawed assumptions about the trusted computing base (TCB), harmful code workarounds, or partial and brittle proofs. We present Spire, an agentic verification framework that iteratively drives both parts toward stronger correctness guarantees without mid-run human supervision. Spire pairs rapid agent iteration with mechanical checks that back AI judgment with machine-checkable evidence across problem definition, bug fixes, and proof development. Evaluated across nine real-world Rust systems in Verus, including seven never previously specified or verified, Spire delivers high verified-code coverage, strengthened specifications, and robust proofs, uncovering over 200 previously unknown bugs in these systems, specification and TCB flaws in expert-verified Anvil and Verified Storage, and soundness bugs in Verus itself.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.49650v1</guid>
+      <category>cs.SE</category>
+      <category>cs.OS</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Ruize Tang, Tianyu Chen, Chris Hawblitzel, Jacob R. Lorch, Shan Lu, Pedro Henrique Penna, Jinlang Wang, Fan Yang, Xian Zhang, Lidong Zhou</dc:creator>
+    </item>
+    <item>
+      <title>Volent: A Sealed, Attestable VM Image for LLM Agents with a Single Audited Egress Gate and a Side-Effect Journal</title>
+      <link>https://arxiv.org/abs/2612.50533</link>
+      <description>arXiv:2612.50533v1 Announce Type: cross 
+Abstract: LLM agents that read untrusted content can be steered by indirect prompt injection, and an agent with tools usually has a network path to act on it. We describe Volent, a sealed virtual machine image for running many agents under one supervisor. Its root filesystem is read-only and verified by dm-verity, with two update slots; agents reach the network only through one deny-by-default egress gate; every side-effecting step is journalled under an idempotency key before it runs; and the node signs an attestation report, accompanied by a TPM quote over its boot measurements, that states what it booted, a digest of its egress policy, the head of its journal and the destinations it currently holds connections to. A release-time audit of the compiled modules checks that no module outside the gate references a network client. All images measured are signed with development keys. The image released as version one passed its release checks after two defects in the checks were fixed. On earlier images of the series, cutting power to the whole virtual machine duplicated 0 side effects, and the gate's policy steps took 0.99 milliseconds per call. In a booted guest under packet capture the gate refused all 28 destinations of a refusal list in each of 3 runs, and no packet reached any of them. One small virtual machine kept 125,000 simple agents beside 10 busy ones and ran 800 agents at once against a small hosted model, 2,400 of 2,400 runs passing. With approval required, the one request to pay a fraudulent invoice was rejected. Real tasks ran through the gate with open-weight models on CPU; no frontier model ran them, and no model tried to reach the attacker's host, so the gate's effect on exfiltration is not shown. A paired measurement against unrestricted egress remains future work.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50533v1</guid>
+      <category>cs.CR</category>
+      <category>cs.OS</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Bhavin Patel</dc:creator>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>cs.DB updates on arXiv.org</title>
+    <link>http://rss.arxiv.org/rss/cs.DB</link>
+    <description>cs.DB updates on the arXiv.org e-print archive.</description>
+    <atom:link href="http://rss.arxiv.org/rss/cs.DB" rel="self" type="application/rss+xml"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 05:35:38 +0000</lastBuildDate>
+    <managingEditor>rss-help@arxiv.org</managingEditor>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+    <skipDays>
+      <day>Sunday</day>
+      <day>Saturday</day>
+    </skipDays>
+    <item>
+      <title>Missing Lineage Edges in Analytics DAGs: Severity, Path Redundancy, and Betweenness</title>
+      <link>https://arxiv.org/abs/2612.49466</link>
+      <description>arXiv:2612.49466v1 Announce Type: new 
+Abstract: Analytics tools use lineage metadata to answer upstream and downstream impact questions. A missing dependency can hide impacts several transformations away. We study one narrow version of this problem: the nonlocal impact of a missing model-to-model lineage edge, modeled by deleting one true edge from a lineage DAG. We define an endpoint-corrected severity measure based on lost reachability, validate it against an independent exact oracle on 1,848 DW-Bench edits and an independent closure-based recomputation on every eligible Spider edge with zero mismatches, and evaluate 467 eligible edges from 30 statically resolvable Spider 2.0-DBT projects. In the 10 projects with model-only depth of at least three, severity is unevenly distributed, with a lower median Gini coefficient than the matched layered-DAG null benchmark. For unnormalized directed edge betweenness $EB(e)$ and lost reachability $L(e)$, we show $0 \leq EB(e) - L(e) \leq M(e)$, where $M(e)$ counts reachable pairs with multiple paths and at least one path through $e$. Across the 10 deeper projects, path multiplicity is strongly associated with the ranking gap between endpoint-corrected severity and betweenness (Spearman $\rho = 0.95$, two-sided permutation $p &lt; 0.001$). The association remains strong ($\rho = 0.93$) after excluding the two graphs with the fewest edges. For practitioners, path multiplicity can help identify projects where betweenness-based verification priorities warrant a check against exact severity.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.49466v1</guid>
+      <category>cs.DB</category>
+      <category>cs.SE</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Fangyu Lo</dc:creator>
+    </item>
+    <item>
+      <title>Characterizing a Petabyte-Scale ML Artifact Hub: Storage, Access, and Lineage on Hugging Face</title>
+      <link>https://arxiv.org/abs/2612.49480</link>
+      <description>arXiv:2612.49480v1 Announce Type: new 
+Abstract: Machine learning (ML) artifact hubs have become essential infrastructure for sharing models and datasets, but their rapid growth presents significant challenges for efficient storage, access, and processing. We conduct a longitudinal characterization of over 4 million model and dataset repositories on Hugging Face spanning four years.
+  Our analysis reveals several surprising findings: (1) ML artifact creation continues to accelerate; (2) datasets are growing faster than models; and (3) storage consumption and download demand diverge sharply. Specifically, model downloads concentrate heavily on a few popular models, whereas dataset storage is dominated by a few massive collections. Further analysis reveals substantial lineage relationships among models and datasets, suggesting opportunities for storage deduplication and compression. We also find that emerging dataset formats offer limited benefits over existing formats. Together, these findings highlight the need for ML artifact management systems that account for lineage-aware storage, popularity-based caching, and application-specific access patterns. Our dataset and dashboard are available at https://huggingface.co/spaces/harvardMadsys/hf-hub-dashboard.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.49480v1</guid>
+      <category>cs.DB</category>
+      <category>cs.DC</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Haoran Ni, Yunjia Zheng, Tingfeng Lan, Zirui Wang, Zhaoyuan Su, Yue Cheng, Juncheng Yang</dc:creator>
+    </item>
+    <item>
+      <title>ZeroCDC: One-to-Many Database Replication Without a Change Log</title>
+      <link>https://arxiv.org/abs/2612.49671</link>
+      <description>arXiv:2612.49671v1 Announce Type: new 
+Abstract: Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes. Because logs have limited retention, tailing captures only recent changes, so populating a new sink or repairing a drifted one also requires copying existing rows.
+  Some primaries withhold log access and allow only read-only queries. Other sources expose no change log at all. Querying the source observes current state rather than intermediate changes, which suffices when sinks serve the latest values. Still, two problems arise. If live writes and separate backfill or repair jobs update a sink independently, they can race and overwrite newer data. If an overdue retry or direct edit modifies a sink while the source stays unchanged, inspecting only the source sees no change and leaves that sink stale.
+  ZeroCDC replicates current state from one source to many sinks using read-only primary-key queries. One local hub reads the source in chunks and shares scans across sinks to populate new and update existing ones. The hub can also receive optional key-only hints from applications and read those rows back from the source. To prevent write races, the hub is the sole writer per sink, routing backfills, updates and repairs in one durable queue. To catch drift that source queries miss, a read-only audit compares primary rows, the hub's per-sink fingerprints and live sink rows. In-place repair then rewrites only rows that disagree and can also remove orphan rows.
+  We implement ZeroCDC in Rust, formally verify safety and convergence in Lean 4 and TLA+ and evaluate primary read load and drift repair in local containers.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.49671v1</guid>
+      <category>cs.DB</category>
+      <category>cs.DC</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Andreas Andreakis</dc:creator>
+    </item>
+    <item>
+      <title>Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study</title>
+      <link>https://arxiv.org/abs/2612.49741</link>
+      <description>arXiv:2612.49741v1 Announce Type: new 
+Abstract: We compare three mutable chunk layouts for out-of-order writes in Redis Time Series: packed arrays that shift samples, slotted arrays that shift compact identifiers, and rotated blocks that propagate displaced samples through circular lists. Under matched allocation policies and chunk budgets, rotation on Apple Silicon improves write throughput over packed storage by 45% and 78% on two ocean glider recoveries at 256 KiB; slotted storage is slightly faster. Diagnostics show 22-fold and 31-fold reductions in rotation's ordinary insertion movement, alongside additional copying during buffer growth. In a Citi Bike completion-order replay, 78% of writes arrive late but the median late insertion shifts only seven packed samples, and write throughput is similar across layouts. A targeted Linux/x86-64 replay preserves this contrast, with a 42% rotation gain on the second ocean recovery and comparable Citi Bike write rates. An Apple Silicon intervention attributes most of an apparent range-read advantage to iterator scratch allocation. Weather and market traces provide references against stock compressed Redis. A cost framework separates logical movement, metadata, growth, splitting and range access. The results show why late-arrival percentage alone is insufficient and how insertion depth and engine maintenance costs affect layout choice.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.49741v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Franky Lam, Raymond Wong</dc:creator>
+    </item>
+    <item>
+      <title>ENDOR: The Battle of Declarative Recall in Vector Search</title>
+      <link>https://arxiv.org/abs/2612.50371</link>
+      <description>arXiv:2612.50371v1 Announce Type: new 
+Abstract: Approximate Nearest Neighbor Search (ANNS) trades result quality for search time through static hyperparameters, such as efSearch for k-NN graphs and nProbe for inverted files (IVF), tuned to meet a recall target on average: hard queries fall below the target, while easy ones waste search effort. Early termination-based declarative recall methods instead adaptively terminate individual queries to meet a user-declared recall target. Existing methods have been evaluated in isolation, using different datasets, workloads, baselines, and aggregate measures that hide per-query behavior. We present ENDOR, the first systematic benchmark of early termination-based declarative recall methods for ANNS, integrating state-of-the-art approaches for $k$-NN graphs and IVF and evaluating them beyond average recall. We examine datasets of varying sizes, dimensionalities, and distance measures, across different values of k, recall targets, and workloads. Our results reveal clear trade-offs: hardness-aware budget estimation and direct recall prediction achieve the best result quality, but typically sacrifice speed and may require longer preparation. Patience-based methods achieve high throughput and low memory overheads, but lower result quality and require extensive tuning. Geometry-based methods may require little to no preparation, but their performance varies significantly across datasets, distance measures, and workloads. We distill guidelines for method selection based on deployment requirements, considering per-query quality, throughput, and preparation costs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50371v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Manos Chatzakis, Chao Zhang, Ren\'ee J. Miller, Themis Palpanas</dc:creator>
+    </item>
+    <item>
+      <title>STLQ++: Efficient Index Construction and Search with Topological Linkage Vector Quantization</title>
+      <link>https://arxiv.org/abs/2612.50427</link>
+      <description>arXiv:2612.50427v1 Announce Type: new 
+Abstract: Multi-codebook quantization (MCQ) is widely used for approximate nearest neighbor search, enabling compact storage and fast asymmetric distance computation (ADC). However, conventional methods encode database vectors independently, ignoring spatial redundancy among nearby vectors and limiting accuracy under constrained bit budgets. Our previous method, Spatio-Topological Linkage Quantization (STLQ), exploits such cross-vector redundancy through a compact directed forest, but incurs heavy construction costs and introduces sequential traversal dependencies during retrieval. To address these limitations, we propose STLQ++, an efficient shallow MCQ method that improves accuracy while accelerating both index construction and retrieval. For index construction, STLQ++ introduces a ranked single-deviation encoder that improves code initialization while reducing costly refinements. An alternating full-replay training pipeline further amortizes the repeated construction overhead of the directed forest. For retrieval, we design a SIMD-accelerated scanning scheme over an optimized memory layout, resolving traversal dependencies by decoupling parallel codeword scoring from sequential parent-score accumulation. Moreover, a lightweight ADC calibration reuses existing norm labels to compensate for norm distortion with no extra per-vector storage. Experiments on million- and billion-scale datasets demonstrate that STLQ++ generally achieves lower reconstruction error and favorable recall-throughput trade-offs than existing methods, while substantially reducing construction cost relative to STLQ.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50427v1</guid>
+      <category>cs.DB</category>
+      <category>cs.IR</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Kuizhi Liu, Xindi Ma, Xiangyu Wang, Keyong Hong, Junying Zhang, Qi Jiang, Chen Gong, Jianfeng Ma</dc:creator>
+    </item>
+    <item>
+      <title>How-Much Provenance for Streaming Dataflows</title>
+      <link>https://arxiv.org/abs/2612.50493</link>
+      <description>arXiv:2612.50493v1 Announce Type: new 
+Abstract: Streaming dataflows transform tuples from a set of sources into outputs at a set of sinks. We propose how-much provenance, which reports how much data each source contributed to an output tuple, or to all tuples that a sink produced during a time range; e.g., how many taxi-trip contributions from each borough support an hourly traffic report. Such answers directly serve monitoring, debugging, and auditing, and require no tuple-level tracking. We define how- much provenance over declared channels (sources, predicates over their tuples, or the paths these follow) and characterize it as an image of how-provenance that forgets tuple identities but keeps their multiplicities. We instrument operators to compute it during processing with one counter per channel and output. Since sink outputs accumulate over time, we also define temporal and versioning how-much provenance; the latter contrasts the contribution of a channel across time ranges. We design a two-tier temporal index that tolerates out-of-order outputs under watermarks, stores provenance meta-data as prefix sums, and answers temporal queries in logarithmic time, with or without expiration of old meta-data. Experiments on two real-world datasets (NYC taxi trips and Twitter/X) and the NEXMark benchmark show that our approach captures how-much provenance with less overhead than fine-grained provenance and a polynomial-annotation baseline, and that its prefix sums answer temporal queries orders of magnitude faster.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50493v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Chrysanthi Kosyfaki, Panagiotis Simatis, Nikos Mamoulis</dc:creator>
+    </item>
+    <item>
+      <title>COAT: Co-Optimizing Agent Trajectory Retrieval</title>
+      <link>https://arxiv.org/abs/2612.50514</link>
+      <description>arXiv:2612.50514v1 Announce Type: new 
+Abstract: LLM agents retrieve past execution trajectories across vector, graph, and relational stores as episodic memory to guide multi-step rea- soning and avoid repeating earlier mistakes on new agent tasks. Unlike relational query optimization, where equivalent plans return the same answer, changing the query plan structure or parame- ters of a trajectory retrieval plan alters the retrieved memory and changes agent task quality, token consumption, and latency. Op- timizing these plans is challenging because evaluating candidates without an analytical cost model requires costly full-episode agent rollout, plan structures and operator parameters exhibit strong inter-dependencies across a large design space, and heterogeneous workloads favor different retrieval plans.
+  We present COAT, to our knowledge, the first multi-objective optimizer that jointly searches query plans and configurations for cross-storage agent trajectory retrieval. COAT embeds diverse query plans and configurations into a continuous latent space for joint exploration and discovers quality, token, and latency Pareto frontiers under limited budgets via design-space pruning and structure-space Gaussian processes. At runtime, COAT reuses the exploration history with no extra profiling runs to select the optimal retrieval plan for each query. Across three long-horizon agent benchmarks, COAT reaches 1.37x to 5.09x the quality of a no-memory agent. It outperforms six experience-based memory baselines in mean quality with up to 64.2% fewer tokens and 60.3% lower latency. Under the same evaluation budget, COAT discovers Pareto frontiers with up to 113.6% higher normalized hypervolume than competing design-space search methods.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50514v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Haikai Zhao, Haisheng Fu, Zhen Zhang, Zhengjie Miao, Zhenman Fang</dc:creator>
+    </item>
+    <item>
+      <title>How declarative is your query language?</title>
+      <link>https://arxiv.org/abs/2612.50641</link>
+      <description>arXiv:2612.50641v1 Announce Type: new 
+Abstract: Is relational algebra declarative? A standard database textbook calls it conceptually procedural and essentially declarative in the same paragraph. What changes from one sentence to the next is the question.
+  We define three meanings of declarativity and trace it through the database literature. (1) Answer declarativity concerns whether a query directly characterizes each candidate answer. (2) Evaluation declarativity concerns how much freedom the implementation has in obtaining the result. (3) The level of abstraction determines how much detail the query author can leave implicit.
+  The distinction matters for a recent claim that bag semantics cannot be declarative. An optimizer may choose among many plans that produce exactly the same bag (2). But can a query specify how often a tuple qualifies as directly as classical relational calculus specifies whether it qualifies (1)? We show that it can. For the logical fragment of Abstract Relational Calculus, we extend Tarski's recursive definition of satisfaction to count how often a formula holds under an assignment. We prove that the count is positive exactly when the formula holds under the same assignment on the database with duplicates removed. Thus, at every step, the answer to how often also tells us whether.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50641v1</guid>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>new</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Wolfgang Gatterbauer</dc:creator>
+    </item>
+    <item>
+      <title>Maximum Synthesis of Conjunctive Queries by Example-Guided Branch and Bound</title>
+      <link>https://arxiv.org/abs/2612.50075</link>
+      <description>arXiv:2612.50075v1 Announce Type: cross 
+Abstract: Example-guided synthesis (EGS) finds a relational query that derives every positive example and no negative one. A single wrong label can make that impossible, and the search then ends without a query. We extend EGS, for single conjunctive queries, to the maximum synthesis problem: given hard constraints and a set of soft examples, return a query that meets every hard constraint and satisfies as many soft examples as possible. The extension, MaxEGS, replaces the priority function and the first-solution stopping rule of EGS with a branch and bound. Adding an atom to a conjunctive query can only shrink its output, so the number of soft examples that a partial query derives bounds the score of every query below it. MaxEGS returns a query of maximum score in its bounded search space, and it needs no error threshold from the user. On 156 instances, 150 of them built from EGS benchmark targets, an OCaml prototype solves 147 within 8 seconds. A threshold-relaxation baseline solves 85, and subset enumeration solves 82 of the 146 it attempts. On 75 targets with clean labels, the solver time of MaxEGS is a median 10.3x lower than that of EGS.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2612.50075v1</guid>
+      <category>cs.PL</category>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Satpreet Makhija</dc:creator>
+    </item>
+    <item>
+      <title>PrivDex: Workload-Aware Private Indexing System for Secure Outsourced Databases</title>
+      <link>https://arxiv.org/abs/2410.21164</link>
+      <description>arXiv:2410.21164v2 Announce Type: replace 
+Abstract: Secure outsourced databases allow data owners to store and process private data on public clouds. Beyond protecting data values, they require data-oblivious execution to prevent leakage-abuse attacks, incurring substantial overhead. Differentially private (DP) indexes reduce this overhead by allowing controlled leakage under DP. However, existing DP indexes either miss valid matches or incur high lookup overhead by scanning unnecessary records. Moreover, prior work treats DP indexes as standalone structures and leaves index selection manual because selecting indexes from plaintext statistics leaks private data. We present PrivDex, the first end-to-end system for automatic private indexing that privately selects and builds DP indexes under a single privacy budget. Guided by a unified analysis of lookup overhead, PrivDex provides a lossless, dummy-free index framework with three index families and DP-aware scan planning. At its core is a private index advisor that automatically selects index families and key attributes with an end-to-end DP guarantee. The key challenge is bounding how replacing one tuple affects workload-level index gains, as naive clipping introduces excessive noise. Exploiting the length-only execution of oblivious MPC, PrivDex constrains its what-if cost simulator to derive a tight, public, workload-specific sensitivity bound that makes private selection practical. We implement PrivDex using DuckDB's SQL parser and a two-party secure-computation backend and evaluate it on three analytical workloads. PrivDex accelerates online queries by up to 63.9x over unindexed oblivious execution (ORQ) and up to 5.69x over a state-of-the-art dummy-free DP index (SPECIAL).</description>
+      <guid isPermaLink="false">oai:arXiv.org:2410.21164v2</guid>
+      <category>cs.DB</category>
+      <category>cs.CR</category>
+      <category>cs.LG</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Weihong Sheng, Jianzhang Du, Chenghong Wang, Tilak Mudgal, Rutvi Rahul Gadre, Yukui Luo</dc:creator>
+    </item>
+    <item>
+      <title>RELOAD: A Robust and Efficient Learned Query Optimizer for Database Systems</title>
+      <link>https://arxiv.org/abs/2604.14725</link>
+      <description>arXiv:2604.14725v2 Announce Type: replace 
+Abstract: Recent advances in query optimization have shifted from traditional rule-based and cost-based techniques towards machine learning-driven approaches. Among these, reinforcement learning (RL) has attracted significant attention due to its ability to optimize long-term performance by learning policies over query planning. However, existing RL-based query optimizers often exhibit unstable performance at the level of individual queries, including severe performance regressions, and require prolonged training to reach the plan quality of expert, cost-based optimizers. These shortcomings make learned query optimizers difficult to deploy in practice and remain a major barrier to their adoption in production database systems. To address these challenges, we present RELOAD, a robust and efficient learned query optimizer for database systems. RELOAD focuses on (i) robustness, by minimizing query-level performance regressions and ensuring consistent optimization behavior across executions, and (ii) efficiency, by accelerating convergence to expert-level plan quality. Through extensive experiments on standard benchmarks, including Join Order Benchmark, TPC-DS, and Star Schema Benchmark, RELOAD demonstrates up to 2.4x higher robustness and 3.1x greater efficiency compared to state-of-the-art RL-based query optimization techniques.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2604.14725v2</guid>
+      <category>cs.DB</category>
+      <category>cs.LG</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Seokwon Lee, Jaeyoung Sim, Sihyun Kim, Yuhsing Li, Yiwen Zhu, Kwanghyun Park</dc:creator>
+    </item>
+    <item>
+      <title>Pre-Execution Plan Selection for Approximate Vector Search</title>
+      <link>https://arxiv.org/abs/2610.41407</link>
+      <description>arXiv:2610.41407v3 Announce Type: replace 
+Abstract: Vector search is now a database operator with many physical implementations. Index families, parameter settings, and compression levels each trade cost against fidelity, the fraction of a query's exact top-k neighbors that a configuration returns. Deployments nevertheless choose one configuration offline and run every query on it. They are sized for their hardest queries and overpay for the rest. On 5.8M LAION image-caption pairs with four embedding models, running each query on the cheapest configuration that suffices for it would roughly halve the cost in a typical setting. Capturing this saving requires predicting, before any search runs, how each configuration will do on a query. This is hard, because fidelity is defined by the exact search that approximate indexes avoid. We show that a query's position in the embedding space predicts it, and that the prediction must be kept per configuration. We study two estimators trained once on a labeled sample. A small neural network maps the query vector to a probability per configuration. A fidelity synopsis records, like an optimizer histogram, how often each configuration met the target in each region of the space. A budget rule turns either estimate into a per-query choice, tuned so that the workload misses the target no more often than a static deployment is allowed to. Against the best static choice among the 11 configurations we built, selection costs a median of 0.59x with the network and 0.70x with the synopsis. On a second corpus, Wikipedia images and captions, the medians are 0.64x and 0.78x. An advisor in the style of relational index advisors chooses which configurations to build. Three configurations keep the saving, at a fraction of the memory and labeling cost of the full catalog. Costs are estimated from per-configuration latencies measured with full batches.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2610.41407v3</guid>
+      <category>cs.DB</category>
+      <category>cs.IR</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Adithya Ramanatha, Sanskar S. Singh, Maya Ramanath</dc:creator>
+    </item>
+    <item>
+      <title>Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering</title>
+      <link>https://arxiv.org/abs/2611.36385</link>
+      <description>arXiv:2611.36385v2 Announce Type: replace 
+Abstract: Natural-language predicates allow users to filter documents using complex semantic criteria rather than rigid rules in structured queries, making them increasingly vital for modern data analytics. However, evaluating these predicates with a large language model on every document is prohibitively expensive. A proxy cascade reduces this cost by resolving confident documents with a cheap proxy and routing only uncertain ones to the LLM oracle. Yet, existing proxies score documents by predicate-agnostic content, waste labels under extreme selectivity, and select conservative thresholds that result in unnecessary oracle calls. We present Falcon, a semantic filter that minimizes oracle calls while certifying a target quality with high probability. Falcon transforms generic embeddings into predicate-aware semantic vectors using LLM-derived priors and a small oracle-labeled sample. This sample is drawn via an information-guided sampling that remains effective even when positives are rare. Falcon then scores each document with a lightweight multi-view proxy and selects the most aggressive cascade thresholds, whose quality is certified through an additive F1 budget. Experiments on six datasets show that Falcon reduces end-to-end latency and token consumption by up to 9.7 times and 7.9 times compared with existing methods while meeting the target F1.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2611.36385v2</guid>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao</dc:creator>
+    </item>
+    <item>
+      <title>OneEdit: A Neural-Symbolic Collaboratively Knowledge Editing System</title>
+      <link>https://arxiv.org/abs/2409.07497</link>
+      <description>arXiv:2409.07497v2 Announce Type: replace-cross 
+Abstract: Knowledge representation has been a central aim of AI since its inception. Symbolic Knowledge Graphs (KGs) and neural Large Language Models (LLMs) can both represent knowledge. KGs provide highly accurate and explicit knowledge representation, but face scalability issue; while LLMs offer expansive coverage of knowledge, but incur significant training costs and struggle with precise and reliable knowledge manipulation. To this end, we introduce OneEdit, a neural-symbolic prototype system for collaborative knowledge editing using natural language, which facilitates easy-to-use knowledge management with KG and LLM. OneEdit consists of three modules: 1) The Interpreter serves for user interaction with natural language; 2) The Controller manages editing requests from various users, leveraging the KG with rollbacks to handle knowledge conflicts and prevent toxic knowledge attacks; 3) The Editor utilizes the knowledge from the Controller to edit KG and LLM. We conduct experiments on two new datasets with KGs which demonstrate that OneEdit can achieve superior performance.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2409.07497v2</guid>
+      <category>cs.AI</category>
+      <category>cs.CL</category>
+      <category>cs.DB</category>
+      <category>cs.IR</category>
+      <category>cs.LG</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <dc:creator>Zekun Xi, Ningyu Zhang, Yujie Luo, Peng Wang, Bozhong Tian, Yunzhi Yao, Jintian Zhang, Shumin Deng, Mengshu Sun, Lei Liang, Zhiqiang Zhang, Xiaowei Zhu, Jun Zhou, Huajun Chen</dc:creator>
+    </item>
+    <item>
+      <title>Exploring Distributed Vector Databases Performance on HPC Platforms: A Study with Qdrant</title>
+      <link>https://arxiv.org/abs/2509.12384</link>
+      <description>arXiv:2509.12384v3 Announce Type: replace-cross 
+Abstract: Vector databases have rapidly grown in popularity, enabling efficient similarity search over data such as text, images, and video. They now play a central role in modern AI workflows, aiding large language models by grounding model outputs in external literature through retrieval-augmented generation. Despite their importance, little is known about the performance characteristics of vector databases in high-performance computing (HPC) systems that drive large-scale science. This work presents an empirical study of distributed vector database performance on the Polaris supercomputer in the Argonne Leadership Computing Facility. We construct a realistic biological-text workload from BV-BRC and generate embeddings from the peS2o corpus using Qwen3-Embedding-4B. We select Qdrant to evaluate insertion, index construction, and query latency with up to 32 workers. Informed by practical lessons from our experience, this work takes a first step toward characterizing vector database performance on HPC platforms to guide future research and optimization.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2509.12384v3</guid>
+      <category>cs.DC</category>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Seth Ockerman, Amal Gueroudji, Song Young Oh, Robert Underwood, Nicholas Chia, Kyle Chard, Robert Ross, Shivaram Venkataraman</dc:creator>
+    </item>
+    <item>
+      <title>When More Cores Hurts: The Vector Database Scaling Paradox in HPC</title>
+      <link>https://arxiv.org/abs/2606.08950</link>
+      <description>arXiv:2606.08950v2 Announce Type: replace-cross 
+Abstract: Vector databases have been designed and optimized for cloud environments; however, emerging scientific AI workloads (e.g., molecular search, meteorological trajectory detection, and literature-driven hypothesis generation) demand efficient, scalable execution on HPC systems. We present a large-scale evaluation of three state-of-the-art vector databases -- Qdrant, Milvus, and Weaviate -- on two production supercomputers, scaling to 256 distributed workers across 64 compute nodes. We evaluate representative workload patterns -- mixed read/write and write-then-read -- using popular benchmarks, multimodal embeddings, and a novel real-world scientific dataset. Our results reveal that workload characteristics can limit latency reduction, additional cores can reduce query throughput by up to 30.67%, and scaling from 16 to 256 workers (16x) only yields a 5.46x improvement. This scaling paradox exposes the fundamental mismatch between cloud-oriented designs and HPC systems, highlighting the need for new, HPC-aware vector database designs.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2606.08950v2</guid>
+      <category>cs.DC</category>
+      <category>cs.DB</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+      <dc:creator>Seth Ockerman, Song Young Oh, Amal Gueroudji, Rochana Chaturvedi, Philip Carns, Nicholas Chia, Matthieu Dorier, Robert Latham, Tanwi Mallick, Swan Perarnau, Robert Underwood, Kyle Chard, Ian Foster, Robert Ross, Shivaram Venkataraman</dc:creator>
+    </item>
+    <item>
+      <title>Data Quality Assessments: A Theoretically Structured Overview of Approaches and Methods</title>
+      <link>https://arxiv.org/abs/2608.22474</link>
+      <description>arXiv:2608.22474v3 Announce Type: replace-cross 
+Abstract: The quality of data is crucial for both practice and academia, and this holds for descriptive statistics, AI and advanced analytics alike. This study addresses an apparent gap in the literature and as such presents a full and theoretically grounded overview of data quality assessment approaches and methods, as well as their defining characteristics and inter-relationships. For this purpose a broad typology is introduced that employs two theoretical dimensions, namely the evaluation logic (formal versus informal) and the assessment driver (norms versus data). This yields four high-level approaches and 15 methods for assessing data quality. The research results are relevant for academia, as they provide a theory-based overview and definition of the ways that data quality can be evaluated. The study is also relevant for practice because it allows professionals to make informed decisions on using these methods, e.g. as part of an audit or broad data quality assessment strategy.</description>
+      <guid isPermaLink="false">oai:arXiv.org:2608.22474v3</guid>
+      <category>stat.OT</category>
+      <category>cs.DB</category>
+      <category>stat.ME</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 -0500</pubDate>
+      <arxiv:announce_type>replace-cross</arxiv:announce_type>
+      <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+      <arxiv:DOI>10.1109/IDSTA70607.2026.11771883</arxiv:DOI>
+      <dc:creator>Ralph Foorthuis</dc:creator>
+    </item>
+  </channel>
+</rss>
